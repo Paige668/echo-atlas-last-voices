@@ -62,8 +62,11 @@ export default function EarthGlobe({
       enableDamping: boolean;
     };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    c.minDistance = 140;
-    c.maxDistance = 480;
+    // Globe radius is 100. Keep the full sphere recognisable at both extremes;
+    // narrow screens need more distance to fit the whole Earth.
+    const narrow = size.w < 768;
+    c.minDistance = narrow ? 230 : 195;
+    c.maxDistance = narrow ? 520 : 420;
     c.enableDamping = true;
     c.autoRotate = !showMarkers && !reduced;
     c.autoRotateSpeed = 0.35;
@@ -72,8 +75,9 @@ export default function EarthGlobe({
   useEffect(() => {
     if (!focus || !ref.current) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const altitude = (wrap.current?.clientWidth ?? 1024) < 768 ? 2.4 : 1.9;
     ref.current.pointOfView(
-      { lat: focus.anchor.lat - 4, lng: focus.anchor.lng, altitude: 1.9 },
+      { lat: focus.anchor.lat - 4, lng: focus.anchor.lng, altitude },
       reduced ? 0 : 1800,
     );
   }, [focus]);
