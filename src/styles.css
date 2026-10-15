@@ -145,3 +145,11 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Globe marker (DOM element rendered by the globe) */
+.ea-marker { transition: opacity .3s ease; }
+.ea-marker-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); cursor: pointer; background: transparent; border: 0; border-radius: 9999px; pointer-events: auto; }
+.ea-marker-dot { width: 14px; height: 14px; border-radius: 9999px; background: var(--gold); border: 2px solid var(--foreground); box-shadow: var(--shadow-gold); transition: transform .2s ease; }
+.ea-marker-pulse { position: absolute; width: 14px; height: 14px; border-radius: 9999px; background: var(--gold); animation: ea-pulse 2.4s ease-out infinite; }
+.ea-marker-label { position: absolute; left: 40px; white-space: nowrap; font-family: var(--font-sans); font-size: 13px; color: var(--foreground); background: color-mix(in oklab, var(--deep) 80%, transparent); padding: 4px 10px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
+.ea-marker-btn:hover .ea-marker-dot, .ea-marker-btn:focus-visible .ea-marker-dot, .ea-marker[data-selected="true"] .ea-marker-dot { transform: scale(1.35); }
