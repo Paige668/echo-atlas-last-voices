@@ -22,7 +22,17 @@ export function AtlasHome() {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [texError, setTexError] = useState(false);
   const exploring = mode === "exploring";
-  const focusSpecies = exploring ? (SPECIES[0] ?? null) : null;
+  const [focusReq, setFocusReq] = useState<{ species: Species; id: number } | null>(null);
+  const requestFocus = useCallback((s: Species | undefined) => {
+    if (s) setFocusReq((prev) => ({ species: s, id: (prev?.id ?? 0) + 1 }));
+  }, []);
+  const choose = useCallback(
+    (s: Species) => {
+      setSelected(s);
+      requestFocus(s);
+    },
+    [requestFocus],
+  );
 
   useEffect(() => setWebgl(hasWebGL()), []);
   const onReady = useCallback(() => setReady(true), []);
@@ -42,9 +52,9 @@ export function AtlasHome() {
             <EarthGlobe
               species={SPECIES}
               showMarkers={exploring}
-              focus={focusSpecies}
+              focus={exploring ? focusReq : null}
               selectedId={selected?.id ?? null}
-              onSelect={(s) => setSelected(s)}
+              onSelect={choose}
               onReady={onReady}
               onTextureError={onTexErr}
             />
@@ -87,7 +97,10 @@ export function AtlasHome() {
             A quiet atlas of species we have lost — anchored in place, grounded in evidence.
           </p>
           <button
-            onClick={() => setMode("exploring")}
+            onClick={() => {
+              setMode("exploring");
+              requestFocus(SPECIES[0]);
+            }}
             className="fixed bottom-8 left-1/2 z-20 min-h-12 -translate-x-1/2 rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-primary-foreground transition-transform hover:scale-[1.03] md:static md:mt-8 md:translate-x-0"
           >
             Begin Exploring
@@ -103,7 +116,7 @@ export function AtlasHome() {
             {SPECIES.map((s) => (
               <button
                 key={s.id}
-                onClick={() => setSelected(s)}
+                onClick={() => choose(s)}
                 className="min-h-11 rounded-full border border-gold/50 px-5 text-sm text-foreground transition-colors hover:bg-gold/15"
               >
                 Open {s.commonName}
