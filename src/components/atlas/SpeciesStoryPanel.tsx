@@ -39,6 +39,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
   const tabs: { id: TabId; label: string }[] = [
     { id: "explore", label: "Explore" },
     ...species.sections.map((s) => ({ id: s.id as TabId, label: s.title })),
+    ...(remembers ? [{ id: "remember" as TabId, label: "Remember" }] : []),
   ];
 
   useEffect(() => {
