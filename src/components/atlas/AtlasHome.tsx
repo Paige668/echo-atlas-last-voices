@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { SPECIES, type Species } from "@/data/species";
-import { SpeciesStoryPanel } from "./SpeciesStoryPanel";
+import { SpeciesEncounter } from "./SpeciesEncounter";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -138,7 +138,7 @@ export function AtlasHome() {
         </p>
       )}
 
-      {selected && <SpeciesStoryPanel species={selected} onClose={close} />}
+      {selected && <SpeciesEncounter key={selected.id} species={selected} onClose={close} />}
 
       <p className="absolute bottom-2 right-4 z-10 hidden text-[10px] text-muted-foreground/70 md:block">
         Earth imagery: NASA Blue Marble (public domain)
