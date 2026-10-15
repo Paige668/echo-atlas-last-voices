@@ -6,7 +6,14 @@ export type SourceRef = { label: string; url: string };
 
 /** Future story sections: A Life → A Connection → An Echo. Left empty until verified content is ready. */
 export type StorySectionId = "life" | "connection" | "echo";
-export type StorySection = { id: StorySectionId; title: string; body?: string };
+export type StorySection = {
+  id: StorySectionId;
+  title: string;
+  /** Verified paragraphs. */
+  body: string[];
+  /** Indexes into species.sources that support this section. */
+  sourceIdx: number[];
+};
 
 export type Species = {
   id: string;
@@ -21,6 +28,7 @@ export type Species = {
   classification: string[];
   classificationNote: string;
   intro: string;
+  habitat: string;
   sources: SourceRef[];
   sections: StorySection[];
 };
@@ -45,6 +53,8 @@ export const SPECIES: Species[] = [
       "ITIS and the American Ornithological Society place it in Mohoidae; some older museum records retain Meliphagidae.",
     intro:
       "A forest bird of roughly 19.5 cm, found only on Kauaʻi. Its final records came from dense montane ʻōhiʻa forest in the Alakaʻi. The last plausible scientific record was a vocal response at Halepaʻakai Stream on 28 April 1987; repeated later surveys found none.",
+    habitat:
+      "Endemic to Kauaʻi. Its last documented habitat was dense montane ʻōhiʻa forest in the Alakaʻi region.",
     sources: [
       {
         label: "USFWS 2023 final extinction delisting rule",
@@ -60,9 +70,33 @@ export const SPECIES: Species[] = [
       },
     ],
     sections: [
-      { id: "life", title: "A Life" },
-      { id: "connection", title: "A Connection" },
-      { id: "echo", title: "An Echo" },
+      {
+        id: "life",
+        title: "A Life",
+        body: [
+          "On Kauaʻi, an island in Hawaiʻi, the Kauaʻi ʻōʻō was an endemic forest bird. It measured approximately 19.5 centimeters and lived among the island's native forests.",
+          "Its last documented habitat was dense ʻōhiʻa forest in the Alakaʻi region. These forests held a species found nowhere else, one whose presence is now known through scientific records and archives.",
+        ],
+        sourceIdx: [0, 1],
+      },
+      {
+        id: "connection",
+        title: "A Connection",
+        body: [
+          "In 1967, U.S. authorities listed the Kauaʻi ʻōʻō as endangered. The population was estimated at roughly 36 individuals at the time. Researchers continued surveying its habitat and documenting signs of its presence.",
+          "The U.S. Fish and Wildlife Service identifies habitat loss, avian disease, introduced mammals, and the risks of a small population among the threats it faced. The records preserve both the species' decline and efforts to study it.",
+        ],
+        sourceIdx: [0],
+      },
+      {
+        id: "echo",
+        title: "An Echo",
+        body: [
+          "On 28 April 1987, a field biologist reported a vocal response after playing a recorded call near Halepaʻakai Stream. U.S. authorities describe this as the last plausible record, not the bird's final song. Later surveys found no further detections.",
+          "In 2023, the species was removed from the U.S. endangered species list because it was extinct. The records remain; the living species does not.",
+        ],
+        sourceIdx: [0],
+      },
     ],
   },
 ];
