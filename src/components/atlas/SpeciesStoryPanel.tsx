@@ -62,7 +62,8 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
     else if (e.key === "End") n = tabs.length - 1;
     if (n >= 0) {
       e.preventDefault();
-      select(tabs[n].id, true);
+      const next = tabs[n];
+      if (next) select(next.id, true);
     }
   };
 
@@ -197,7 +198,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
               ))}
             </div>
             <SourceList
-              sources={section.sourceIdx.map((i) => species.sources[i]).filter(Boolean)}
+              sources={section.sourceIdx.map((i) => species.sources[i]).filter((x): x is SourceRef => !!x)}
               label="Sources for this section"
             />
           </article>
