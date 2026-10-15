@@ -43,7 +43,7 @@ export default function EarthGlobe({
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) =>
+    const ro = new ResizeObserver(([e]) => e &&
       setSize({ w: e.contentRect.width, h: e.contentRect.height }),
     );
     ro.observe(el);
@@ -113,7 +113,7 @@ export default function EarthGlobe({
             const s = d as Species;
             const el = document.createElement("div");
             el.className = "ea-marker";
-            el.dataset.selected = String(selectedId === s.id);
+            el.dataset["selected"] = String(selectedId === s.id);
             el.innerHTML = `
               <button type="button" aria-label="Open story: ${s.commonName}" class="ea-marker-btn">
                 <span class="ea-marker-pulse"></span>

@@ -22,7 +22,7 @@ export function AtlasHome() {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [texError, setTexError] = useState(false);
   const exploring = mode === "exploring";
-  const focusSpecies = exploring ? SPECIES[0] : null;
+  const focusSpecies = exploring ? (SPECIES[0] ?? null) : null;
 
   useEffect(() => setWebgl(hasWebGL()), []);
   const onReady = useCallback(() => setReady(true), []);
