@@ -224,7 +224,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
           </div>
 
           {/* Right: species context */}
-          <aside aria-label="Species context" className="md:overflow-y-auto">
+          <aside aria-label="Species context" className="order-first md:order-none md:overflow-y-auto">
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">{species.location}</p>
             <h2 id="encounter-title" className="mt-2 font-display text-3xl leading-tight text-foreground md:text-4xl">
               {species.commonName}
