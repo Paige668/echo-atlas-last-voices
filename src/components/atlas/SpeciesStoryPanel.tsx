@@ -9,7 +9,65 @@ import { CareEndingCard } from "./CareEndingCard";
 const REMEMBER_ENABLED = new Set(["kauai-oo"]);
 
 type Props = { species: Species; onClose: () => void };
-type TabId = "explore" | "remember" | Species["sections"][number]["id"];
+type TabId = "explore" | "discover" | "remember-care";
+type ChapterId = Species["sections"][number]["id"];
+type CareSub = "remember" | "care";
+
+/** Arrow/Home/End roving keyboard handler shared by all tablists. */
+function rovingKey<T extends string>(e: ReactKeyboardEvent, ids: T[], current: T, go: (id: T) => void) {
+  const i = ids.indexOf(current);
+  let n = -1;
+  if (e.key === "ArrowRight") n = (i + 1) % ids.length;
+  else if (e.key === "ArrowLeft") n = (i - 1 + ids.length) % ids.length;
+  else if (e.key === "Home") n = 0;
+  else if (e.key === "End") n = ids.length - 1;
+  if (n >= 0) {
+    e.preventDefault();
+    const next = ids[n];
+    if (next !== undefined) go(next);
+  }
+}
+
+/** Small secondary tablist, visually below the top-level tabs. */
+function SubTabs<T extends string>({
+  label, items, value, onChange, idPrefix,
+}: { label: string; items: { id: T; label: string }[]; value: T; onChange: (id: T) => void; idPrefix: string }) {
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const go = (id: T) => {
+    onChange(id);
+    refs.current[id]?.focus();
+  };
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      onKeyDown={(e) => rovingKey(e, items.map((x) => x.id), value, go)}
+      className="mb-6 flex flex-wrap gap-1 rounded-full bg-muted/40 p-1"
+    >
+      {items.map((it) => {
+        const active = it.id === value;
+        return (
+          <button
+            key={it.id}
+            ref={(el) => { refs.current[it.id] = el; }}
+            type="button"
+            role="tab"
+            id={`${idPrefix}-tab-${it.id}`}
+            aria-selected={active}
+            aria-controls={`${idPrefix}-panel`}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(it.id)}
+            className={`min-h-9 flex-1 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors ${
+              active ? "bg-card text-gold" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {it.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function SourceList({ sources, label }: { sources: SourceRef[]; label: string }) {
   return (
@@ -39,14 +97,16 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const bodyRef = useRef<HTMLDivElement>(null);
-  const careRef = useRef<HTMLHeadingElement>(null);
   const [tab, setTab] = useState<TabId>("explore");
+  const firstChapter = (species.sections[0]?.id ?? "life") as ChapterId;
+  const [chapter, setChapter] = useState<ChapterId>(firstChapter);
+  const [careSub, setCareSub] = useState<CareSub>("remember");
   const remembers = REMEMBER_ENABLED.has(species.id);
 
   const tabs: { id: TabId; label: string }[] = [
     { id: "explore", label: "Explore" },
-    ...species.sections.map((s) => ({ id: s.id as TabId, label: s.title })),
-    ...(remembers ? [{ id: "remember" as TabId, label: "Remember" }] : []),
+    ...(species.sections.length ? [{ id: "discover" as TabId, label: "Discover" }] : []),
+    ...(remembers ? [{ id: "remember-care" as TabId, label: "Remember & Care" }] : []),
   ];
 
   useEffect(() => {
@@ -56,27 +116,21 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  const toTop = () => bodyRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+
   const select = (id: TabId, focus = false) => {
     setTab(id);
-    bodyRef.current?.scrollTo({ top: 0 });
+    toTop();
     if (focus) tabRefs.current[id]?.focus();
   };
-
-  const onTabKey = (e: ReactKeyboardEvent) => {
-    const i = tabs.findIndex((t) => t.id === tab);
-    let n = -1;
-    if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
-    else if (e.key === "Home") n = 0;
-    else if (e.key === "End") n = tabs.length - 1;
-    if (n >= 0) {
-      e.preventDefault();
-      const next = tabs[n];
-      if (next) select(next.id, true);
-    }
+  const openChapter = (id: ChapterId, focus = false) => {
+    setChapter(id);
+    select("discover", focus);
   };
 
-  const section = species.sections.find((s) => s.id === tab);
+  const onTabKey = (e: ReactKeyboardEvent) => rovingKey(e, tabs.map((t) => t.id), tab, (id) => select(id, true));
+
+  const section = tab === "discover" ? species.sections.find((s) => s.id === chapter) : undefined;
   const chapterNo = section ? species.sections.indexOf(section) + 1 : 0;
 
   return (
@@ -128,7 +182,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
               aria-controls={`panel-${t.id}`}
               tabIndex={active ? 0 : -1}
               onClick={() => select(t.id)}
-              className={`relative min-h-11 shrink-0 whitespace-nowrap px-3 text-sm transition-colors ${
+              className={`relative min-h-11 flex-1 shrink-0 whitespace-nowrap px-3 text-sm transition-colors ${
                 active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -186,7 +240,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
             <p className="mt-6 text-sm text-muted-foreground">
               Continue with{" "}
               <button
-                onClick={() => select("life", true)}
+                onClick={() => openChapter(firstChapter, true)}
                 className="text-foreground underline decoration-gold/60 underline-offset-4 hover:text-gold"
               >
                 Discover &amp; Learn: A Life
@@ -197,30 +251,37 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
             {species.archive && <ArchiveRecords archive={species.archive} />}
             <SourceList sources={species.sources} label="Sources" />
           </div>
-        ) : tab === "remember" ? (
-          <div role="tabpanel" id="panel-remember" aria-labelledby="tab-remember" tabIndex={0}>
-            <div className="text-right">
-              <button
-                type="button"
-                onClick={() => {
-                  careRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  careRef.current?.focus({ preventScroll: true });
-                }}
-                className="min-h-11 text-sm text-muted-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
-              >
-                Continue to Care ↓
-              </button>
-            </div>
-            <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />
-            <CareEndingCard
-              ref={careRef}
-              speciesName={species.commonName}
-              onBackToStory={() => select("life", true)}
-              onReturnToEarth={onClose}
+        ) : tab === "remember-care" ? (
+          <div role="tabpanel" id="panel-remember-care" aria-labelledby="tab-remember-care">
+            <SubTabs
+              label="Remember and Care"
+              idPrefix="rc"
+              value={careSub}
+              onChange={(id) => { setCareSub(id); toTop(); }}
+              items={[{ id: "remember", label: "Remember" }, { id: "care", label: "Care" }]}
             />
+            <div role="tabpanel" id="rc-panel" aria-labelledby={`rc-tab-${careSub}`} tabIndex={0}>
+              {careSub === "remember" ? (
+                <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />
+              ) : (
+                <CareEndingCard
+                  speciesName={species.commonName}
+                  onBackToStory={() => openChapter(firstChapter, true)}
+                  onReturnToEarth={onClose}
+                />
+              )}
+            </div>
           </div>
         ) : section ? (
-          <article role="tabpanel" id={`panel-${section.id}`} aria-labelledby={`tab-${section.id}`} tabIndex={0}>
+          <div role="tabpanel" id="panel-discover" aria-labelledby="tab-discover">
+          <SubTabs
+            label="Discover chapters"
+            idPrefix="ch"
+            value={chapter}
+            onChange={(id) => { setChapter(id); toTop(); }}
+            items={species.sections.map((s) => ({ id: s.id as ChapterId, label: s.title }))}
+          />
+          <article role="tabpanel" id="ch-panel" aria-labelledby={`ch-tab-${section.id}`} tabIndex={0}>
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">
               Discover &amp; Learn · {chapterNo} of {species.sections.length}
             </p>
@@ -235,6 +296,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
               label="Sources for this section"
             />
           </article>
+          </div>
         ) : null}
       </div>
     </aside>
