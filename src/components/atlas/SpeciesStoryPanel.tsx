@@ -79,7 +79,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
       className="animate-fade-up fixed inset-x-0 bottom-0 z-30 flex max-h-[78dvh] flex-col rounded-t-3xl border-t border-border bg-card/95 shadow-panel backdrop-blur-md md:inset-x-auto md:bottom-6 md:left-6 md:top-24 md:max-h-none md:w-[440px] md:rounded-3xl md:border"
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8">
+      <div className="flex shrink-0 items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8">
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.25em] text-gold">{species.location}</p>
           <h2 id="species-title" className="mt-2 font-display text-3xl leading-tight text-foreground md:text-4xl">
@@ -104,7 +104,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
         role="tablist"
         aria-label="Story sections"
         onKeyDown={onTabKey}
-        className="mt-5 flex gap-1 overflow-x-auto border-b border-border px-4 md:px-6"
+        className="mt-5 flex shrink-0 gap-1 overflow-x-auto border-b border-border px-4 md:px-6"
       >
         {tabs.map((t) => {
           const active = t.id === tab;
