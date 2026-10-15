@@ -1,0 +1,135 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { SPECIES, type Species } from "@/data/species";
+import { SpeciesStoryPanel } from "./SpeciesStoryPanel";
+
+const EarthGlobe = lazy(() => import("./EarthGlobe"));
+
+type Mode = "landing" | "exploring";
+
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+export function AtlasHome() {
+  const [mode, setMode] = useState<Mode>("landing");
+  const [selected, setSelected] = useState<Species | null>(null);
+  const [ready, setReady] = useState(false);
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [texError, setTexError] = useState(false);
+  const exploring = mode === "exploring";
+  const focusSpecies = exploring ? SPECIES[0] : null;
+
+  useEffect(() => setWebgl(hasWebGL()), []);
+  const onReady = useCallback(() => setReady(true), []);
+  const onTexErr = useCallback(() => setTexError(true), []);
+  const close = useCallback(() => setSelected(null), []);
+
+  return (
+    <main className="relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground">
+      {/* Globe stage: right on desktop, upper area on mobile */}
+      <div
+        className={`absolute inset-x-0 top-[22vh] bottom-0 transition-all duration-1000 md:inset-y-0 md:top-0 ${
+          exploring ? "md:left-[18%]" : "md:left-[30%]"
+        }`}
+      >
+        {webgl && (
+          <Suspense fallback={null}>
+            <EarthGlobe
+              species={SPECIES}
+              showMarkers={exploring}
+              focus={focusSpecies}
+              selectedId={selected?.id ?? null}
+              onSelect={(s) => setSelected(s)}
+              onReady={onReady}
+              onTextureError={onTexErr}
+            />
+          </Suspense>
+        )}
+        {webgl && !ready && (
+          <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center">
+            <div className="flex flex-col items-center gap-4 text-muted-foreground">
+              <div className="h-40 w-40 animate-pulse rounded-full bg-atmos/40" />
+              <span className="text-xs uppercase tracking-[0.3em]">Loading Earth…</span>
+            </div>
+          </div>
+        )}
+        {webgl === false && (
+          <div className="absolute inset-0 grid place-items-center p-8 text-center">
+            <div className="max-w-sm">
+              <p className="text-xs uppercase tracking-[0.3em] text-gold">Simplified view</p>
+              <p className="mt-3 text-muted-foreground">
+                Your browser can't display the interactive 3D Earth. You can still open the species
+                stories below.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Header */}
+      <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
+        <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
+        <nav className="text-xs uppercase tracking-[0.25em] text-muted-foreground">The Last Voices</nav>
+      </header>
+
+      {/* Message */}
+      {!exploring && (
+        <section className="animate-fade-up relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+          <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
+            The Earth was never ours alone.
+          </h1>
+          <p className="mt-4 hidden max-w-sm text-muted-foreground md:block">
+            A quiet atlas of species we have lost — anchored in place, grounded in evidence.
+          </p>
+          <button
+            onClick={() => setMode("exploring")}
+            className="fixed bottom-8 left-1/2 z-20 min-h-12 -translate-x-1/2 rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-primary-foreground transition-transform hover:scale-[1.03] md:static md:mt-8 md:translate-x-0"
+          >
+            Begin Exploring
+          </button>
+        </section>
+      )}
+
+      {/* Exploring helpers */}
+      {exploring && !selected && (
+        <div className="animate-fade-up absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center">
+          <p className="text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
+          <div className="flex gap-2">
+            {SPECIES.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => setSelected(s)}
+                className="min-h-11 rounded-full border border-gold/50 px-5 text-sm text-foreground transition-colors hover:bg-gold/15"
+              >
+                Open {s.commonName}
+              </button>
+            ))}
+            <button
+              onClick={() => setMode("landing")}
+              className="min-h-11 rounded-full border border-border px-5 text-sm text-muted-foreground hover:text-foreground"
+            >
+              Back
+            </button>
+          </div>
+        </div>
+      )}
+
+      {texError && (
+        <p role="alert" className="absolute right-6 top-20 z-20 text-xs text-muted-foreground">
+          Earth imagery failed to load — showing a plain globe.
+        </p>
+      )}
+
+      {selected && <SpeciesStoryPanel species={selected} onClose={close} />}
+
+      <p className="absolute bottom-2 right-4 z-10 hidden text-[10px] text-muted-foreground/70 md:block">
+        Earth imagery: NASA Blue Marble (public domain)
+      </p>
+    </main>
+  );
+}
