@@ -5,7 +5,8 @@ import type { Species } from "@/data/species";
 type Props = {
   species: Species[];
   showMarkers: boolean;
-  focus: Species | null;
+  /** Explicit camera request; `id` changes on every user selection. */
+  focus: { species: Species; id: number } | null;
   selectedId: string | null;
   onSelect: (s: Species) => void;
   onReady: () => void;
@@ -28,6 +29,8 @@ export default function EarthGlobe({
   const wrap = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [texOk, setTexOk] = useState(true);
+  const [globeReady, setGlobeReady] = useState(false);
+  const appliedFocusId = useRef<number | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
 
@@ -53,7 +56,7 @@ export default function EarthGlobe({
   // Controls: limited zoom, gentle idle rotation only on landing.
   useEffect(() => {
     const g = ref.current;
-    if (!g) return;
+    if (!globeReady || !g) return;
     const c = g.controls() as unknown as {
       autoRotate: boolean;
       autoRotateSpeed: number;
@@ -70,17 +73,21 @@ export default function EarthGlobe({
     c.enableDamping = true;
     c.autoRotate = !showMarkers && !reduced;
     c.autoRotateSpeed = 0.35;
-  }, [showMarkers, size.w]);
+  }, [showMarkers, size.w, globeReady]);
 
+  // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
-    if (!focus || !ref.current) return;
+    if (!focus || !globeReady || !ref.current) return;
+    if (appliedFocusId.current === focus.id) return;
+    appliedFocusId.current = focus.id;
+    const target = focus.species;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const altitude = (wrap.current?.clientWidth ?? 1024) < 768 ? 2.4 : 1.9;
     ref.current.pointOfView(
-      { lat: focus.anchor.lat - 4, lng: focus.anchor.lng, altitude },
+      { lat: target.anchor.lat - 4, lng: target.anchor.lng, altitude },
       reduced ? 0 : 1800,
     );
-  }, [focus]);
+  }, [focus, globeReady]);
 
   const markers = useMemo(() => (showMarkers ? species : []), [showMarkers, species]);
 
@@ -98,7 +105,10 @@ export default function EarthGlobe({
           atmosphereColor="#a9c8dd"
           atmosphereAltitude={0.16}
           showGraticules={false}
-          onGlobeReady={onReady}
+          onGlobeReady={() => {
+            setGlobeReady(true);
+            onReady();
+          }}
           animateIn
           htmlElementsData={markers}
           htmlLat={(d) => (d as Species).anchor.lat}
