@@ -2,9 +2,13 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import { X, ExternalLink } from "lucide-react";
 import type { Species, SourceRef } from "@/data/species";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
+import { RemembranceBlock } from "./RemembranceBlock";
+
+/** Species that currently offer the Remember experience. */
+const REMEMBER_ENABLED = new Set(["kauai-oo"]);
 
 type Props = { species: Species; onClose: () => void };
-type TabId = "explore" | Species["sections"][number]["id"];
+type TabId = "explore" | "remember" | Species["sections"][number]["id"];
 
 function SourceList({ sources, label }: { sources: SourceRef[]; label: string }) {
   return (
@@ -35,10 +39,12 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const bodyRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<TabId>("explore");
+  const remembers = REMEMBER_ENABLED.has(species.id);
 
   const tabs: { id: TabId; label: string }[] = [
     { id: "explore", label: "Explore" },
     ...species.sections.map((s) => ({ id: s.id as TabId, label: s.title })),
+    ...(remembers ? [{ id: "remember" as TabId, label: "Remember" }] : []),
   ];
 
   useEffect(() => {
@@ -188,6 +194,10 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
             {species.archive && <ArchiveFeature archive={species.archive} />}
             {species.archive && <ArchiveRecords archive={species.archive} />}
             <SourceList sources={species.sources} label="Sources" />
+          </div>
+        ) : tab === "remember" ? (
+          <div role="tabpanel" id="panel-remember" aria-labelledby="tab-remember" tabIndex={0}>
+            <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />
           </div>
         ) : section ? (
           <article role="tabpanel" id={`panel-${section.id}`} aria-labelledby={`tab-${section.id}`} tabIndex={0}>
