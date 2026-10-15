@@ -4,19 +4,20 @@ import type { ArchiveExhibit as Exhibit } from "@/data/species";
 export function ArchiveFeature({ archive }: { archive: Exhibit }) {
   const f = archive.featured;
   return (
-    <section aria-labelledby="archive-feature" className="-mx-6 md:-mx-8">
-      <figure className="border-y border-border bg-deep/60">
-        <div className="bg-secondary/30 p-3">
+    <section aria-labelledby="archive-feature" className="mt-8">
+      <h4 className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Supporting archival evidence</h4>
+      <figure className="mt-3 rounded-2xl border border-border bg-deep/40">
+        <div className="p-3 pb-0">
           <img
             src={f.image.src}
             alt={f.image.alt}
             width={f.image.width}
             height={f.image.height}
             loading="lazy"
-            className="block h-auto w-full rounded-md"
+            className="block h-auto max-h-48 w-full rounded-md object-contain bg-secondary/30"
           />
         </div>
-        <figcaption className="px-6 pb-5 pt-4 md:px-8">
+        <figcaption className="px-4 pb-4 pt-3">
           <p className="text-[10px] uppercase tracking-[0.28em] text-gold">{f.label}</p>
           <h3 id="archive-feature" className="mt-1.5 font-display text-xl leading-snug text-foreground">
             {f.title}
@@ -82,7 +83,9 @@ export function ArchiveRecords({ archive }: { archive: Exhibit }) {
                   <p className="mt-0.5 text-xs text-muted-foreground">{r.meta}</p>
                   <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                     {pending && <Lock className="h-3 w-3" aria-hidden />}
-                    {pending ? "Rights review pending · external archive reference only" : "Approved · shown above"}
+                    {pending
+                      ? "Rights for in-app reuse pending · link to source only"
+                      : "Approved · catalogue record shown above"}
                   </p>
                 </div>
                 <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-gold" aria-hidden />

@@ -133,7 +133,7 @@ export const SPECIES: Species[] = [
     archive: {
       featured: {
         registryId: "kauai-specimen-01",
-        label: "Museum specimen record",
+        label: "Historical specimen catalogue record · not a photograph of the bird",
         title: "Smithsonian catalogue ledger, USNM 116776–116800",
         caption:
           "The image attached to the Smithsonian's record for this specimen is a handwritten catalogue page rather than a photograph of the bird. Its final rows enter Moho braccatus from Kauaʻi, with the Hawaiian name “Oo” noted in the remarks.",

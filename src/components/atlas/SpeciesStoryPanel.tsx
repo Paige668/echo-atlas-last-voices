@@ -76,7 +76,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="species-title"
-      className="animate-fade-up fixed inset-x-0 bottom-0 z-30 flex max-h-[78dvh] flex-col rounded-t-3xl border-t border-border bg-card/95 shadow-panel backdrop-blur-md md:inset-x-auto md:bottom-6 md:left-6 md:top-24 md:max-h-none md:w-[440px] md:rounded-3xl md:border"
+      className="animate-fade-up fixed inset-x-0 bottom-0 z-30 flex max-h-[78dvh] flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card/95 shadow-panel backdrop-blur-md md:inset-x-auto md:bottom-6 md:left-6 md:top-24 md:max-h-none md:w-[440px] md:rounded-3xl md:border"
     >
       {/* Header */}
       <div className="flex shrink-0 items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8">
@@ -104,7 +104,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
         role="tablist"
         aria-label="Story sections"
         onKeyDown={onTabKey}
-        className="mt-5 flex shrink-0 gap-1 overflow-x-auto border-b border-border px-4 md:px-6"
+        className="mt-5 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b border-border px-4 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map((t) => {
           const active = t.id === tab;
@@ -137,11 +137,10 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
       </div>
 
       {/* Body */}
-      <div ref={bodyRef} className="flex-1 overflow-y-auto px-6 pb-8 pt-6 md:px-8">
+      <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-6 pb-8 pt-6 md:px-8">
         {tab === "explore" ? (
           <div role="tabpanel" id="panel-explore" aria-labelledby="tab-explore" tabIndex={0}>
-            {species.archive && <ArchiveFeature archive={species.archive} />}
-            <p className="mt-7 max-w-prose font-display text-[19px] leading-relaxed text-foreground/95">{species.intro}</p>
+            <p className="max-w-prose font-display text-[19px] leading-relaxed text-foreground/95">{species.intro}</p>
 
             <dl className="mt-6 grid gap-5 text-sm">
               <div>
@@ -186,6 +185,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
               </button>
             </p>
 
+            {species.archive && <ArchiveFeature archive={species.archive} />}
             {species.archive && <ArchiveRecords archive={species.archive} />}
             <SourceList sources={species.sources} label="Sources" />
           </div>
