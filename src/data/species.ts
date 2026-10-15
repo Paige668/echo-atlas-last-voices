@@ -1,6 +1,8 @@
 // Verified species data. Source: Echo Atlas research file 01_species-data/kauai-oo.md
 // Only add species here once their research file is verified. No archival media
 // with Pending/Rejected license status may be referenced as embedded media.
+import ledger from "@/assets/usnm-ledger.jpg.asset.json";
+import ledgerDetail from "@/assets/usnm-ledger-detail.jpg.asset.json";
 
 export type SourceRef = { label: string; url: string };
 
@@ -31,6 +33,36 @@ export type Species = {
   habitat: string;
   sources: SourceRef[];
   sections: StorySection[];
+  archive?: ArchiveExhibit;
+};
+
+/** Hosted image — only for assets marked Approved in the License Registry. */
+export type ArchiveImage = { src: string; alt: string; width: number; height: number };
+
+export type ArchiveExhibit = {
+  /** Approved, hosted archival object (License Registry: Approved). */
+  featured: {
+    registryId: string;
+    label: string;
+    title: string;
+    caption: string;
+    image: ArchiveImage;
+    detail?: ArchiveImage & { caption: string };
+    facts: { term: string; value: string }[];
+    credit: string;
+    license: string;
+    licenseUrl: string;
+    recordUrl: string;
+  };
+  /** Records listed for depth. Pending items are external references only — never embedded. */
+  records: {
+    registryId: string;
+    kind: "Museum specimen" | "Historical audio record" | "Historical film record";
+    title: string;
+    meta: string;
+    rights: "Approved" | "Rights review pending";
+    url: string;
+  }[];
 };
 
 export const SPECIES: Species[] = [
