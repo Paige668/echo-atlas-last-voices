@@ -3,6 +3,7 @@ import { X, ExternalLink } from "lucide-react";
 import type { Species, SourceRef } from "@/data/species";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
 import { RemembranceBlock } from "./RemembranceBlock";
+import { CareEndingCard } from "./CareEndingCard";
 
 /** Species that currently offer the Remember experience. */
 const REMEMBER_ENABLED = new Set(["kauai-oo"]);
@@ -38,6 +39,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const bodyRef = useRef<HTMLDivElement>(null);
+  const careRef = useRef<HTMLHeadingElement>(null);
   const [tab, setTab] = useState<TabId>("explore");
   const remembers = REMEMBER_ENABLED.has(species.id);
 
@@ -197,7 +199,25 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
           </div>
         ) : tab === "remember" ? (
           <div role="tabpanel" id="panel-remember" aria-labelledby="tab-remember" tabIndex={0}>
+            <div className="text-right">
+              <button
+                type="button"
+                onClick={() => {
+                  careRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  careRef.current?.focus({ preventScroll: true });
+                }}
+                className="min-h-11 text-sm text-muted-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
+              >
+                Continue to Care ↓
+              </button>
+            </div>
             <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />
+            <CareEndingCard
+              ref={careRef}
+              speciesName={species.commonName}
+              onBackToStory={() => select("life", true)}
+              onReturnToEarth={onClose}
+            />
           </div>
         ) : section ? (
           <article role="tabpanel" id={`panel-${section.id}`} aria-labelledby={`tab-${section.id}`} tabIndex={0}>
