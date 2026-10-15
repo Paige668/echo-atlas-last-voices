@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { X, ExternalLink } from "lucide-react";
 import type { Species, SourceRef } from "@/data/species";
+import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
 
 type Props = { species: Species; onClose: () => void };
 type TabId = "explore" | Species["sections"][number]["id"];
@@ -139,7 +140,8 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
       <div ref={bodyRef} className="flex-1 overflow-y-auto px-6 pb-8 pt-6 md:px-8">
         {tab === "explore" ? (
           <div role="tabpanel" id="panel-explore" aria-labelledby="tab-explore" tabIndex={0}>
-            <p className="max-w-prose text-[15px] leading-relaxed text-foreground/90">{species.intro}</p>
+            {species.archive && <ArchiveFeature archive={species.archive} />}
+            <p className="mt-7 max-w-prose font-display text-[19px] leading-relaxed text-foreground/95">{species.intro}</p>
 
             <dl className="mt-6 grid gap-5 text-sm">
               <div>
@@ -184,6 +186,7 @@ export function SpeciesStoryPanel({ species, onClose }: Props) {
               </button>
             </p>
 
+            {species.archive && <ArchiveRecords archive={species.archive} />}
             <SourceList sources={species.sources} label="Sources" />
           </div>
         ) : section ? (
