@@ -1,6 +1,8 @@
 // Verified species data. Source: Echo Atlas research file 01_species-data/kauai-oo.md
 // Only add species here once their research file is verified. No archival media
 // with Pending/Rejected license status may be referenced as embedded media.
+import ledger from "@/assets/usnm-ledger.jpg.asset.json";
+import ledgerDetail from "@/assets/usnm-ledger-detail.jpg.asset.json";
 
 export type SourceRef = { label: string; url: string };
 
@@ -31,6 +33,36 @@ export type Species = {
   habitat: string;
   sources: SourceRef[];
   sections: StorySection[];
+  archive?: ArchiveExhibit;
+};
+
+/** Hosted image — only for assets marked Approved in the License Registry. */
+export type ArchiveImage = { src: string; alt: string; width: number; height: number };
+
+export type ArchiveExhibit = {
+  /** Approved, hosted archival object (License Registry: Approved). */
+  featured: {
+    registryId: string;
+    label: string;
+    title: string;
+    caption: string;
+    image: ArchiveImage;
+    detail?: ArchiveImage & { caption: string };
+    facts: { term: string; value: string }[];
+    credit: string;
+    license: string;
+    licenseUrl: string;
+    recordUrl: string;
+  };
+  /** Records listed for depth. Pending items are external references only — never embedded. */
+  records: {
+    registryId: string;
+    kind: "Museum specimen" | "Historical audio record" | "Historical film record";
+    title: string;
+    meta: string;
+    rights: "Approved" | "Rights review pending";
+    url: string;
+  }[];
 };
 
 export const SPECIES: Species[] = [
@@ -98,5 +130,39 @@ export const SPECIES: Species[] = [
         sourceIdx: [0],
       },
     ],
+    archive: {
+      featured: {
+        registryId: "kauai-specimen-01",
+        label: "Museum specimen record",
+        title: "Smithsonian catalogue ledger, USNM 116776–116800",
+        caption:
+          "The image attached to the Smithsonian's record for this specimen is a handwritten catalogue page rather than a photograph of the bird. Its final rows enter Moho braccatus from Kauaʻi, with the Hawaiian name “Oo” noted in the remarks.",
+        image: { src: ledger.url, alt: "Handwritten Smithsonian bird catalogue ledger, two facing pages listing Kauaʻi bird specimens", width: 1600, height: 1287 },
+        detail: {
+          src: ledgerDetail.url,
+          alt: "Close-up of ledger rows reading “Moho braccata” with male, female and juvenile entries",
+          width: 1520,
+          height: 474,
+          caption: "Detail: the Moho braccatus entries.",
+        },
+        facts: [
+          { term: "Catalogue no.", value: "USNM 116800" },
+          { term: "Preparation", value: "Skin: whole · male, juvenile" },
+          { term: "Collector", value: "V. Knudsen" },
+          { term: "Collected", value: "1800s (exact date not recorded)" },
+          { term: "Place", value: "Kauai Island, Main Hawaiian Islands" },
+        ],
+        credit: "Smithsonian National Museum of Natural History, Division of Birds. Source: Smithsonian Institution (record nmnhvz_11799616).",
+        license: "CC0 / public domain",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        recordUrl: "https://www.si.edu/object/moho-braccatus%3Anmnhvz_11799616",
+      },
+      records: [
+        { registryId: "kauai-specimen-01", kind: "Museum specimen", title: "USNM 116800 · study skin", meta: "Smithsonian NMNH · collected by V. Knudsen", rights: "Approved", url: "https://www.si.edu/object/moho-braccatus%3Anmnhvz_11799616" },
+        { registryId: "kauai-audio-ml6049", kind: "Historical audio record", title: "Song · ML6049", meta: "C. Fred Zeillemaker · 6 June 1975 · Alakaʻi Swamp", rights: "Rights review pending", url: "https://macaulaylibrary.org/asset/6049" },
+        { registryId: "kauai-audio-ml228099", kind: "Historical audio record", title: "Song · ML228099", meta: "Jim Jacobi · May 1986 · Alakaʻi Swamp · playback used", rights: "Rights review pending", url: "https://macaulaylibrary.org/asset/228099" },
+        { registryId: "kauai-video-ml471756", kind: "Historical film record", title: "8mm film · ML471756", meta: "John L. Sincock · filming date unknown · Kauaʻi", rights: "Rights review pending", url: "https://macaulaylibrary.org/asset/471756" },
+      ],
+    },
   },
 ];
