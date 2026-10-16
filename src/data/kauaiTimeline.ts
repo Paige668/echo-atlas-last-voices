@@ -35,15 +35,15 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1986", kind: "A Song Recorded", title: "A Voice from Alakaʻi",
     description: "In May 1986, Jim Jacobi recorded the song of a Kauaʻi ʻōʻō in Alakaʻi Swamp.",
-    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099", embed: { src: "https://macaulaylibrary.org/asset/228099/embed", width: 640, height: 510 } },
+    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099", embed: { src: "https://macaulaylibrary.org/asset/228099/embed", width: 900, height: 510 } },
     source: { label: "Macaulay Library · ML228099", url: "https://macaulaylibrary.org/asset/228099" },
     detail: "Archive metadata notes “Playback used”. It is not documented as the species' last song.",
   },
   {
     year: "1987", kind: "The Last Credible Record", title: "The Last Credible Record",
-    description: "On April 28, 1987, a field biologist received a vocal response after playing a recorded call. This is the last plausible record of the species.",
+    description: "On April 28, 1987, a biologist received a vocal response after playing a recorded call. The map shows historical forest bird records on Kauaʻi, not the location of that specific encounter.",
     media: { type: "Scientific record", label: "Figure 19 · Kauaʻi ʻakialoa, Kauaʻi nukupuʻu, Kauaʻi ʻōʻō & kāmaʻo distribution", meta: ["Draft Revised Recovery Plan for Hawaiian Forest Birds, U.S. Fish and Wildlife Service, August 2003, p. 136", "Map sources: Hawaiʻi Forest Bird Interagency Database Project; Hawaiʻi Natural Heritage Program", "General multi-species historical distribution map · it does not document the April 28, 1987 event", "No photograph, film or sound of the 1987 event is presented"], url: "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-LPS39648/pdf/GOVPUB-I49-PURL-LPS39648.pdf", image: { src: fig19.url, alt: "Figure 19 from the 2003 USFWS recovery plan: contour map of Kauaʻi's interior marking historical, Sincock (1968–1973) and recent (1981–1989) records of four forest bird species, including the Kauaʻi ʻōʻō", credit: "USFWS 2003 · Figure 19", fit: "contain" } },
-    label: "Historical distribution map · USFWS 2003 · not a record of the 1987 event",
+    label: "Historical forest bird distribution · USFWS (2003)",
     source: { label: "USFWS 2023 final rule", url: FR_2023 },
     detail: "The last credible record is not the same as a confirmed date of extinction.",
   },
