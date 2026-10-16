@@ -625,3 +625,22 @@
 .ea-trace-line { font-size: 10.5px; color: color-mix(in oklab, var(--gold) 70%, var(--muted-foreground)); }
 .ea-globe-wrap[data-focus="on"] .ea-trace { opacity: var(--focus-marker-opacity) !important; }
 @media (prefers-reduced-motion: reduce) { .ea-trace-card, .ea-trace[data-preview="on"] .ea-trace-card, .ea-trace[data-pinned="on"] .ea-trace-card { transition: none; } }
+
+/* Stage 6B.2 · trace awakening + image reveal (no scene fade) */
+.ea-trace-btn { width: 34px; height: 34px; }
+.ea-trace-dot { position: relative; width: 8px; height: 8px; opacity: .9; background: color-mix(in oklab, var(--gold) 60%, var(--foreground)); box-shadow: 0 0 6px 1px color-mix(in oklab, var(--gold) 55%, transparent), 0 0 14px 3px color-mix(in oklab, var(--gold) 22%, transparent); transition: transform .2s ease-out, opacity .2s ease-out, box-shadow .2s ease-out; }
+.ea-trace-glow, .ea-trace-halo { position: absolute; border-radius: 9999px; pointer-events: none; }
+.ea-trace-glow { width: 18px; height: 18px; background: radial-gradient(circle, color-mix(in oklab, var(--gold) 34%, transparent) 0%, transparent 70%); animation: ea-trace-breathe 4.2s ease-in-out infinite; transition: transform .22s ease-out, opacity .22s ease-out; }
+.ea-trace-halo { width: 12px; height: 12px; border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); opacity: 0; transform: scale(.6); transition: transform .24s ease-out, opacity .24s ease-out; }
+@keyframes ea-trace-breathe { 0%,100% { transform: scale(1); opacity: .65; } 50% { transform: scale(1.3); opacity: 1; } }
+.ea-trace[data-preview="on"] .ea-trace-dot, .ea-trace[data-pinned="on"] .ea-trace-dot, .ea-trace-btn:hover .ea-trace-dot { transform: scale(1.3); opacity: 1; background: var(--foreground); box-shadow: 0 0 8px 2px color-mix(in oklab, var(--gold) 75%, transparent), 0 0 22px 6px color-mix(in oklab, var(--gold) 30%, transparent); }
+.ea-trace[data-preview="on"] .ea-trace-glow, .ea-trace[data-pinned="on"] .ea-trace-glow, .ea-trace-btn:hover .ea-trace-glow { animation: none; transform: scale(1.9); opacity: 1; }
+.ea-trace[data-preview="on"] .ea-trace-halo, .ea-trace[data-pinned="on"] .ea-trace-halo, .ea-trace-btn:hover .ea-trace-halo { opacity: .8; transform: scale(2.1); }
+.ea-trace-card { max-width: min(220px, 60vw); white-space: normal; }
+.ea-trace-name, .ea-trace-region, .ea-trace-line, .ea-trace-tag { white-space: nowrap; }
+.ea-trace-card img { display: block; width: 190px; max-width: 100%; max-height: 26vh; object-fit: contain; margin: 2px 0 5px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--gold) 20%, transparent); filter: sepia(.12) saturate(.9); opacity: 0; transition: opacity .3s ease-out .12s; }
+.ea-trace[data-preview="on"] .ea-trace-card img, .ea-trace[data-pinned="on"] .ea-trace-card img { opacity: 1; }
+.ea-trace-kind, .ea-trace-credit { font-size: 8.5px; letter-spacing: .03em; color: var(--muted-foreground); opacity: .8; margin-top: 2px; }
+.ea-trace-credit { font-size: 8px; opacity: .65; margin-top: 0; }
+.ea-trace-kind:empty, .ea-trace-credit:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ea-trace-glow { animation: none; } .ea-trace-dot, .ea-trace-glow, .ea-trace-halo, .ea-trace-card img { transition: none; } }
