@@ -59,4 +59,4 @@ const IMAGES: Record<string, TraceImage> = {
   "caribbean-monk-seal": { src: i_caribbean_monk_seal.url, kind: "Photograph", caption: "New York Aquarium, c. 1910", commons: "https://commons.wikimedia.org/wiki/File:Cms-newyorkzoologicalsociety1910.jpg" },
   "falkland-islands-wolf": { src: i_falkland_islands_wolf.url, kind: "Museum specimen", caption: "Specimen, Otago Museum", credit: "Photo: Kane Fleury · CC BY 4.0", commons: "https://commons.wikimedia.org/wiki/File:Falkland_Island_wolf,_Dusicyon_australis_OMNZVT2369_!1pub_(cropped).jpg" },
 };
-for (const tr of ARCHIVE_TRACES) tr.image = IMAGES[tr.id];
+for (const tr of ARCHIVE_TRACES) { const im = IMAGES[tr.id]; if (im) tr.image = im; }
