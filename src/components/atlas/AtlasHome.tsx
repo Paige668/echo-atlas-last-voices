@@ -89,7 +89,7 @@ export function AtlasHome() {
 
       {/* Message */}
       {!exploring && (
-        <section className="animate-fade-up relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+        <section className="ea-home-message animate-fade-up relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
           <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
             The Earth was never ours alone.
           </h1>

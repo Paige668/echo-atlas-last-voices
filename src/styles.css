@@ -151,10 +151,10 @@
    encounter and cinematic-focus tokens intentionally stay untouched. */
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
 .ea-home > header,
-.ea-home > section,
+.ea-home-message,
 .ea-home-helpers .text-foreground { color: var(--homepage-ink); }
 .ea-home > header .text-muted-foreground,
-.ea-home > section .text-muted-foreground,
+.ea-home-message .text-muted-foreground,
 .ea-home-helpers .text-muted-foreground,
 .ea-home > p { color: var(--homepage-muted-ink); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
