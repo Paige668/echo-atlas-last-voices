@@ -16,6 +16,9 @@ type Props = {
 const TEXTURE = "/textures/earth-blue-marble.jpg";
 const BUMP = "/textures/earth-topology.png";
 
+/** Only one marker preview may be open at a time. */
+let openPreview: HTMLElement | null = null;
+
 export default function EarthGlobe({
   species,
   showMarkers,
@@ -129,16 +132,59 @@ export default function EarthGlobe({
             el.className = "ea-marker";
             el.dataset["selected"] = String(selectedId === s.id);
             el.innerHTML = `
-              <button type="button" aria-label="Open story: ${s.commonName}, ${s.location}" class="ea-marker-btn">
+              <button type="button" aria-label="Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}" class="ea-marker-btn">
                 <span class="ea-marker-pulse"></span>
                 <span class="ea-marker-dot"></span>
                 <span class="ea-marker-label"><span class="ea-marker-name">${s.commonName}</span><span class="ea-marker-place"><svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${s.id === "kauai-oo" ? "Kauaʻi Island, Hawaiʻi" : s.location}</span></span>
-              </button>`;
+              </button>
+              <div class="ea-preview" aria-hidden="true">
+                <span class="ea-preview-name"></span>
+                <span class="ea-preview-meta"><span class="ea-preview-region"></span><span class="ea-preview-status"></span></span>
+                <span class="ea-preview-line"></span>
+              </div>`;
             const btn = el.querySelector("button");
             if (!btn) return el;
+            const set = (sel: string, t: string) => {
+              const n = el.querySelector(sel);
+              if (n) n.textContent = t;
+            };
+            set(".ea-preview-name", s.commonName);
+            set(".ea-preview-region", s.preview.region);
+            set(".ea-preview-status", s.status);
+            set(".ea-preview-line", s.preview.line);
+            const show = () => {
+              if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
+              const r = btn.getBoundingClientRect();
+              const W = window.innerWidth;
+              const H = window.innerHeight;
+              // Flip away from viewport edges so the card stays on screen and off the marker.
+              el.dataset["side"] = r.left + 300 > W ? "left" : "right";
+              el.dataset["vert"] = r.top < 140 ? "below" : r.bottom + 40 > H ? "above" : "mid";
+              el.dataset["preview"] = "on";
+              openPreview = el;
+            };
+            const hide = () => {
+              el.dataset["preview"] = "off";
+              if (openPreview === el) openPreview = null;
+            };
+            btn.addEventListener("pointerenter", (e) => {
+              if (e.pointerType === "mouse") show();
+            });
+            btn.addEventListener("pointerleave", hide);
+            btn.addEventListener("focus", () => {
+              if (btn.matches(":focus-visible")) show();
+            });
+            btn.addEventListener("blur", hide);
+            btn.addEventListener("keydown", (e) => {
+              if (e.key === "Escape" && el.dataset["preview"] === "on") {
+                e.stopPropagation();
+                hide();
+              }
+            });
             btn.addEventListener("pointerdown", (e) => e.stopPropagation());
             btn.addEventListener("click", (e) => {
               e.stopPropagation();
+              hide();
               onSelectRef.current(s);
             });
             return el;
