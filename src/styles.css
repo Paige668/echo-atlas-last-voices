@@ -351,3 +351,10 @@
 @keyframes ea-tl-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ea-tl-media, .ea-species-context { transition-property: opacity, visibility, transform; }
 .ea-tl-card { animation: none; } .ea-tl-fill, .ea-tl-thumb { transition: none; } }
+
+/* Build 05B.9 · wider 1986 Cornell audio player (Discover desktop only): side panels stop overlapping the frame, the card stays inside the viewport, and the player box is capped to the gap between them. */
+@media (min-width: 768px) {
+  .ea-encounter.is-wide-audio { --overlap: 0px; --wa-card: min(21vw, 284px); --wa-card-left: min(calc(50% + var(--mw) / 2), calc(100% - var(--wa-card) - 16px)); }
+  .ea-encounter.is-wide-audio .ea-species-context, .ea-encounter.is-wide-audio .ea-card-reveal { left: var(--wa-card-left); }
+  .ea-encounter.is-wide-audio .ea-tl-embed-box { max-width: calc(2 * (min(var(--mw) / 2, 50vw - var(--wa-card) - 16px) - 14px)); margin-inline: auto; }
+}
