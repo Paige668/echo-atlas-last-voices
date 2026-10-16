@@ -1,0 +1,6 @@
+# Build 05A.2
+- [x] Restore the Figma encounter composition and staggered entry.
+- [x] Investigate Cornell film and apply the external-link fallback; official embed HTML and noncommercial eligibility remain unconfirmed.
+- [x] Preserve Discover, Remember and Care; browser-check chapters, flower persistence, focus and return to Earth.
+- [ ] Direct film playback — blocked on official embed HTML and confirmation of permitted noncommercial use.
+- [ ] Globe marker and 3D rotation/zoom regression check — requires a browser/device capable of rendering the existing Earth scene.
