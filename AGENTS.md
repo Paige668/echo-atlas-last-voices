@@ -10,5 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Keep Species Encounter as a self-contained exhibition stage with on-demand reading views; scope its tokens and fonts so changes do not affect the Earth experience.
-- Encounter dismissal must exclude interactive controls and reading content; apply mouse parallax through local translation variables with reduced-motion opt-out to preserve player interaction and layout transforms.
+- Encounter closes only via the round X or top-layer Escape (never background clicks), and timeline drags use window-level pointer listeners so lost pointer capture cannot break or close them; apply mouse parallax through local translation variables with reduced-motion opt-out.
 - Treat official archival player integration as a verification gate: require official embed HTML and applicable reuse eligibility, otherwise show the original source link with approved supporting evidence, never a guessed iframe URL.
