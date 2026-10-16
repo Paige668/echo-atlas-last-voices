@@ -161,7 +161,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const back = () => { setView("exhibit"); navRefs.current[view]?.focus(); };
 
   // Only the round X (or Escape at the top layer) returns to Earth; background clicks never close.
-  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""} ${isTimeline && (ev?.media.type === "Sound recording" || ev?.media.type === "Historical film") && !focused ? "is-wide-audio" : ""}`}>
+  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""} ${isTimeline && ev?.media.type === "Sound recording" && !focused ? "is-wide-audio" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
       <div className="ea-wordmark"><span>Echo Atlas</span><span className="ea-divider" aria-hidden /><span>The Last Voices</span></div>
     </header>
