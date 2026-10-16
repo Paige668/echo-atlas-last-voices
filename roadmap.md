@@ -1,7 +1,7 @@
 # Build 05A.2
 ## Stage 6 · Earth brightness
-- [ ] Slightly lift existing ambient illumination; preserve textures, composition and interactions.
-- [ ] Verify normal Earth and featured-preview focus/return visually; report exact values and remaining verification limits.
+- [x] Slightly lift existing ambient illumination; preserve textures, composition and interactions.
+- [x] Verify normal Earth and featured-preview focus/return visually; report exact values and remaining verification limits. Browser confirmed 3 featured + 12 trace elements, hover photo, hold, focus return and keyboard encounter opening; real-device touch and full 15-marker interaction coverage remain manual checks.
 
 - [x] Restore the Figma encounter composition and staggered entry.
 - [x] Investigate Cornell film and apply the external-link fallback; official embed HTML and noncommercial eligibility remain unconfirmed.
