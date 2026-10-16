@@ -187,10 +187,15 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && timeline && <div className="ea-timeline ea-interface" inert={focused}>
         <div ref={trackRef} role="slider" tabIndex={0} aria-label="Historical timeline" aria-valuemin={0} aria-valuemax={timeline.length - 1} aria-valuenow={tIdx} aria-valuetext={`${timeline[tIdx]?.year} · ${timeline[tIdx]?.title}`}
           className={`ea-tl-track ${dragging ? "is-dragging" : ""}`} style={{ "--tl-pos": `${dragPos ?? (tIdx / (timeline.length - 1)) * 100}%` } as CSSProperties}
-          onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); scrub(e.clientX); }}
-          onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) scrub(e.clientX); }}
-          onPointerUp={() => { setDragging(false); setDragPos(null); }}
-          onPointerCancel={() => { setDragging(false); setDragPos(null); }}
+          onPointerDown={e => {
+            if (e.button !== 0) return;
+            e.preventDefault(); e.currentTarget.focus();
+            // Window-level listeners: robust even if pointer capture is lost (e.g. an embed loading mid-drag).
+            setDragging(true); scrub(e.clientX);
+            const move = (ev: PointerEvent) => scrub(ev.clientX);
+            const end = () => { setDragging(false); setDragPos(null); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end); };
+            window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+          }}
           onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>
           <span className="ea-tl-rail" /><span className="ea-tl-fill" /><span className="ea-tl-thumb" />
         </div>
