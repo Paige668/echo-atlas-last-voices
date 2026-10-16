@@ -174,7 +174,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
         <div className="ea-tl-stage">
           {ev.media.embed
-            ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — ${ev.media.meta.at(-1) ?? "official archive player"}`} />
+            ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
                         : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
               <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
               <h3>{ev.media.record.heading}</h3>
