@@ -49,3 +49,7 @@
 - [x] Continuous scene: final text fades while the mounted Earth crossfades in beneath (1.4s opacity fade, onFading → exploring + globe-ready guard; no blank flash, no second Globe).
 - [x] 13 tests pass; browser-verified at 1058×637: invitation, beats, crossfade, 15 markers, returning-visitor landing, no page errors. Manual: real-device feel, screen reader, mobile.
 - [ ] Stage 7C (bird silhouette, Kauaʻi-first arrival, staggered marker reveal) — reserved, not started.
+
+# Stage 7B · Replay Opening fix
+- [x] Added a quiet "Replay Opening" control in the homepage header: restarts the invitation instantly, works repeatedly without refresh or storage clearing; first-visit behavior unchanged.
+- [x] 15 tests pass; browser-verified: first visit, skip, replay, silent-path completion, second replay + Escape, encounter close does not reopen, no page errors.
