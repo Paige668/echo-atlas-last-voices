@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { Species } from "@/data/species";
+import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
+import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
 
 type Props = {
   species: Species[];
@@ -15,6 +17,12 @@ type Props = {
 
 const TEXTURE = "/textures/earth-blue-marble.jpg";
 const BUMP = "/textures/earth-topology.png";
+
+/** Hover photos: only hosted images whose licence permits reuse. Kauaʻi ʻōʻō has none yet. */
+const MARKER_PHOTOS: Record<string, { src: string; credit: string }> = {
+  thylacine: { src: THYLACINE_PHOTO_1928.src, credit: "Harry Burrell, c. 1928 · Public domain" },
+  "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, credit: "Peter Wilton, 2009 · CC BY 2.0" },
+};
 
 /** Only one marker preview may be open at a time. */
 let openPreview: HTMLElement | null = null;
@@ -135,12 +143,10 @@ export default function EarthGlobe({
               <button type="button" aria-label="Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}" class="ea-marker-btn">
                 <span class="ea-marker-pulse"></span>
                 <span class="ea-marker-dot"></span>
-                <span class="ea-marker-label"><span class="ea-marker-name">${s.commonName}</span><span class="ea-marker-place"><svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${s.id === "kauai-oo" ? "Kauaʻi Island, Hawaiʻi" : s.location}</span></span>
               </button>
               <div class="ea-preview" aria-hidden="true">
                 <span class="ea-preview-name"></span>
-                <span class="ea-preview-meta"><span class="ea-preview-region"></span><span class="ea-preview-status"></span></span>
-                <span class="ea-preview-line"></span>
+                <span class="ea-preview-credit"></span>
               </div>`;
             const btn = el.querySelector("button");
             if (!btn) return el;
@@ -148,10 +154,19 @@ export default function EarthGlobe({
               const n = el.querySelector(sel);
               if (n) n.textContent = t;
             };
+            const photo = MARKER_PHOTOS[s.id];
+            const card = el.querySelector(".ea-preview");
+            if (photo && card) {
+              const img = document.createElement("img");
+              img.src = photo.src;
+              img.alt = "";
+              img.decoding = "async";
+              img.loading = "lazy";
+              card.prepend(img);
+              el.dataset["photo"] = "true";
+            }
             set(".ea-preview-name", s.commonName);
-            set(".ea-preview-region", s.preview.region);
-            set(".ea-preview-status", s.status);
-            set(".ea-preview-line", s.preview.line);
+            set(".ea-preview-credit", photo?.credit ?? "");
             const show = () => {
               if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
               const r = btn.getBoundingClientRect();
