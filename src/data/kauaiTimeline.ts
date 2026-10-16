@@ -28,7 +28,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1975", kind: "An Encounter Documented", title: "A Bird Still Among Us",
     description: "In June 1975, photographs and field recordings documented Kauaʻi ʻōʻō birds in the forests of Kauaʻi.",
-    media: { type: "Historical photograph", label: "Kauaʻi ʻōʻō · ML610609416", meta: ["C. Fred Zeillemaker", "June 6, 1975", "Cornell Lab of Ornithology | Macaulay Library"], url: "https://macaulaylibrary.org/asset/610609416", note: "Related recording: ML6049", embed: { src: "https://macaulaylibrary.org/asset/610609416/embed", width: 480, height: 700 } },
+    media: { type: "Historical photograph", label: "Kauaʻi ʻōʻō · ML610609416", meta: ["C. Fred Zeillemaker", "June 6, 1975", "Cornell Lab of Ornithology | Macaulay Library"], url: "https://macaulaylibrary.org/asset/610609416", note: "Related recording: ML6049", embed: { src: "https://macaulaylibrary.org/asset/610609416/embed", width: 470, height: 552 } /* narrower viewport than the official 640: Cornell letterboxes the photo less, so the pale side margins nearly disappear without cropping */ },
     source: { label: "Macaulay Library · ML610609416", url: "https://macaulaylibrary.org/asset/610609416" },
     detail: "A related song recording from the same date is archived as ML6049 (macaulaylibrary.org/asset/6049).",
   },
