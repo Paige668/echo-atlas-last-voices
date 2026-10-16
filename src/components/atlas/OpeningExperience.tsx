@@ -80,7 +80,7 @@ export function OpeningExperience({
       data-fading={fading || undefined}
       onKeyDown={handleKeys}
       onTransitionEnd={(e) => {
-        if (fading && e.target === root.current && e.propertyName === "opacity") onComplete();
+        if (fading && e.target === root.current) onComplete();
       }}
     >
       <div className="ea-opening-top">
