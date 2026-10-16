@@ -1,0 +1,59 @@
+// Kauaʻi ʻōʻō Discover timeline (Build 05B). Copy and sources from the Build 05B brief.
+// No media here is embedded: official embed eligibility is unconfirmed, so each node
+// shows an honest archival state linking to the original record.
+export type TimelineEvent = {
+  year: string;
+  kind: string;
+  title: string;
+  description: string;
+  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string };
+  source: { label: string; url: string };
+  detail?: string;
+};
+
+const FR_2023 = "https://www.govinfo.gov/content/pkg/FR-2023-10-17/html/2023-22377.htm";
+
+export const KAUAI_TIMELINE: TimelineEvent[] = [
+  {
+    year: "1967", kind: "Listed as Endangered", title: "A Species in Danger",
+    description: "On March 11, 1967, the Kauaʻi ʻōʻō was listed as endangered under U.S. law.",
+    media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph", "Not taken in 1967"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg" },
+    source: { label: "USFWS 2023 final rule", url: FR_2023 },
+  },
+  {
+    year: "1975", kind: "An Encounter Documented", title: "A Bird Still Among Us",
+    description: "In June 1975, photographs and field recordings documented Kauaʻi ʻōʻō birds in the forests of Kauaʻi.",
+    media: { type: "Historical photograph", label: "Kauaʻi ʻōʻō · ML610609416", meta: ["C. Fred Zeillemaker", "June 6, 1975", "Cornell Lab of Ornithology | Macaulay Library"], url: "https://macaulaylibrary.org/asset/610609416", note: "Related recording: ML6049" },
+    source: { label: "Macaulay Library · ML610609416", url: "https://macaulaylibrary.org/asset/610609416" },
+    detail: "A related song recording from the same date is archived as ML6049 (macaulaylibrary.org/asset/6049).",
+  },
+  {
+    year: "1986", kind: "A Song Recorded", title: "A Voice from Alakaʻi",
+    description: "In May 1986, Jim Jacobi recorded the song of a Kauaʻi ʻōʻō in Alakaʻi Swamp.",
+    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099" },
+    source: { label: "Macaulay Library · ML228099", url: "https://macaulaylibrary.org/asset/228099" },
+    detail: "Archive metadata notes “Playback used”. It is not documented as the species' last song.",
+  },
+  {
+    year: "1987", kind: "The Last Credible Record", title: "The Last Credible Record",
+    description: "On April 28, 1987, a field biologist received a vocal response after playing a recorded call. This is the last plausible record of the species.",
+    media: { type: "Scientific record", label: "Vocal response · Halepaʻakai Stream", meta: ["April 28, 1987", "No photograph, film or sound of this event is presented"], url: FR_2023 },
+    source: { label: "USFWS 2023 final rule", url: FR_2023 },
+    detail: "The last credible record is not the same as a confirmed date of extinction.",
+  },
+  {
+    year: "2013", kind: "Footage Preserved", title: "Images Preserved in Time",
+    description: "Historic 8 mm footage credited to John L. Sincock was digitized and cataloged in 2013. The original filming date remains unknown.",
+    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766" },
+    source: { label: "Macaulay Library · ML471766", url: "https://macaulaylibrary.org/asset/471766" },
+    detail: "This marks an archival preservation, not a sighting of a living bird in 2013.",
+  },
+  {
+    year: "2023", kind: "Extinction Formally Recognized", title: "Extinction Formally Recognized",
+    description: "In 2023, the U.S. Fish and Wildlife Service formally removed the Kauaʻi ʻōʻō from the endangered species list due to extinction.",
+    media: { type: "Official document", label: "Removal of 21 species from the endangered list", meta: ["U.S. Fish and Wildlife Service", "Published October 17, 2023", "Effective November 16, 2023"], url: "https://www.fws.gov/species-publication-action/removal-21-species-list-endangered-and-threatened-wildlife-1" },
+    source: { label: "USFWS publication", url: "https://www.fws.gov/species-publication-action/removal-21-species-list-endangered-and-threatened-wildlife-1" },
+    detail: "The final rule was published on October 17, 2023, and took effect on November 16, 2023. 2023 is the year of formal delisting, not the year the species died out.",
+  },
+];
+export const TIMELINE_DEFAULT = 1;
