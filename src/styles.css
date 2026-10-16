@@ -446,3 +446,23 @@
   .ea-flower:not(.is-left):hover .ea-flower-svg,
   .ea-flower.is-fresh .ea-flower-svg { animation: none; }
 }
+
+/* Remember: future-section hint */
+.ea-remember-soon {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--gold) 75%, var(--muted-foreground));
+  vertical-align: 1px;
+}
+
+/* Remember on narrow screens: the bottom species card would overlap the
+   flower and thank-you text, so it stays hidden in this view only. */
+@media (max-width: 767px) {
+  .ea-encounter.view-remember .ea-species-context { display: none; }
+}
