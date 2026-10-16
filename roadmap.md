@@ -1,7 +1,7 @@
 # Build 05A.2
 ## Reversible ocean texture calibration
-- [ ] Preserve original NASA texture and accepted light background; calibrate ocean tones in a separate 4096×2048 texture.
-- [ ] Compare ocean/land views under identical camera and lighting; check cinematic focus and report rollback and limitations. No Stage 7 or Alagoas changes.
+- [x] Preserve original NASA texture and accepted light background; calibrate ocean tones in a separate 4096×2048 texture.
+- [x] Compare Atlantic, Indian and Pacific views under identical camera and lighting; visually review African/South American land and coasts, verify preview/hold/focus/return and encounter/Escape/back, and deliver comparison plus rollback report. No Stage 7 or Alagoas changes. Real-display brightness, touch, exhaustive marker/rotation/zoom checks and Discover/Remember regression coverage remain manual.
 ## Reversible homepage atmosphere experiment
 - [x] Test a pale muted blue-gray background; retain dark gradient for reversal. Earth parameters, card palettes, assets, content and interactions unchanged. Verified at 1058×640: 3 featured + 12 archive elements, preview/hold/focus/return, encounter/escape/back; routing test passed, build OK, no page errors. Real-device palette and touch/all-marker checks remain manual; narrow-screen retained layout has an existing CTA/headline overlap and cropped globe. Stage 7 not started.
 ## Stage 6 · Earth brightness
