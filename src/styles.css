@@ -460,3 +460,9 @@
   color: color-mix(in oklab, var(--gold) 75%, var(--muted-foreground));
   vertical-align: 1px;
 }
+
+/* Remember on narrow screens: the bottom species card would overlap the
+   flower and thank-you text, so it stays hidden in this view only. */
+@media (max-width: 767px) {
+  .ea-encounter.view-remember .ea-species-context { display: none; }
+}
