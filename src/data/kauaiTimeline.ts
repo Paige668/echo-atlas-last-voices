@@ -18,7 +18,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1967", kind: "Listed as Endangered", title: "A Species in Danger",
     description: "On March 11, 1967, the Kauaʻi ʻōʻō was listed as endangered under U.S. law.",
-    media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph · USGS", "Not taken in 1967", "Photo taken by USGS staff · Public Domain"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg", image: { src: usgsForest.url, alt: "Misty clouds over forest in the Alakaʻi Wilderness Preserve, Kauaʻi", credit: "USGS · Public Domain" } },
+    media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph", "Not taken in 1967", "Photo taken by USGS staff · Public Domain"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg", image: { src: usgsForest.url, alt: "Misty clouds over forest in the Alakaʻi Wilderness Preserve, Kauaʻi", credit: "USGS · Public Domain" } },
     source: { label: "USFWS 2023 final rule", url: FR_2023 },
   },
   {
