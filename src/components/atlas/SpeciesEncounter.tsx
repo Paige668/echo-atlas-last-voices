@@ -185,7 +185,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             : <TimelineVisual ev={ev} />}
         </div>
       </div> : species.id === "thylacine" ? <>
-      <img className="ea-tl-photo is-contain" src={THYLACINE_PHOTO_1928.src} alt={THYLACINE_PHOTO_1928.alt} width={1280} height={853} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} />
+      <img className="ea-player" style={{ objectFit: "contain" }} src={THYLACINE_PHOTO_1928.src} alt={THYLACINE_PHOTO_1928.alt} width={1280} height={853} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
         <p className="ea-evidence-label">Historical photograph · Hobart Zoo, c. 1928 · {THYLACINE_PHOTO_1928.credit}</p>
         <a href={THYLACINE_PHOTO_1928.url} target="_blank" rel="noreferrer" className="ea-original-film">View original record · Wikimedia Commons <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>

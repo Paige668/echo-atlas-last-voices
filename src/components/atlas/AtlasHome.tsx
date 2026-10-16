@@ -117,7 +117,7 @@ export function AtlasHome() {
               <button
                 key={s.id}
                 onClick={() => choose(s)}
-                className="min-h-11 rounded-full border border-gold/50 px-5 text-sm text-foreground transition-colors hover:bg-gold/15"
+                className="min-h-11 whitespace-nowrap rounded-full border border-gold/50 px-5 text-sm text-foreground transition-colors hover:bg-gold/15"
               >
                 Open {s.commonName}
               </button>
