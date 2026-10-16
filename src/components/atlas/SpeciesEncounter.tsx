@@ -47,6 +47,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const chRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [view, setView] = useState<View>("exhibit");
   const [focused, setFocused] = useState(false);
+  const [cardHidden, setCardHidden] = useState(false);
   const [mediaReady, setMediaReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const firstChapter = species.sections[0]?.id ?? "life";
@@ -149,12 +150,28 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       </Button>)}
     </nav>
 
-    <aside className="ea-species-context ea-interface" aria-label="Species context" inert={focused || view !== "exhibit"}>
+    <aside className={`ea-species-context ea-interface ${cardHidden ? "is-dismissed" : ""}`} aria-label="Species context" tabIndex={cardHidden ? -1 : 0} inert={cardHidden || focused || view !== "exhibit"} onClick={event => {
+      event.stopPropagation();
+      if (event.target instanceof Element && event.target.closest('button, a')) return;
+      setCardHidden(true);
+      focusRef.current?.focus();
+    }} onKeyDown={event => {
+      if (event.target !== event.currentTarget || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      setCardHidden(true);
+      focusRef.current?.focus();
+    }}>
       <p className="ea-location">{species.location}</p>
       <h2 id="encounter-title">{species.commonName}</h2>
       <p className="ea-scientific"><em>{species.scientificName}</em></p>
       <p className="ea-status">{species.status}</p>
-      <p className="ea-intro">{species.encounterIntro}</p>
+      {species.id === "kauai-oo" ? <ul className="ea-key-facts">
+        <li>Endemic to <strong>Kauaʻi, Hawaiʻi</strong>.</li>
+        <li>A <strong>forest bird</strong>; last habitat: dense montane ʻōhiʻa forest.</li>
+        <li><strong>Historical recordings</strong> survive: film and sound.</li>
+        <li>Last plausible record: a vocal response in <strong>1987</strong>.</li>
+        <li>Now <strong>extinct</strong>; removed from the U.S. endangered species list in <strong>2023</strong>.</li>
+      </ul> : <p className="ea-intro">{species.encounterIntro}</p>}
       <Button variant="link" onClick={() => open("credits")} className="ea-credits-link">Sources &amp; credits</Button>
     </aside>
 
