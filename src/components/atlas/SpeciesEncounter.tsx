@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
 import { RemembranceBlock } from "./RemembranceBlock";
 import { timelineFor } from "@/data/speciesTimelines";
-import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
+import { THYLACINE_PHOTO_1928, THYLACINE_EXHIBIT_PHOTO } from "@/data/thylacineTimeline";
 
 const REMEMBER_ENABLED = new Set(["kauai-oo", "thylacine"]);
 const FILM_URL = "https://macaulaylibrary.org/asset/471766";
@@ -175,11 +175,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit" && !isTimeline}>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
         <div className="ea-tl-stage">
-          {ev.media.embed?.caption ? <div className="ea-tl-photo-wrap">
-              <div className="ea-tl-embed-slot"><FittedEmbed key={ev.media.embed.src} native={ev.media.embed.native} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={ev.media.embed.title ?? ev.media.label} /></div>
-              <p className="ea-tl-photo-cap">{ev.media.embed.caption}</p>
-              {ev.media.embed.link && <a href={ev.media.embed.link.url} target="_blank" rel="noreferrer" className="ea-tl-watch">{ev.media.embed.link.label} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>}
-            </div>
+          {ev.media.embed?.native ? <FittedEmbed key={ev.media.embed.src} native src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={ev.media.embed.title ?? ev.media.label} />
             : ev.media.embed
             ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
                         : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
@@ -188,19 +184,11 @@ export function SpeciesEncounter({ species, onClose }: Props) {
               {ev.media.record.lines.map(l => <p key={l}>{l}</p>)}
               <a href={ev.media.record.url} target="_blank" rel="noreferrer" className="ea-original-film">Source: {ev.media.record.source} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
             </article>
-            : ev.media.image ? (ev.media.image.caption || ev.media.image.link ? <div className="ea-tl-photo-wrap">
-              <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
-              <p className="ea-tl-photo-cap">{ev.media.image.caption}{ev.media.image.caption && " · "}{ev.media.image.credit}</p>
-              {ev.media.image.link && <a href={ev.media.image.link.url} target="_blank" rel="noreferrer" className="ea-tl-watch">{ev.media.image.link.label} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>}
-            </div> : <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />)
+            : ev.media.image ? <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
       </div> : species.id === "thylacine" ? <>
-      <img className="ea-player" style={{ objectFit: "contain" }} src={THYLACINE_PHOTO_1928.src} alt={THYLACINE_PHOTO_1928.alt} width={1280} height={853} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} />
-      <figcaption className="ea-film-link ea-interface">
-        <p className="ea-evidence-label">Historical photograph · Hobart Zoo, c. 1928 · {THYLACINE_PHOTO_1928.credit}</p>
-        <a href={THYLACINE_PHOTO_1928.url} target="_blank" rel="noreferrer" className="ea-original-film">View original record · Wikimedia Commons <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
-      </figcaption></> : <>
+      <img className="ea-player" style={{ objectFit: "contain" }} src={THYLACINE_EXHIBIT_PHOTO.src} alt={THYLACINE_EXHIBIT_PHOTO.alt} width={1280} height={890} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} /></> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
         <p className="ea-evidence-label">Third-party YouTube video · Rights not verified</p>
@@ -243,10 +231,13 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <p className="ea-intro">{ev.description}</p>
         <div className="ea-tl-actions">
           <a href={ev.source.url} target="_blank" rel="noreferrer">View Source ↗<span className="sr-only"> (opens in a new tab)</span></a>
+          {(ev.media.embed?.link ?? ev.media.image?.link) && (() => { const l = (ev.media.embed?.link ?? ev.media.image?.link)!; return <a href={l.url} target="_blank" rel="noreferrer">{l.label} ↗<span className="sr-only"> (opens in a new tab)</span></a>; })()}
           <Button variant="link" aria-expanded={showDetail} onClick={() => setShowDetail(v => !v)}>{showDetail ? "Hide details" : "More details"}</Button>
         </div>
         {showDetail && <div className="ea-tl-detail">
           {ev.detail && <p className="ea-tl-note">{ev.detail}</p>}
+          {(ev.media.embed?.caption ?? ev.media.image?.caption) && <p className="ea-tl-note">{ev.media.embed?.caption ?? ev.media.image?.caption}</p>}
+          {ev.media.image?.credit && <p className="ea-tl-note">Photo: {ev.media.image.credit}</p>}
           <p className="ea-tl-note"><strong>{ev.media.label}</strong> · {ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}</p>
           {!ev.media.embed && !ev.media.image && !ev.media.record && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
           <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
@@ -287,7 +278,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         </>}
         {view === "remember" && <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />}
         {view === "credits" && <>
-          <div className="space-y-3 text-sm leading-relaxed">{species.id === "thylacine" ? <><p>Exhibit image: Thylacine at Hobart Zoo, c. 1928.</p><p>Harry Burrell · G.P. Whitley Papers, Australian Museum Archives (AMS139/4/20/1) · via Wikimedia Commons · Public domain.</p><p>A historical photograph from captivity, not a record of the species in the wild. The 1935 NFSA film is linked externally and not embedded.</p><SourceList sources={[{ label: "Wikimedia Commons · Hobart Zoo 1928", url: THYLACINE_PHOTO_1928.url }, ...(timeline ?? []).slice(1).map(e => e.source)]} label="Media sources" /></> : <><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" /></>}
+          <div className="space-y-3 text-sm leading-relaxed">{species.id === "thylacine" ? <><p>Exhibit image: {THYLACINE_EXHIBIT_PHOTO.title}.</p><p>{THYLACINE_EXHIBIT_PHOTO.credit}.</p><p>Discover 1928: Harry Burrell · G.P. Whitley Papers, Australian Museum Archives (AMS139/4/20/1) · Public domain.</p><p>Discover 1935: “Tasmanian Tiger in Colour”, NFSA Film Australia (YouTube). Original footage by David Fleay, December 1933, Beaumaris Zoo, Hobart; colourised 2021 by Samuel François-Steininger / Composite Films. This is not the separate 1935 film, which is linked externally.</p><p>Discover 1936: Ben Sheppard, 1936, Beaumaris Zoo · Tasmanian Archives NS4371-1-1063 · Public domain.</p><p>All photographs show animals in captivity, not the species in the wild.</p><SourceList sources={[{ label: "Smithsonian Institution Archives · National Zoo 1904", url: THYLACINE_EXHIBIT_PHOTO.url }, { label: "Wikimedia Commons · Hobart Zoo 1928", url: THYLACINE_PHOTO_1928.url }, ...(timeline ?? []).slice(1).flatMap(e => [e.source, { label: e.media.label, url: e.media.url }])]} label="Media sources" /></> : <><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" /></>}
           <p>{species.statusNote}</p><p><em>{species.scientificName}</em> {species.authority} · {species.classification.join(" · ")}</p><p>{species.classificationNote}</p><p>{species.anchor.note}</p></div>
           <SourceList sources={species.sources} label="Scientific sources" />
           {species.archive && <><ArchiveFeature archive={species.archive} /><ArchiveRecords archive={species.archive} /></>}
