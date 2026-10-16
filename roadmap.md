@@ -11,4 +11,4 @@
 # Encounter refinement
 - [x] Clarify the marker place label, lower the info card, and reveal X after side cards.
 - [x] Add minimal mouse motion with reduced-motion opt-out and safe overlay dismissal.
-- [ ] Browser-check reveal order, dismissal exceptions, navigation and motion.
+- [x] Browser-check initial hidden X, dismissal exceptions, Discover/Remember/credits, Focus Mode, mouse motion and reduced-motion opt-out at desktop and narrow sizes; actual video playback and 3D marker rendering remain unverified.
