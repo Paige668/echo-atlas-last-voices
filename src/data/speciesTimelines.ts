@@ -6,7 +6,7 @@ import { GEORGE_TIMELINE } from "./georgeTimeline";
 export const SPECIES_TIMELINES: Record<string, { events: TimelineEvent[]; defaultIndex: number }> = {
   "kauai-oo": { events: KAUAI_TIMELINE, defaultIndex: TIMELINE_DEFAULT },
   thylacine: { events: THYLACINE_TIMELINE, defaultIndex: 0 },
-  "lonesome-george": { events: GEORGE_TIMELINE, defaultIndex: 0 },
+  "lonesome-george": { events: GEORGE_TIMELINE, defaultIndex: 1 },
 };
 
 export function timelineFor(id: string) {
