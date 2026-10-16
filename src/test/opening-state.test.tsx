@@ -39,7 +39,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const complete = vi.fn();
     render(<OpeningExperience onComplete={complete} />);
-    fireEvent.click(screen.getByRole("button", { name: "Listen", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
     act(() => vi.advanceTimersByTime(60000));
     expect(complete).not.toHaveBeenCalled();
     expect(localStorage.getItem("ea_opening_seen")).toBeNull();
@@ -48,8 +48,8 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const complete = vi.fn();
     render(<OpeningExperience onComplete={complete} />);
-    fireEvent.click(screen.getByRole("button", { name: "Listen", exact: true }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Continue$/ }));
     act(() => vi.advanceTimersByTime(1250));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1999));
