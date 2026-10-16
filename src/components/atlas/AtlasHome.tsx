@@ -112,7 +112,7 @@ export function AtlasHome() {
       {exploring && !selected && (
         <div className="animate-fade-up absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center">
           <p className="text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
-          <div className="flex gap-2">
+          <div className="flex max-w-[calc(100vw-2rem)] flex-wrap justify-center gap-2">
             {SPECIES.map((s) => (
               <button
                 key={s.id}
