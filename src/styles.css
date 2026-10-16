@@ -500,3 +500,4 @@
 /* One real dot per event year on the rail (no decorative pattern). */
 .ea-tl-dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); background: color-mix(in oklab, var(--foreground) 55%, var(--background)); pointer-events: none; }
 .ea-tl-dot.is-past { background: var(--gold); }
+.ea-tl-photo-wrap .ea-tl-photo-cap { max-width: min(92%, 640px); }
