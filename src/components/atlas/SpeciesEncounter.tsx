@@ -1,6 +1,22 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { TimelineVisual } from "./TimelineVisual";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, Minus, X } from "lucide-react";
+
+// Official embed rendered at its native 640×510 and scaled uniformly to fit — no cropping, no inner scroll.
+function FittedEmbed({ src, title }: { src: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const ro = new ResizeObserver(([e]) => { if (e) setScale(Math.min(e.contentRect.width / 640, e.contentRect.height / 510)); });
+    ro.observe(el); return () => ro.disconnect();
+  }, []);
+  return <div ref={box} className="ea-tl-embed-box">
+    <div style={{ width: 640 * scale, height: 510 * scale }} className="ea-tl-embed-frame">
+      {scale > 0 && <iframe className="ea-tl-embed" src={src} title={title} width={640} height={510} allowFullScreen style={{ transform: `scale(${scale})` }} />}
+    </div>
+  </div>;
+}
 import type { Species, SourceRef } from "@/data/species";
 import { Button } from "@/components/ui/button";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
@@ -50,6 +66,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [view, setView] = useState<View>("exhibit");
   const [focused, setFocused] = useState(false);
   const [cardHidden, setCardHidden] = useState(false);
+  const collapseRef = useRef<HTMLButtonElement>(null);
   const [mediaReady, setMediaReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const firstChapter = species.sections[0]?.id ?? "life";
@@ -59,7 +76,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [showDetail, setShowDetail] = useState(false);
   const isTimeline = view === "discover" && !!timeline;
   const ev = timeline?.[tIdx];
-  const pickYear = (i: number) => { if (i !== tIdx) { setTIdx(i); setShowDetail(false); } };
+  const pickYear = (i: number) => { setTIdx(prev => { if (prev !== i) setShowDetail(false); return i; }); };
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [dragPos, setDragPos] = useState<number | null>(null);
@@ -143,12 +160,8 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const changeChapter = (id: ChapterId, focus = false) => { setChapter(id); readingRef.current?.scrollTo({ top: 0 }); if (focus) chRefs.current[id]?.focus(); };
   const back = () => { setView("exhibit"); navRefs.current[view]?.focus(); };
 
-  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" onClick={event => {
-    const target = event.target;
-    // Leave navigation, reading, external links and the actual player untouched.
-    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], [role="slider"], .ea-reading-space, .ea-timeline, .ea-tl-media')) return;
-    onClose();
-  }} className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""}`}>
+  // Only the round X (or Escape at the top layer) returns to Earth; background clicks never close.
+  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
       <div className="ea-wordmark"><span>Echo Atlas</span><span className="ea-divider" aria-hidden /><span>The Last Voices</span></div>
     </header>
@@ -156,17 +169,15 @@ export function SpeciesEncounter({ species, onClose }: Props) {
 
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit" && !isTimeline}>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
-        {ev.media.embed
-          ? <iframe className="ea-tl-embed" src={ev.media.embed} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} allowFullScreen />
-          : <TimelineVisual ev={ev} />}
-        <div className="ea-tl-media-text">
-          <p className="ea-evidence-label">{ev.media.type} · {ev.year}</p>
-          <p className="ea-tl-media-title">{ev.media.label}</p>
-          <ul>{ev.media.meta.map(m => <li key={m}>{m}</li>)}</ul>
-          {ev.media.note && <p className="ea-tl-note">{ev.media.note}</p>}
-          <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
-          {!ev.media.embed && <p className="ea-tl-note">Archive preview · in-app playback or display has not been cleared.</p>}
+        <div className="ea-tl-stage">
+          {ev.media.embed
+            ? <FittedEmbed src={ev.media.embed} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
+            : <TimelineVisual ev={ev} />}
         </div>
+        <figcaption className="ea-tl-caption">
+          <p><span className="ea-evidence-label">{ev.media.type} · {ev.year}</span> <span className="ea-tl-media-title">{ev.media.label}</span></p>
+          <p className="ea-tl-meta">{ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}{!ev.media.embed ? " · Illustration only; in-app display not cleared" : ""} · <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a></p>
+        </figcaption>
       </div> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
@@ -176,10 +187,15 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && timeline && <div className="ea-timeline ea-interface" inert={focused}>
         <div ref={trackRef} role="slider" tabIndex={0} aria-label="Historical timeline" aria-valuemin={0} aria-valuemax={timeline.length - 1} aria-valuenow={tIdx} aria-valuetext={`${timeline[tIdx]?.year} · ${timeline[tIdx]?.title}`}
           className={`ea-tl-track ${dragging ? "is-dragging" : ""}`} style={{ "--tl-pos": `${dragPos ?? (tIdx / (timeline.length - 1)) * 100}%` } as CSSProperties}
-          onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); scrub(e.clientX); }}
-          onPointerMove={e => { if (dragging) scrub(e.clientX); }}
-          onPointerUp={() => { setDragging(false); setDragPos(null); }}
-          onPointerCancel={() => { setDragging(false); setDragPos(null); }}
+          onPointerDown={e => {
+            if (e.button !== 0) return;
+            e.preventDefault(); e.currentTarget.focus();
+            // Window-level listeners: robust even if pointer capture is lost (e.g. an embed loading mid-drag).
+            setDragging(true); scrub(e.clientX);
+            const move = (ev: PointerEvent) => scrub(ev.clientX);
+            const end = () => { setDragging(false); setDragPos(null); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end); };
+            window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+          }}
           onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>
           <span className="ea-tl-rail" /><span className="ea-tl-fill" /><span className="ea-tl-thumb" />
         </div>
@@ -194,18 +210,9 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       </Button>)}
     </nav>
 
-    <aside className={`ea-species-context ea-interface ${cardHidden ? "is-dismissed" : ""}`} aria-label="Species context" tabIndex={cardHidden || isTimeline ? -1 : 0} inert={isTimeline ? focused : cardHidden || focused || view !== "exhibit"} onClick={event => {
-      event.stopPropagation();
-      if (isTimeline) return;
-      if (event.target instanceof Element && event.target.closest('button, a')) return;
-      setCardHidden(true);
-      focusRef.current?.focus();
-    }} onKeyDown={event => {
-      if (isTimeline || event.target !== event.currentTarget || !["Enter", " "].includes(event.key)) return;
-      event.preventDefault();
-      setCardHidden(true);
-      focusRef.current?.focus();
-    }}>
+    {cardHidden && (view === "exhibit" || isTimeline) && !focused && <Button variant="ghost" type="button" className="ea-card-reveal ea-interface" onClick={() => { setCardHidden(false); requestAnimationFrame(() => collapseRef.current?.focus()); }}>Show details</Button>}
+    <aside className={`ea-species-context ea-interface ${cardHidden ? "is-dismissed" : ""}`} aria-label="Species context" inert={cardHidden || focused || (!isTimeline && view !== "exhibit")}>
+      <Button ref={collapseRef} variant="ghost" type="button" className="ea-card-collapse" aria-label="Hide details card" title="Hide details" onClick={() => { setCardHidden(true); focusRef.current?.focus(); }}><Minus aria-hidden /></Button>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-card">
         <p className="ea-location">{species.commonName}</p>
         <p className="ea-tl-year">{ev.year}</p>
