@@ -651,3 +651,7 @@
 .ea-marker[data-photo="true"] .ea-preview-name { font-size: 14px; margin: 0 2px; text-shadow: none; }
 .ea-marker[data-photo="true"] .ea-preview-place, .ea-marker[data-photo="true"] .ea-preview-date { font-size: 11px; margin: 0 2px; text-shadow: none; }
 .ea-marker[data-photo="true"] .ea-preview-credit { font-size: 9px; opacity: .75; margin: 3px 2px 0; white-space: normal; line-height: 1.35; text-shadow: none; }
+
+/* Hover-to-hold: only a visible card takes the pointer */
+.ea-marker[data-preview="on"] .ea-preview { pointer-events: auto; cursor: pointer; }
+.ea-trace[data-preview="on"] .ea-trace-card { pointer-events: auto; }

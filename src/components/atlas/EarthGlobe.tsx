@@ -33,6 +33,24 @@ let openPreview: HTMLElement | null = null;
 /** Increments on every show/hide so stale "Earth recedes" phases are cancelled. */
 let focusToken = 0;
 
+/** Hover-to-hold: short cancellable dismissals so the pointer can cross from marker to card. */
+const HOLD_MS = 180;
+const pendingHides = new Set<ReturnType<typeof setTimeout>>();
+function holdController(hide: () => void) {
+  let t: ReturnType<typeof setTimeout> | null = null;
+  const cancel = () => { if (t) { clearTimeout(t); pendingHides.delete(t); t = null; } };
+  const later = () => {
+    cancel();
+    t = setTimeout(() => { if (t) pendingHides.delete(t); t = null; hide(); }, HOLD_MS);
+    pendingHides.add(t);
+  };
+  return { cancel, later };
+}
+function clearPendingHides() {
+  pendingHides.forEach((t) => clearTimeout(t));
+  pendingHides.clear();
+}
+
 /** Stage 6B archive traces: text-only, never trigger the cinematic focus. */
 let pinnedTrace: HTMLElement | null = null;
 let hoverTrace: HTMLElement | null = null;
@@ -86,7 +104,10 @@ function traceElement(t: ArchiveTrace) {
     q(".ea-trace-credit", t.image.credit ?? "");
   }
   btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}`);
+  const card = el.querySelector<HTMLElement>(".ea-trace-card");
   const show = () => {
+    hold.cancel();
+    if (hoverTrace === el && el.dataset["preview"] === "on") return;
     if (hoverTrace && hoverTrace !== el) hoverTrace.dataset["preview"] = "off";
     if (el.dataset["pinned"] !== "on") placeCard(el, btn);
     el.dataset["preview"] = "on";
@@ -96,8 +117,14 @@ function traceElement(t: ArchiveTrace) {
     el.dataset["preview"] = "off";
     if (hoverTrace === el) hoverTrace = null;
   };
+  const hold = holdController(hide);
   btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(); });
-  btn.addEventListener("pointerleave", hide);
+  btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold.later(); else hide(); });
+  card?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.cancel(); });
+  card?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.later(); });
+  // The card never navigates; keep its clicks and drags away from the globe and other markers.
+  card?.addEventListener("pointerdown", (e) => e.stopPropagation());
+  card?.addEventListener("click", (e) => e.stopPropagation());
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) show(); });
   btn.addEventListener("blur", hide);
   btn.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -216,6 +243,8 @@ export default function EarthGlobe({
       document.removeEventListener("pointerdown", down, true);
       document.removeEventListener("keydown", key, true);
       closePinned();
+      clearPendingHides();
+      focusToken++;
     };
   }, []);
 
@@ -292,6 +321,8 @@ export default function EarthGlobe({
             set(".ea-preview-date", photo?.date ?? "");
             set(".ea-preview-credit", photo?.credit ?? "");
             const show = () => {
+              hold.cancel();
+              if (openPreview === el && el.dataset["preview"] === "on") return;
               if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
               const token = ++focusToken;
               const root = wrap.current;
@@ -327,10 +358,31 @@ export default function EarthGlobe({
               }
               if (openPreview === el) openPreview = null;
             };
+            const hold = holdController(hide);
             btn.addEventListener("pointerenter", (e) => {
               if (e.pointerType === "mouse") show();
             });
-            btn.addEventListener("pointerleave", hide);
+            btn.addEventListener("pointerleave", (e) => {
+              if (e.pointerType === "mouse") hold.later();
+              else hide();
+            });
+            if (card) {
+              card.addEventListener("pointerenter", (e) => {
+                if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.cancel();
+              });
+              card.addEventListener("pointerleave", (e) => {
+                if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.later();
+              });
+              card.addEventListener("pointerdown", (e) => e.stopPropagation());
+              // Whole card enters the encounter (links inside keep their own destination).
+              card.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if ((e.target as HTMLElement).closest("a")) return;
+                hold.cancel();
+                hide();
+                onSelectRef.current(s);
+              });
+            }
             btn.addEventListener("focus", () => {
               if (btn.matches(":focus-visible")) show();
             });
