@@ -7,3 +7,8 @@
 # Build 05A.3
 - [x] Side labels overlap player edges (50px), round X close, YouTube candidate player, Focus Mode keeps X.
 - [ ] Confirm YouTube candidate's original source and reuse rights — needs user decision.
+
+# Encounter refinement
+- [x] Clarify the marker place label, lower the info card, and reveal X after side cards.
+- [x] Add minimal mouse motion with reduced-motion opt-out and safe overlay dismissal.
+- [x] Browser-check initial hidden X, dismissal exceptions, Discover/Remember/credits, Focus Mode, mouse motion and reduced-motion opt-out at desktop and narrow sizes; actual video playback and 3D marker rendering remain unverified.
