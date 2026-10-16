@@ -644,3 +644,10 @@
 .ea-trace-credit { font-size: 8px; opacity: .65; margin-top: 0; }
 .ea-trace-kind:empty, .ea-trace-credit:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ea-trace-glow { animation: none; } .ea-trace-dot, .ea-trace-glow, .ea-trace-halo, .ea-trace-card img { transition: none; } }
+
+/* Featured previews · same archival card language as the trace cards (larger image) */
+.ea-marker[data-photo="true"] .ea-preview { width: min-content; gap: 3px; padding: 8px 8px 9px; border-radius: 8px; background: color-mix(in oklab, var(--deep) 86%, transparent); border: 1px solid color-mix(in oklab, var(--gold) 32%, transparent); box-shadow: 0 18px 48px -14px color-mix(in oklab, var(--deep) 85%, transparent); }
+.ea-marker[data-photo="true"] .ea-preview img { margin-bottom: 5px; border-radius: 4px; border-color: color-mix(in oklab, var(--gold) 20%, transparent); box-shadow: none; }
+.ea-marker[data-photo="true"] .ea-preview-name { font-size: 14px; margin: 0 2px; text-shadow: none; }
+.ea-marker[data-photo="true"] .ea-preview-place, .ea-marker[data-photo="true"] .ea-preview-date { font-size: 11px; margin: 0 2px; text-shadow: none; }
+.ea-marker[data-photo="true"] .ea-preview-credit { font-size: 9px; opacity: .75; margin: 3px 2px 0; white-space: normal; line-height: 1.35; text-shadow: none; }
