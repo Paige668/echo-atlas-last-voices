@@ -40,7 +40,11 @@ export function AtlasHome() {
   );
 
   useEffect(() => setWebgl(hasWebGL()), []);
-  const onReady = useCallback(() => setReady(true), []);
+  const globeReady = useRef(false);
+  const onReady = useCallback(() => {
+    globeReady.current = true;
+    setReady(true);
+  }, []);
   const onTexErr = useCallback(() => setTexError(true), []);
   const close = useCallback(() => setSelected(null), []);
   useEffect(() => {
@@ -54,6 +58,19 @@ export function AtlasHome() {
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
     setMode("exploring");
     setOpening("closed");
+  }, []);
+  // Final beat: reveal the already-mounted Earth beneath the fading overlay.
+  const beginOpeningFade = useCallback(() => {
+    setMode("exploring");
+    setOpening((prev) => {
+      if (prev === "closed") return prev;
+      if (!globeReady.current) {
+        // Globe still loading: skip the crossfade rather than flash a blank screen.
+        try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
+        return "closed";
+      }
+      return "fading";
+    });
   }, []);
   const openingFinished = useRef(false);
   useEffect(() => {
