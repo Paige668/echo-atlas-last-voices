@@ -3,7 +3,7 @@ import { TimelineVisual } from "./TimelineVisual";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, Minus, X } from "lucide-react";
 
 // Official embed rendered at its native 640×510 and scaled uniformly to fit — no cropping, no inner scroll.
-function FittedEmbed({ src, title, w, h }: { src: string; title: string; w: number; h: number }) {
+function FittedEmbed({ src, title, w, h, native }: { src: string; title: string; w: number; h: number; native?: boolean | undefined }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useEffect(() => {
@@ -13,7 +13,9 @@ function FittedEmbed({ src, title, w, h }: { src: string; title: string; w: numb
   }, [w, h]);
   return <div ref={box} className="ea-tl-embed-box">
     <div style={{ width: w * scale, height: h * scale }} className="ea-tl-embed-frame">
-      {scale > 0 && <iframe className="ea-tl-embed" src={src} title={title} width={w} height={h} allowFullScreen style={{ width: w, height: h, transform: `scale(${scale})` }} />}
+      {scale > 0 && (native
+        ? <iframe className="ea-tl-embed" src={src} title={title} allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ width: "100%", height: "100%", transform: "none" }} />
+        : <iframe className="ea-tl-embed" src={src} title={title} width={w} height={h} allowFullScreen style={{ width: w, height: h, transform: `scale(${scale})` }} />)}
     </div>
   </div>;
 }
@@ -173,7 +175,12 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit" && !isTimeline}>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
         <div className="ea-tl-stage">
-          {ev.media.embed
+          {ev.media.embed?.caption ? <div className="ea-tl-photo-wrap">
+              <div className="ea-tl-embed-slot"><FittedEmbed key={ev.media.embed.src} native={ev.media.embed.native} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={ev.media.embed.title ?? ev.media.label} /></div>
+              <p className="ea-tl-photo-cap">{ev.media.embed.caption}</p>
+              {ev.media.embed.link && <a href={ev.media.embed.link.url} target="_blank" rel="noreferrer" className="ea-tl-watch">{ev.media.embed.link.label} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>}
+            </div>
+            : ev.media.embed
             ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
                         : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
               <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
@@ -212,7 +219,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
           }}
           onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>
-          <span className="ea-tl-rail" /><span className="ea-tl-fill" /><span className="ea-tl-thumb" />
+          <span className="ea-tl-rail" /><span className="ea-tl-fill" />{timeline.map((t, i) => <span key={t.year} aria-hidden className={`ea-tl-dot ${i <= tIdx ? "is-past" : ""}`} style={{ left: `${(i / (timeline.length - 1)) * 100}%` }} />)}<span className="ea-tl-thumb" />
         </div>
         <ol className="ea-tl-nodes">{timeline.map((t, i) => <li key={t.year} style={{ left: `${(i / (timeline.length - 1)) * 100}%` }}><button type="button" onClick={() => pickYear(i)} aria-label={`Explore the year ${t.year}`} aria-current={i === tIdx ? "step" : undefined} tabIndex={-1} className={i === tIdx ? "is-active" : i < tIdx ? "is-past" : ""}>{t.year}</button></li>)}</ol>
         <p className="ea-tl-hint">Drag to follow the traces of its story</p>

@@ -3,7 +3,7 @@ import hobart1933 from "@/assets/thylacine-hobart-1933.jpg.asset.json";
 const COMMONS_1933 = "https://commons.wikimedia.org/wiki/File:ThylacineHobart1933.jpg";
 import type { TimelineEvent } from "./kauaiTimeline";
 // Thylacine Discover timeline (Stage 5A). Copy and sources from the Stage 5A brief.
-// The NFSA film is presented as a record card with an external link; no unofficial video embed.
+// The 1935 event embeds the official NFSA Film Australia YouTube upload (1933 footage, clearly captioned) plus a link to the NFSA 1935 article.
 
 const COMMONS_1928 = "https://commons.wikimedia.org/wiki/File:Thylacinus_cynocephalus_at_Hobart_Zoo_1928.jpg";
 const NFSA_FOOTAGE = "https://www.nfsa.gov.au/stories/articles/tasmanian-tiger-last-known-footage-thylacine";
@@ -29,8 +29,8 @@ export const THYLACINE_TIMELINE: TimelineEvent[] = [
     year: "1935", kind: "The Last Known Film", title: "The Last Known Film",
     description: "The last known surviving moving images of a thylacine were preserved in the 1935 travelogue Tasmania the Wonderland.",
     label: "Historical film · NFSA",
-    // No official NFSA embed player was found on the article page, so the film is linked externally (Option B).
-    media: { type: "Historical film", label: "Tasmania the Wonderland · 1935", meta: ["NFSA", "1935", "Last known surviving moving images"], url: NFSA_FOOTAGE, image: { src: THYLACINE_PHOTO_1928.src, alt: THYLACINE_PHOTO_1928.alt, credit: "Harry Burrell · Public domain", fit: "contain", caption: "Archival photograph, c. 1928 · historical context, not a still from the 1935 film", link: { label: "Watch Original Footage", url: NFSA_FOOTAGE } } },
+    // Official NFSA Film Australia YouTube upload (embedding permitted per YouTube oEmbed). Footage is from 1933, not 1935.
+    media: { type: "Historical film", label: "Tasmanian Tiger in Colour · NFSA Film Australia", meta: ["Original footage: David Fleay, December 1933, Beaumaris Zoo, Hobart", "Colourisation: Samuel François-Steininger / Composite Films, 2021", "Published by NFSA Film Australia (YouTube)"], url: "https://www.youtube.com/watch?v=6gt0X-27GXM", embed: { src: "https://www.youtube-nocookie.com/embed/6gt0X-27GXM", width: 640, height: 360, native: true, title: "Tasmanian Tiger in Colour — NFSA Film Australia (footage 1933, colourised 2021)", caption: "Footage filmed in 1933, colourised in 2021. The last known surviving film footage was recorded in 1935. Film: David Fleay · Colour: Composite Films · NFSA", link: { label: "Watch the 1935 Footage", url: NFSA_FOOTAGE } } },
     source: { label: "NFSA · Last known footage of a thylacine", url: NFSA_FOOTAGE },
     detail: "This is the last known surviving film footage of a thylacine. It is not evidence that the species survived after 1935.",
   },
