@@ -501,3 +501,8 @@
 .ea-tl-dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); background: color-mix(in oklab, var(--foreground) 55%, var(--background)); pointer-events: none; }
 .ea-tl-dot.is-past { background: var(--gold); }
 .ea-tl-photo-wrap .ea-tl-photo-cap { max-width: min(92%, 640px); }
+@media (max-width: 767px) {
+  .ea-tl-photo-wrap:has(.ea-tl-embed-slot) { position: relative; inset: auto; padding: 6px 0 8px; }
+  .ea-tl-embed-slot { flex: none; aspect-ratio: 16 / 9; }
+  .ea-encounter.is-timeline .ea-tl-embed-slot .ea-tl-embed-box { max-height: none; }
+}
