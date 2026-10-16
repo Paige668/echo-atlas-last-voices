@@ -402,7 +402,8 @@
 .ea-flower-heart { opacity: 0.95; }
 .ea-flower-petal {
   transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-  transform-origin: 40px 34px;
+  /* rotation center lives in the SVG transform attribute; keep CSS origin at 0 0 */
+  transform-origin: 0 0;
 }
 
 /* hover: gentle sway, blossom lifts, soft glow */
