@@ -70,18 +70,30 @@ function Flower({ bloomed }: { bloomed: boolean }) {
   );
 }
 
+const BLOOM_MS = 3800;
+
 export function RemembranceBlock({ speciesId, speciesName }: Props) {
-  const [left, setLeft] = useState(false);
-  const [fresh, setFresh] = useState(false);
+  // invite: bud closed · blooming: first-time animation · done: stable memorial
+  const [phase, setPhase] = useState<"invite" | "blooming" | "done">("invite");
+  const left = phase !== "invite";
+  const fresh = phase === "blooming";
 
   useEffect(() => {
-    setLeft(readStored(speciesId));
+    setPhase(readStored(speciesId) ? "done" : "invite");
   }, [speciesId]);
 
+  useEffect(() => {
+    if (phase !== "blooming") return;
+    const t = window.setTimeout(() => setPhase("done"), BLOOM_MS);
+    return () => window.clearTimeout(t);
+  }, [phase]);
+
   const leave = () => {
-    if (left) return;
-    setLeft(true);
-    setFresh(true);
+    if (phase !== "invite") return;
+    const reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPhase(reduce ? "done" : "blooming");
     try {
       window.localStorage.setItem(keyFor(speciesId), "1");
     } catch {
@@ -90,19 +102,26 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
   };
 
   return (
-    <section className="ea-remember py-2 text-center" aria-labelledby="remember-statement">
-      <p
-        id="remember-statement"
-        className="mx-auto max-w-sm font-display text-2xl leading-snug text-foreground md:text-[26px]"
-      >
-        Their voices have fallen silent, but in you they echo still.
-      </p>
+    <section
+      className={`ea-remember ea-remember--${phase} py-2 text-center`}
+      aria-label={`Remember the ${speciesName}`}
+    >
+      <div className="ea-remember-lead mx-auto max-w-sm font-display text-2xl leading-snug text-foreground md:text-[26px]">
+        <p className="ea-remember-invite" aria-hidden={left}>
+          Would you leave a flower in their memory?
+        </p>
+        <p className="ea-remember-poem" aria-hidden={!left}>
+          Their voices have fallen silent,
+          <br />
+          but in you they echo still.
+        </p>
+      </div>
 
       <div className="mt-5 flex flex-col items-center">
         <button
           type="button"
           onClick={leave}
-          aria-disabled={left}
+          disabled={left}
           aria-label={
             left
               ? `A flower left in remembrance of the ${speciesName}`
@@ -122,19 +141,17 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
           )}
         </button>
 
-        {left && (
-          <div aria-live="polite" className={fresh ? "ea-remember-thanks-fresh" : undefined}>
-            <p className="mt-4 text-sm italic text-muted-foreground">Thank you for remembering.</p>
-            {/* The Living Voices section is not built yet; this CTA is visual only until then. */}
-            <div className="ea-remember-cta mx-auto mt-4 max-w-md border-t border-border/60 pt-4 text-sm tracking-wide text-muted-foreground">
-              <p>Remember the lost. Protect the living.</p>
-              <p className="mt-2">
-                <span className="text-gold">The Living Voices</span>{" "}
-                <span className="ea-remember-soon">Coming Soon</span>
-              </p>
-            </div>
-          </div>
-        )}
+        <div className="ea-remember-foot mt-4 text-sm">
+          <p className="ea-remember-hint text-muted-foreground" aria-hidden={left}>
+            Tap the flower to leave it.
+          </p>
+          <p className="ea-remember-thanks italic text-muted-foreground" aria-hidden={!left}>
+            Thank you for remembering.
+          </p>
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {phase === "done" ? "Flower left. Thank you for remembering." : ""}
+        </p>
       </div>
     </section>
   );
