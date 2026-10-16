@@ -8,7 +8,7 @@ function FittedEmbed({ src, title }: { src: string; title: string }) {
   const [scale, setScale] = useState(0);
   useEffect(() => {
     const el = box.current; if (!el) return;
-    const ro = new ResizeObserver(([e]) => setScale(Math.min(e.contentRect.width / 640, e.contentRect.height / 510)));
+    const ro = new ResizeObserver(([e]) => { if (e) setScale(Math.min(e.contentRect.width / 640, e.contentRect.height / 510)); });
     ro.observe(el); return () => ro.disconnect();
   }, []);
   return <div ref={box} className="ea-tl-embed-box">

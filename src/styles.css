@@ -214,7 +214,7 @@
 .ea-key-facts { display: grid; gap: 8px; padding-left: 13px; margin-bottom: 8px; list-style: disc; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); }
 .ea-key-facts li::marker { color: var(--gold); font-size: 8px; }
 .ea-key-facts strong { color: var(--foreground); font-weight: 600; }
-.ea-species-context { cursor: pointer; }
+.ea-species-context { cursor: default; }
 .ea-encounter.is-revealed .ea-species-context.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0ms; }
 .ea-habitat { font-size: 12px; line-height: 1.65; color: var(--muted-foreground); }
 .ea-credits-link { padding: 0; height: 30px; margin-top: 10px; font-size: 11px; color: var(--gold); }
@@ -312,7 +312,6 @@
 .ea-tv-doc-line { height: 4px; background: oklch(0.7 0.015 240); }
 .ea-tv-doc-line:nth-child(odd) { width: 86%; }
 .ea-tv-seal { position: absolute; right: 12%; bottom: 9%; width: 22%; aspect-ratio: 1; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--gold) 80%, transparent); }
-.ea-species-context { transition-property: opacity, visibility, transform; }
 .ea-tl-card { animation: ea-tl-fade .3s ease both; }
 .ea-tl-year { margin-top: 10px; color: var(--gold); font-size: 13px; letter-spacing: .12em; }
 .ea-encounter.is-timeline .ea-species-context { cursor: default; }
