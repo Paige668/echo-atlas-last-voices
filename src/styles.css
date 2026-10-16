@@ -360,5 +360,5 @@
 }
 @media (max-width: 767px) {
   /* Narrow: the card becomes a bottom sheet, so keep the 1986 player short enough to end above it. */
-  .ea-encounter.is-wide-audio .ea-tl-embed-box { max-height: max(140px, calc(100dvh - 4dvh - 404px)); align-self: start; }
+  .ea-encounter.is-timeline .ea-tl-embed-box { max-height: max(140px, calc(100dvh - 4dvh - 404px)); align-self: start; }
 }
