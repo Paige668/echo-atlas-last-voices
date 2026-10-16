@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { Species } from "@/data/species";
+import { ARCHIVE_TRACES, type ArchiveTrace } from "@/data/archiveTraces";
 import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
 import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
 import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
@@ -31,6 +32,75 @@ const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; 
 let openPreview: HTMLElement | null = null;
 /** Increments on every show/hide so stale "Earth recedes" phases are cancelled. */
 let focusToken = 0;
+
+/** Stage 6B archive traces: text-only, never trigger the cinematic focus. */
+let pinnedTrace: HTMLElement | null = null;
+let hoverTrace: HTMLElement | null = null;
+function closePinned() {
+  if (!pinnedTrace) return;
+  pinnedTrace.dataset["pinned"] = "off";
+  pinnedTrace.querySelector("button")?.setAttribute("aria-expanded", "false");
+  pinnedTrace = null;
+}
+function placeCard(el: HTMLElement, btn: HTMLElement) {
+  const r = btn.getBoundingClientRect();
+  el.dataset["side"] = r.left + 280 > window.innerWidth ? "left" : "right";
+  el.dataset["vert"] = r.top < 110 ? "below" : r.bottom + 110 > window.innerHeight ? "above" : "mid";
+}
+function traceElement(t: ArchiveTrace) {
+  const el = document.createElement("div");
+  el.className = "ea-trace";
+  const cardId = `ea-trace-${t.id}`;
+  el.innerHTML = `
+    <button type="button" class="ea-trace-btn" aria-expanded="false" aria-controls="${cardId}">
+      <span class="ea-trace-dot"></span>
+    </button>
+    <div class="ea-trace-card" id="${cardId}" role="note">
+      <span class="ea-trace-tag">Archive record</span>
+      <span class="ea-trace-name"></span>
+      <span class="ea-trace-sci"></span>
+      <span class="ea-trace-region"></span>
+      <span class="ea-trace-line"></span>
+    </div>`;
+  const btn = el.querySelector("button") as HTMLButtonElement;
+  const q = (s: string, v: string) => { const n = el.querySelector(s); if (n) n.textContent = v; };
+  q(".ea-trace-name", t.commonName);
+  q(".ea-trace-sci", t.scientificName);
+  q(".ea-trace-region", t.region);
+  q(".ea-trace-line", t.line);
+  btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}`);
+  const show = () => {
+    if (hoverTrace && hoverTrace !== el) hoverTrace.dataset["preview"] = "off";
+    if (el.dataset["pinned"] !== "on") placeCard(el, btn);
+    el.dataset["preview"] = "on";
+    hoverTrace = el;
+  };
+  const hide = () => {
+    el.dataset["preview"] = "off";
+    if (hoverTrace === el) hoverTrace = null;
+  };
+  btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(); });
+  btn.addEventListener("pointerleave", hide);
+  btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) show(); });
+  btn.addEventListener("blur", hide);
+  btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (pinnedTrace === el) { closePinned(); return; }
+    closePinned();
+    placeCard(el, btn);
+    el.dataset["pinned"] = "on";
+    btn.setAttribute("aria-expanded", "true");
+    pinnedTrace = el;
+  });
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && el.dataset["preview"] === "on" && el.dataset["pinned"] !== "on") {
+      e.stopPropagation();
+      hide();
+    }
+  });
+  return el;
+}
 
 export default function EarthGlobe({
   species,
@@ -105,7 +175,32 @@ export default function EarthGlobe({
     );
   }, [focus, globeReady]);
 
-  const markers = useMemo(() => (showMarkers ? species : []), [showMarkers, species]);
+  const markers = useMemo<(Species | ArchiveTrace)[]>(
+    () => (showMarkers ? [...species, ...ARCHIVE_TRACES] : []),
+    [showMarkers, species],
+  );
+
+  // Pinned archive-trace card: close on outside pointer or Escape.
+  useEffect(() => {
+    const down = (e: PointerEvent) => {
+      if (pinnedTrace && !pinnedTrace.contains(e.target as Node)) closePinned();
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && pinnedTrace) {
+        e.stopPropagation();
+        const b = pinnedTrace.querySelector("button");
+        closePinned();
+        b?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", down, true);
+    document.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("pointerdown", down, true);
+      document.removeEventListener("keydown", key, true);
+      closePinned();
+    };
+  }, []);
 
   return (
     <div ref={wrap} className="ea-globe-wrap absolute inset-0">
@@ -134,12 +229,14 @@ export default function EarthGlobe({
           htmlElementVisibilityModifier={(el, visible) => {
             el.style.opacity = visible ? "1" : "0";
             el.style.pointerEvents = visible ? "auto" : "none";
+            if (!visible && el === pinnedTrace) closePinned();
             (el.querySelector("button") as HTMLButtonElement | null)?.setAttribute(
               "tabindex",
               visible ? "0" : "-1",
             );
           }}
           htmlElement={(d) => {
+            if ((d as ArchiveTrace).kind === "archive-record") return traceElement(d as ArchiveTrace);
             const s = d as Species;
             const el = document.createElement("div");
             el.className = "ea-marker";
