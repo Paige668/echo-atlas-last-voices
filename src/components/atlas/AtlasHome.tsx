@@ -47,6 +47,13 @@ export function AtlasHome() {
   }, []);
   const onTexErr = useCallback(() => setTexError(true), []);
   const close = useCallback(() => setSelected(null), []);
+  // Optional replay: restart the cinematic Opening from the invitation,
+  // regardless of ea_opening_seen; first-visit behavior is unchanged.
+  const replayOpening = useCallback(() => {
+    setSelected(null);
+    setMode("landing");
+    setOpening("active");
+  }, []);
   useEffect(() => {
     try {
       setOpening(hasSeenOpening(window.localStorage) ? "closed" : "active");
@@ -126,7 +133,15 @@ export function AtlasHome() {
       {/* Header */}
       <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
         <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
-        <nav className="text-xs uppercase tracking-[0.25em] text-muted-foreground">The Last Voices</nav>
+        <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+          <span>The Last Voices</span>
+          <button
+            onClick={replayOpening}
+            className="min-h-11 normal-case tracking-normal underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            Replay Opening
+          </button>
+        </nav>
       </header>
 
       {/* Message */}
