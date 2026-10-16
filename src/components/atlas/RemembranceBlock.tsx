@@ -88,7 +88,7 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
   };
 
   return (
-    <section className="ea-remember py-6 text-center" aria-labelledby="remember-statement">
+    <section className="ea-remember py-2 text-center" aria-labelledby="remember-statement">
       <p
         id="remember-statement"
         className="mx-auto max-w-sm font-display text-2xl leading-snug text-foreground md:text-[26px]"
@@ -96,7 +96,7 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
         Their voices have fallen silent, but in you they echo still.
       </p>
 
-      <div className="mt-8 flex min-h-[240px] flex-col items-center">
+      <div className="mt-5 flex flex-col items-center">
         <button
           type="button"
           onClick={leave}
@@ -122,9 +122,9 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
 
         {left && (
           <div aria-live="polite" className={fresh ? "animate-fade-up" : undefined}>
-            <p className="mt-5 text-sm italic text-muted-foreground">Thank you for remembering.</p>
+            <p className="mt-4 text-sm italic text-muted-foreground">Thank you for remembering.</p>
             {/* The Living Voices section is not built yet; this CTA is visual only until then. */}
-            <div className="ea-remember-cta mx-auto mt-6 max-w-md border-t border-border/60 pt-5 text-sm tracking-wide text-muted-foreground">
+            <div className="ea-remember-cta mx-auto mt-4 max-w-md border-t border-border/60 pt-4 text-sm tracking-wide text-muted-foreground">
               <p>Remember the lost. Protect the living.</p>
               <p className="mt-2">
                 <span className="text-gold">The Living Voices</span>{" "}
