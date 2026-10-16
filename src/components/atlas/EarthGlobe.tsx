@@ -44,8 +44,8 @@ function closePinned() {
 }
 function placeCard(el: HTMLElement, btn: HTMLElement) {
   const r = btn.getBoundingClientRect();
-  el.dataset["side"] = r.left + 280 > window.innerWidth ? "left" : "right";
-  el.dataset["vert"] = r.top < 110 ? "below" : r.bottom + 110 > window.innerHeight ? "above" : "mid";
+  el.dataset["side"] = r.left + 260 > window.innerWidth ? "left" : "right";
+  el.dataset["vert"] = r.top < 170 ? "below" : r.bottom + 170 > window.innerHeight ? "above" : "mid";
 }
 function traceElement(t: ArchiveTrace) {
   const el = document.createElement("div");
@@ -53,6 +53,8 @@ function traceElement(t: ArchiveTrace) {
   const cardId = `ea-trace-${t.id}`;
   el.innerHTML = `
     <button type="button" class="ea-trace-btn" aria-expanded="false" aria-controls="${cardId}">
+      <span class="ea-trace-halo"></span>
+      <span class="ea-trace-glow"></span>
       <span class="ea-trace-dot"></span>
     </button>
     <div class="ea-trace-card" id="${cardId}" role="note">
@@ -61,6 +63,8 @@ function traceElement(t: ArchiveTrace) {
       <span class="ea-trace-sci"></span>
       <span class="ea-trace-region"></span>
       <span class="ea-trace-line"></span>
+      <span class="ea-trace-kind"></span>
+      <span class="ea-trace-credit"></span>
     </div>`;
   const btn = el.querySelector("button") as HTMLButtonElement;
   const q = (s: string, v: string) => { const n = el.querySelector(s); if (n) n.textContent = v; };
@@ -68,6 +72,19 @@ function traceElement(t: ArchiveTrace) {
   q(".ea-trace-sci", t.scientificName);
   q(".ea-trace-region", t.region);
   q(".ea-trace-line", t.line);
+  if (t.image) {
+    const card = el.querySelector(".ea-trace-card");
+    const img = document.createElement("img");
+    img.src = t.image.src;
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = "lazy";
+    card?.prepend(img);
+    el.dataset["photo"] = "true";
+    // Honest labelling: the image type is always stated (never imply an illustration is a photo).
+    q(".ea-trace-kind", `${t.image.kind} · ${t.image.caption}`);
+    q(".ea-trace-credit", t.image.credit ?? "");
+  }
   btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}`);
   const show = () => {
     if (hoverTrace && hoverTrace !== el) hoverTrace.dataset["preview"] = "off";
