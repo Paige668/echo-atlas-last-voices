@@ -1,32 +1,41 @@
+/* Stage 7B · Cinematic Opening. Dark blue-black title-sequence atmosphere.
+   Scoped to .ea-opening only — the museum homepage palette is untouched. */
 .ea-opening {
-  --opening-ink: var(--homepage-ink);
-  --opening-muted: var(--homepage-muted-ink);
-  --opening-accent: oklch(0.47 0.055 82);
-  --opening-border: color-mix(in oklab, var(--opening-ink) 25%, transparent);
+  --opening-ink: oklch(0.90 0.015 240);
+  --opening-muted: oklch(0.68 0.02 240);
+  --opening-accent: oklch(0.74 0.07 85);
   --primary: var(--gold);
-  --primary-foreground: var(--opening-ink);
+  --primary-foreground: oklch(0.16 0.02 250);
   --ring: var(--opening-ink);
   position: fixed; inset: 0; z-index: 40; overflow-y: auto;
-  background: var(--gradient-atmosphere-museum); color: var(--opening-ink);
+  background:
+    radial-gradient(120% 90% at 50% 62%, oklch(0.22 0.03 245 / 0.55), transparent 62%),
+    #071019;
+  color: var(--opening-ink);
   font-family: var(--font-sans); letter-spacing: 0;
+  opacity: 1;
+  transition: opacity 1.4s ease;
 }
+.ea-opening[data-fading="true"] { opacity: 0; pointer-events: none; }
 .ea-opening-underlay { visibility: hidden; }
+/* While the Opening runs, the existing Earth stays mounted and loading beneath,
+   revealed only by the final crossfade. */
+.ea-opening-underlay-globe .ea-globe-wrap { visibility: visible; }
 .ea-opening-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 40px; }
 .ea-opening-brand { font-family: var(--font-display); font-size: 24px; }
 .ea-opening .ea-opening-quiet { color: var(--opening-muted); background: transparent; border-radius: 4px; min-height: 44px; height: auto; white-space: normal; }
 .ea-opening .ea-opening-quiet:hover { color: var(--opening-ink); background: color-mix(in oklab, var(--opening-ink) 6%, transparent); }
-.ea-opening-content { width: min(100%, 720px); min-height: 100dvh; margin: auto; padding: 112px 32px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px; }
-.ea-opening h1 { font-family: var(--font-display); font-size: 52px; line-height: 1.12; font-weight: 400; max-width: 620px; outline: none; }
-.ea-opening h1:focus-visible { outline: 1px solid var(--opening-border); outline-offset: 12px; }
+.ea-opening-content { width: min(100%, 720px); min-height: 100dvh; margin: auto; padding: 112px 32px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 32px; }
+.ea-opening h1 { font-family: var(--font-display); font-size: 52px; line-height: 1.12; font-weight: 400; max-width: 620px; outline: none; text-shadow: 0 0 32px oklch(0.60 0.04 240 / 0.35); }
+.ea-opening h1:focus-visible { outline: 1px solid color-mix(in oklab, var(--opening-ink) 25%, transparent); outline-offset: 12px; }
 .ea-opening-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 12px; }
 .ea-opening .ea-opening-primary { border-radius: 999px; min-height: 48px; height: auto; padding: 12px 32px; box-shadow: none; white-space: normal; }
 .ea-opening-description { max-width: 450px; font-size: 14px; line-height: 1.8; color: var(--opening-muted); }
-.ea-opening-listening { width: 100%; padding: 28px 0; border-block: 1px solid var(--opening-border); display: grid; justify-items: center; gap: 16px; }
-.ea-opening .ea-opening-source { color: var(--opening-accent); text-decoration: underline; text-underline-offset: 4px; height: auto; min-height: 44px; white-space: normal; background: transparent; }
+.ea-opening .ea-opening-source { color: var(--opening-accent); text-decoration: underline; text-underline-offset: 4px; height: auto; min-height: 44px; white-space: normal; background: transparent; font-size: 12px; }
 .ea-opening .ea-opening-source:hover { color: var(--opening-ink); }
 .ea-opening-context { display: grid; gap: 6px; font-size: 12px; line-height: 1.6; color: var(--opening-muted); }
 .ea-opening-extinct { font-family: var(--font-display); font-size: 28px; }
-.ea-opening-beat { animation: ea-opening-enter .5s ease both; }
+.ea-opening-beat { animation: ea-opening-enter 1.1s ease both; }
 @keyframes ea-opening-enter { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 600px) {
   .ea-opening-top { padding: 16px; gap: 8px; }
@@ -35,4 +44,7 @@
   .ea-opening h1 { font-size: 38px; }
   .ea-opening-extinct { font-size: 25px; }
 }
-@media (prefers-reduced-motion: reduce) { .ea-opening-beat { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ea-opening-beat { animation: none; }
+  .ea-opening { transition: none; }
+}
