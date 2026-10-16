@@ -26,6 +26,8 @@ export type Species = {
   /** Geographic anchor for the marker — not a precise last-sighting location. */
   anchor: { lat: number; lng: number; note: string };
   status: string;
+  /** Compact globe-marker preview (region label + one short line). */
+  preview: { region: string; line: string };
   statusNote: string;
   classification: string[];
   classificationNote: string;
@@ -74,6 +76,7 @@ export const SPECIES: Species[] = [
     scientificName: "Moho braccatus",
     authority: "Cassin, 1855",
     location: "Kauaʻi, Hawaiʻi",
+    preview: { region: "Kauaʻi, Hawaiʻi", line: "A voice preserved in time." },
     anchor: {
       lat: 22.0770501,
       lng: -159.5468903,
@@ -175,6 +178,7 @@ export const SPECIES: Species[] = [
     scientificName: "Thylacinus cynocephalus",
     authority: "Temminck, 1824",
     location: "Tasmania, Australia",
+    preview: { region: "Tasmania, Australia", line: "Its image survives in rare historical film." },
     anchor: {
       lat: -42.8821,
       lng: 147.3272,
@@ -204,6 +208,7 @@ export const SPECIES: Species[] = [
     scientificName: "Chelonoidis niger abingdonii",
     authority: "Günther, 1877",
     location: "Pinta Island, Galápagos, Ecuador",
+    preview: { region: "Pinta Island, Galápagos", line: "The last known pure Pinta tortoise." },
     anchor: {
       lat: 0.5858,
       lng: -90.7553,
