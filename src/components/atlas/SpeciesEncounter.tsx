@@ -257,6 +257,12 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <li><strong>Historical recordings</strong> survive: film and sound.</li>
         <li>Last plausible record: a vocal response in <strong>1987</strong>.</li>
         <li>Now <strong>extinct</strong>; removed from the U.S. endangered species list in <strong>2023</strong>.</li>
+      </ul> : species.id === "thylacine" ? <ul className="ea-key-facts">
+        <li><strong>Carnivorous marsupial</strong> native to <strong>Tasmania</strong>.</li>
+        <li>Also known as the <strong>Tasmanian tiger</strong>.</li>
+        <li><strong>Historical photographs</strong> and <strong>1935 film</strong> preserve its appearance.</li>
+        <li>The <strong>last known captive thylacine</strong> died in <strong>Hobart</strong> on <strong>7 September 1936</strong>.</li>
+        <li>Now recognized as <strong>extinct</strong>.</li>
       </ul> : species.id === "lonesome-george" ? <ul className="ea-key-facts">
         <li>Last known pure <strong>Pinta Island</strong> giant tortoise.</li>
         <li>Rediscovered on Pinta Island in <strong>1971</strong>.</li>
