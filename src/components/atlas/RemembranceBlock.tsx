@@ -114,10 +114,11 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
         {left && (
           <div aria-live="polite" className={fresh ? "animate-fade-up" : undefined}>
             <p className="mt-5 text-sm italic text-muted-foreground">Thank you for remembering.</p>
-            {/* The Living Voices section is not built yet; this CTA is visual only for now. */}
+            {/* The Living Voices section is not built yet; this CTA is visual only until then. */}
             <p className="ea-remember-cta mt-6 text-sm tracking-wide text-muted-foreground">
               Remember the lost. Protect the living.{" "}
-              <span className="text-gold">Enter The Living Voices →</span>
+              <span className="text-gold">Enter The Living Voices →</span>{" "}
+              <span className="ea-remember-soon">Coming Soon</span>
             </p>
           </div>
         )}
