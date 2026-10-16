@@ -1,3 +1,4 @@
+import usgsForest from "@/assets/usgs-alakai-cloud-forest.jpg.asset.json";
 // Kauaʻi ʻōʻō Discover timeline (Build 05B). Copy and sources from the Build 05B brief.
 // No media here is embedded: official embed eligibility is unconfirmed, so each node
 // shows an honest archival state linking to the original record.
@@ -6,7 +7,7 @@ export type TimelineEvent = {
   kind: string;
   title: string;
   description: string;
-  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: string };
+  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: string; image?: { src: string; alt: string; credit: string } };
   source: { label: string; url: string };
   detail?: string;
 };
@@ -17,7 +18,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1967", kind: "Listed as Endangered", title: "A Species in Danger",
     description: "On March 11, 1967, the Kauaʻi ʻōʻō was listed as endangered under U.S. law.",
-    media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph", "Not taken in 1967"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg" },
+    media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph", "Not taken in 1967", "Photo taken by USGS staff · Public Domain"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg", image: { src: usgsForest.url, alt: "Misty clouds over forest in the Alakaʻi Wilderness Preserve, Kauaʻi", credit: "USGS · Public Domain" } },
     source: { label: "USFWS 2023 final rule", url: FR_2023 },
   },
   {

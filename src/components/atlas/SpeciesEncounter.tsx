@@ -172,12 +172,9 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <div className="ea-tl-stage">
           {ev.media.embed
             ? <FittedEmbed src={ev.media.embed} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
+            : ev.media.image ? <img className="ea-tl-photo" src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
-        <figcaption className="ea-tl-caption">
-          <p><span className="ea-evidence-label">{ev.media.type} · {ev.year}</span> <span className="ea-tl-media-title">{ev.media.label}</span></p>
-          <p className="ea-tl-meta">{ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}{!ev.media.embed ? " · Illustration only; in-app display not cleared" : ""} · <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a></p>
-        </figcaption>
       </div> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
@@ -220,9 +217,14 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <p className="ea-intro">{ev.description}</p>
         <div className="ea-tl-actions">
           <a href={ev.source.url} target="_blank" rel="noreferrer">View Source ↗<span className="sr-only"> (opens in a new tab)</span></a>
-          {ev.detail && <Button variant="link" aria-expanded={showDetail} onClick={() => setShowDetail(v => !v)}>{showDetail ? "Hide details" : "More details"}</Button>}
+          <Button variant="link" aria-expanded={showDetail} onClick={() => setShowDetail(v => !v)}>{showDetail ? "Hide details" : "More details"}</Button>
         </div>
-        {showDetail && ev.detail && <p className="ea-tl-note">{ev.detail}</p>}
+        {showDetail && <div className="ea-tl-detail">
+          {ev.detail && <p className="ea-tl-note">{ev.detail}</p>}
+          <p className="ea-tl-note"><strong>{ev.media.label}</strong> · {ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}</p>
+          {!ev.media.embed && !ev.media.image && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
+          <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
+        </div>}
         {ev.year === "2023" && REMEMBER_ENABLED.has(species.id) && <Button variant="link" onClick={() => open("remember")}>Remember</Button>}
         <Button variant="link" onClick={back}>Back to exhibit</Button>
       </div> : <>
