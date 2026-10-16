@@ -278,6 +278,9 @@
 .ea-tl-media { position: relative; display: flex; flex-direction: column; aspect-ratio: 16 / 9; gap: 8px; padding: 2.5% 3% 2%; overflow: hidden; background: radial-gradient(120% 90% at 30% 40%, oklch(0.27 0.035 235), oklch(0.17 0.03 240)); border: 1px solid var(--border); animation: ea-tl-fade .35s ease both; }
 .ea-tl-stage { flex: 1; min-height: 0; display: grid; place-items: center; }
 .ea-tl-stage .ea-tv { height: 100%; width: auto; max-width: 70%; }
+.ea-tl-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; display: block; }
+.ea-tl-detail { margin-top: 6px; }
+.ea-tl-detail a { font-size: 12px; }
 .ea-tl-caption { flex: none; text-align: center; line-height: 1.5; }
 .ea-tl-caption .ea-tl-media-title { font-size: 17px; }
 .ea-tl-meta { font-size: 12px; color: var(--muted-foreground); }
