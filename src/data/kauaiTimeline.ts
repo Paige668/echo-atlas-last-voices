@@ -50,7 +50,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "2013", kind: "Footage Preserved", title: "Images Preserved in Time",
     description: "Historic 8 mm footage credited to John L. Sincock was digitized and cataloged in 2013. The original filming date remains unknown.",
-    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 900, height: 700 } /* official code says 510; the player content measures 570 at 640px wide, so 570 keeps the credit row uncut */ },
+    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 900, height: 624 } /* official code says 640×510; at a 900px viewport the player content measures 624 tall, so 624 keeps the credit row uncut */ },
     source: { label: "Macaulay Library · ML471766", url: "https://macaulaylibrary.org/asset/471766" },
     detail: "This marks an archival preservation, not a sighting of a living bird in 2013.",
   },
