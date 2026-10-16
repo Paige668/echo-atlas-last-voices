@@ -363,3 +363,88 @@
   .ea-encounter.is-timeline .ea-tl-photo.is-contain { max-height: max(140px, calc(100dvh - 4dvh - 424px)); }
   .ea-encounter.is-timeline .ea-tl-embed-box { max-height: max(140px, calc(100dvh - 4dvh - 404px)); align-self: start; }
 }
+
+/* ---- Remember: interactive flower ---- */
+.ea-flower {
+  display: block;
+  margin: 0 auto;
+  padding: 18px 22px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--gold);
+  border-radius: 999px;
+  transition: filter 0.5s ease;
+}
+.ea-flower:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+.ea-flower.is-left {
+  cursor: default;
+}
+.ea-flower-svg {
+  width: 92px;
+  height: 138px;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 96%;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ea-flower-stem { color: var(--muted-foreground); }
+.ea-flower-leaf { color: color-mix(in oklab, var(--muted-foreground) 65%, transparent); }
+.ea-flower-head {
+  transform-origin: 40px 34px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ea-flower-petal-outer { opacity: 0.5; }
+.ea-flower-petal-inner { opacity: 0.8; }
+.ea-flower-heart { opacity: 0.95; }
+.ea-flower-petal {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  transform-origin: 40px 34px;
+}
+
+/* hover: gentle sway, petals lift, soft glow */
+.ea-flower:not(.is-left):hover .ea-flower-svg,
+.ea-flower:not(.is-left):focus-visible .ea-flower-svg {
+  animation: ea-flower-sway 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px color-mix(in oklab, var(--gold) 45%, transparent));
+}
+.ea-flower:not(.is-left):hover .ea-flower-petal-outer,
+.ea-flower:not(.is-left):focus-visible .ea-flower-petal-outer {
+  transform: scale(1.08);
+  opacity: 0.68;
+}
+.ea-flower:not(.is-left):hover .ea-flower-petal-inner,
+.ea-flower:not(.is-left):focus-visible .ea-flower-petal-inner {
+  transform: scale(1.05);
+}
+
+/* click: soft bloom */
+.ea-flower.is-left .ea-flower-svg {
+  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--gold) 30%, transparent));
+}
+.ea-flower.is-left .ea-flower-petal-outer { transform: scale(1.14); opacity: 0.72; }
+.ea-flower.is-left .ea-flower-petal-inner { transform: scale(1.08); }
+.ea-flower.is-fresh .ea-flower-svg { animation: ea-flower-bloom 1.6s ease-out both; }
+
+@keyframes ea-flower-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(2.2deg); }
+  65% { transform: rotate(-1.8deg); }
+}
+@keyframes ea-flower-bloom {
+  0% { transform: scale(0.82); opacity: 0.4; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ea-remember-cta { opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-flower-svg,
+  .ea-flower-head,
+  .ea-flower-petal { transition: none; }
+  .ea-flower:not(.is-left):hover .ea-flower-svg,
+  .ea-flower.is-fresh .ea-flower-svg { animation: none; }
+}
