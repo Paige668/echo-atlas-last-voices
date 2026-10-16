@@ -680,7 +680,7 @@
 .ea-trace[data-preview="on"] .ea-trace-card { pointer-events: auto; }
 
 /* Alagoas source fallback only; shared archive photo cards remain unchanged. */
-.ea-trace[data-source-link="true"] .ea-trace-card { translate: var(--ea-source-card-shift, 0px) 0; }
+.ea-trace[data-source-link="true"] .ea-trace-card { width: min(190px, calc(100vw - 32px)); max-width: none; translate: var(--ea-source-card-shift, 0px) 0; }
 .ea-trace[data-source-link="true"] .ea-trace-name,
 .ea-trace[data-source-link="true"] .ea-trace-region,
 .ea-trace[data-source-link="true"] .ea-trace-line { white-space: normal; }
