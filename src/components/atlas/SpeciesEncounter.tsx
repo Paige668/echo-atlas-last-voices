@@ -228,7 +228,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         {showDetail && <div className="ea-tl-detail">
           {ev.detail && <p className="ea-tl-note">{ev.detail}</p>}
           <p className="ea-tl-note"><strong>{ev.media.label}</strong> · {ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}</p>
-          {!ev.media.embed && !ev.media.image && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
+          {!ev.media.embed && !ev.media.image && !ev.media.record && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
           <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
         </div>}
         {ev.year === "2023" && REMEMBER_ENABLED.has(species.id) && <Button variant="link" onClick={() => open("remember")}>Remember</Button>}
