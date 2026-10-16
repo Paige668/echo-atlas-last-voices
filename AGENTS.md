@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Species Encounter as a self-contained exhibition stage with on-demand reading views; scope its tokens and fonts so changes do not affect the Earth experience.
+- Treat official archival player integration as a verification gate: require official embed HTML and applicable reuse eligibility, otherwise show the original source link with approved supporting evidence, never a guessed iframe URL.
