@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, X } from "lucide-react";
 import type { Species, SourceRef } from "@/data/species";
 import { Button } from "@/components/ui/button";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
@@ -8,6 +8,9 @@ import { CareEndingCard } from "./CareEndingCard";
 
 const REMEMBER_ENABLED = new Set(["kauai-oo"]);
 const FILM_URL = "https://macaulaylibrary.org/asset/471766";
+// Third-party YouTube candidate: uploader chain, authenticity and reuse rights are unverified.
+const YT_ID = "x2KH5AoyeBc";
+const YT_URL = `https://www.youtube.com/watch?v=${YT_ID}`;
 type Props = { species: Species; onClose: () => void };
 type View = "exhibit" | "discover" | "remember" | "credits";
 type ChapterId = Species["sections"][number]["id"];
@@ -92,16 +95,14 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" ? "is-reading" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
       <div className="ea-wordmark"><span>Echo Atlas</span><span className="ea-divider" aria-hidden /><span>The Last Voices</span></div>
-      <Button ref={closeRef} variant="ghost" onClick={onClose} className="ea-earth"><ArrowLeft aria-hidden />Return to Earth</Button>
     </header>
+    <button ref={closeRef} type="button" onClick={onClose} aria-label="Return to Earth" title="Return to Earth" className="ea-close"><X aria-hidden /></button>
 
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit"}>
-      {species.archive && <img src={species.archive.featured.image.src} alt={species.archive.featured.image.alt} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} />}
-      <figcaption className="ea-film-link">
-        <p className="ea-evidence-label">Supporting archival evidence · Smithsonian catalogue ledger · not the film</p>
-        <a href={FILM_URL} target="_blank" rel="noreferrer" className="ea-original-film">View Original Archival Film <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
-        <p>ML471766 · John L. Sincock · Filming date unknown.</p>
-        <p className="ea-film-note">Playback here awaits confirmation of official embedding and permitted use.</p>
+      <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
+      <figcaption className="ea-film-link ea-interface">
+        <p className="ea-evidence-label">Third-party YouTube video · original source and rights unverified · not the Cornell archive</p>
+        <a href={FILM_URL} target="_blank" rel="noreferrer" className="ea-original-film">View Original Archival Film · ML471766 <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
       </figcaption>
     </figure>
 
@@ -139,7 +140,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         </>}
         {view === "remember" && <><RemembranceBlock speciesId={species.id} speciesName={species.commonName} /><CareEndingCard speciesName={species.commonName} onBackToStory={() => { setChapter(firstChapter); open("discover"); }} onReturnToEarth={onClose} /></>}
         {view === "credits" && <>
-          <div className="space-y-3 text-sm leading-relaxed"><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><SourceList sources={[{ label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" />
+          <div className="space-y-3 text-sm leading-relaxed"><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" />
           <p>{species.statusNote}</p><p><em>{species.scientificName}</em> {species.authority} · {species.classification.join(" · ")}</p><p>{species.classificationNote}</p><p>{species.anchor.note}</p></div>
           <SourceList sources={species.sources} label="Scientific sources" />
           {species.archive && <><ArchiveFeature archive={species.archive} /><ArchiveRecords archive={species.archive} /></>}
