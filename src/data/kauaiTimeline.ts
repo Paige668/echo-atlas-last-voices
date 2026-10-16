@@ -1,3 +1,4 @@
+import fig19 from "@/assets/usfws-figure19.jpg.asset.json";
 import usgsForest from "@/assets/usgs-alakai-cloud-forest.jpg.asset.json";
 // Kauaʻi ʻōʻō Discover timeline (Build 05B). Copy and sources from the Build 05B brief.
 // Embeds use only official Cornell embed HTML supplied by the project owner; record cards
@@ -7,7 +8,9 @@ export type TimelineEvent = {
   kind: string;
   title: string;
   description: string;
-  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: { src: string; width: number; height: number }; record?: { kicker: string; heading: string; lines: string[]; source: string; url: string }; image?: { src: string; alt: string; credit: string } };
+  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: { src: string; width: number; height: number }; record?: { kicker: string; heading: string; lines: string[]; source: string; url: string }; image?: { src: string; alt: string; credit: string; fit?: "cover" | "contain" } };
+  /** Small secondary label shown under the year on the right card. */
+  label?: string;
   source: { label: string; url: string };
   detail?: string;
 };
@@ -17,7 +20,8 @@ const FR_2023 = "https://www.govinfo.gov/content/pkg/FR-2023-10-17/html/2023-223
 export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1967", kind: "Listed as Endangered", title: "A Species in Danger",
-    description: "On March 11, 1967, the Kauaʻi ʻōʻō was listed as endangered under U.S. law.",
+    description: "Once found in the forests of Kauaʻi, this bird was listed as endangered in 1967. The photograph shows the Alakaʻi forest, where the species was later recorded.",
+    label: "Contemporary habitat photograph · USGS",
     media: { type: "Habitat photograph", label: "Alakaʻi cloud forest, Kauaʻi · USGS", meta: ["Contemporary habitat photograph", "Not taken in 1967", "Photo taken by USGS staff · Public Domain"], url: "https://www.usgs.gov/media/images/alakaicloudforest2kauaijpg", image: { src: usgsForest.url, alt: "Misty clouds over forest in the Alakaʻi Wilderness Preserve, Kauaʻi", credit: "USGS · Public Domain" } },
     source: { label: "USFWS 2023 final rule", url: FR_2023 },
   },
@@ -38,7 +42,8 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1987", kind: "The Last Credible Record", title: "The Last Credible Record",
     description: "On April 28, 1987, a field biologist received a vocal response after playing a recorded call. This is the last plausible record of the species.",
-    media: { type: "Scientific record", label: "Vocal response · Halepaʻakai Stream", meta: ["April 28, 1987", "No photograph, film or sound of this event is presented"], url: FR_2023, record: { kicker: "April 28, 1987", heading: "Last credible record", lines: ["A field biologist received a vocal response after playing a recorded call."], source: "U.S. Fish and Wildlife Service", url: FR_2023 } },
+    media: { type: "Scientific record", label: "Figure 19 · Kauaʻi ʻakialoa, Kauaʻi nukupuʻu, Kauaʻi ʻōʻō & kāmaʻo distribution", meta: ["Draft Revised Recovery Plan for Hawaiian Forest Birds, U.S. Fish and Wildlife Service, August 2003, p. 136", "Map sources: Hawaiʻi Forest Bird Interagency Database Project; Hawaiʻi Natural Heritage Program", "General multi-species historical distribution map · it does not document the April 28, 1987 event", "No photograph, film or sound of the 1987 event is presented"], url: "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-LPS39648/pdf/GOVPUB-I49-PURL-LPS39648.pdf", image: { src: fig19.url, alt: "Figure 19 from the 2003 USFWS recovery plan: contour map of Kauaʻi's interior marking historical, Sincock (1968–1973) and recent (1981–1989) records of four forest bird species, including the Kauaʻi ʻōʻō", credit: "USFWS 2003 · Figure 19", fit: "contain" } },
+    label: "Historical distribution map · USFWS 2003 · not a record of the 1987 event",
     source: { label: "USFWS 2023 final rule", url: FR_2023 },
     detail: "The last credible record is not the same as a confirmed date of extinction.",
   },
@@ -52,7 +57,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "2023", kind: "Extinction Formally Recognized", title: "Extinction Formally Recognized",
     description: "In 2023, the U.S. Fish and Wildlife Service formally removed the Kauaʻi ʻōʻō from the endangered species list due to extinction.",
-    media: { type: "Official document", label: "Removal of 21 species from the endangered list", meta: ["U.S. Fish and Wildlife Service", "Published October 17, 2023", "Effective November 16, 2023"], url: "https://www.fws.gov/species-publication-action/removal-21-species-list-endangered-and-threatened-wildlife-1", record: { kicker: "Federal Register · Final rule", heading: "Removal of 21 Species From the List of Endangered and Threatened Wildlife", lines: ["U.S. Fish and Wildlife Service", "Published October 17, 2023", "Effective November 16, 2023"], source: "govinfo.gov · FR Doc. 2023-22377", url: FR_2023 } },
+    media: { type: "Official document", label: "Removal of 21 species from the endangered list", meta: ["U.S. Fish and Wildlife Service", "Published October 17, 2023", "Effective November 16, 2023"], url: "https://www.fws.gov/species-publication-action/removal-21-species-list-endangered-and-threatened-wildlife-1", record: { kicker: "Federal Register · Final rule", heading: "Removal of 21 Species From the List of Endangered and Threatened Wildlife", lines: ["U.S. Fish and Wildlife Service", "October 17, 2023"], source: "govinfo.gov · FR Doc. 2023-22377", url: FR_2023 } },
     source: { label: "USFWS publication", url: "https://www.fws.gov/species-publication-action/removal-21-species-list-endangered-and-threatened-wildlife-1" },
     detail: "The final rule was published on October 17, 2023, and took effect on November 16, 2023. 2023 is the year of formal delisting, not the year the species died out.",
   },

@@ -172,13 +172,13 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <div className="ea-tl-stage">
           {ev.media.embed
             ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
-                        : ev.media.record ? <article className="ea-tl-record">
+                        : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
               <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
               <h3>{ev.media.record.heading}</h3>
               {ev.media.record.lines.map(l => <p key={l}>{l}</p>)}
               <a href={ev.media.record.url} target="_blank" rel="noreferrer" className="ea-original-film">Source: {ev.media.record.source} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
             </article>
-            : ev.media.image ? <img className="ea-tl-photo" src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
+            : ev.media.image ? <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
       </div> : <>
@@ -219,6 +219,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-card">
         <p className="ea-location">{species.commonName}</p>
         <p className="ea-tl-year">{ev.year}</p>
+        {ev.label && <p className="ea-tl-label">{ev.label}</p>}
         <h2 id="encounter-title">{ev.title}</h2>
         <p className="ea-intro">{ev.description}</p>
         <div className="ea-tl-actions">
