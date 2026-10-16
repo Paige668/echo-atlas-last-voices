@@ -24,3 +24,6 @@
 
 ## Build 05B.9 — wider 1986 Cornell player (done)
 - 900×510 viewport; Discover side panels clear the frame in 1986 only. Rendered 812×460 @1440, 682×387 @1280, 401×228 @691. Narrow screens: the card still covers the timeline (existing issue).
+
+## Build 05B.10 — media sizing
+- 1975: 470×552 viewport, pale side margins nearly gone (no cropping). 2013: 900px tested, film picture only +3% with new pale bars → kept 640×570. 1987 map is height-limited (641×474), unchanged on desktop. Narrow: embeds/map capped above the info card.

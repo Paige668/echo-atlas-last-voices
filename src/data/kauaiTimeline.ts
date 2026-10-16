@@ -28,7 +28,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1975", kind: "An Encounter Documented", title: "A Bird Still Among Us",
     description: "In June 1975, photographs and field recordings documented Kauaʻi ʻōʻō birds in the forests of Kauaʻi.",
-    media: { type: "Historical photograph", label: "Kauaʻi ʻōʻō · ML610609416", meta: ["C. Fred Zeillemaker", "June 6, 1975", "Cornell Lab of Ornithology | Macaulay Library"], url: "https://macaulaylibrary.org/asset/610609416", note: "Related recording: ML6049", embed: { src: "https://macaulaylibrary.org/asset/610609416/embed", width: 640, height: 552 } },
+    media: { type: "Historical photograph", label: "Kauaʻi ʻōʻō · ML610609416", meta: ["C. Fred Zeillemaker", "June 6, 1975", "Cornell Lab of Ornithology | Macaulay Library"], url: "https://macaulaylibrary.org/asset/610609416", note: "Related recording: ML6049", embed: { src: "https://macaulaylibrary.org/asset/610609416/embed", width: 470, height: 552 } /* narrower viewport than the official 640: Cornell letterboxes the photo less, so the pale side margins nearly disappear without cropping */ },
     source: { label: "Macaulay Library · ML610609416", url: "https://macaulaylibrary.org/asset/610609416" },
     detail: "A related song recording from the same date is archived as ML6049 (macaulaylibrary.org/asset/6049).",
   },
@@ -50,7 +50,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "2013", kind: "Footage Preserved", title: "Images Preserved in Time",
     description: "Historic 8 mm footage credited to John L. Sincock was digitized and cataloged in 2013. The original filming date remains unknown.",
-    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 640, height: 570 } /* official code says 510; the player content measures 570 at 640px wide, so 570 keeps the credit row uncut */ },
+    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 640, height: 570 } /* official code says 510; content measures 570 at 640px wide. A 900px viewport (content 624 tall) enlarged the film by only ~3% and added pale side bars, so 640×570 is kept */ },
     source: { label: "Macaulay Library · ML471766", url: "https://macaulaylibrary.org/asset/471766" },
     detail: "This marks an archival preservation, not a sighting of a living bird in 2013.",
   },
