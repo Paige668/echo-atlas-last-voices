@@ -172,7 +172,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <div className="ea-tl-stage">
           {ev.media.embed
             ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
-                        : ev.media.record ? <article className="ea-tl-record">
+                        : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
               <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
               <h3>{ev.media.record.heading}</h3>
               {ev.media.record.lines.map(l => <p key={l}>{l}</p>)}
