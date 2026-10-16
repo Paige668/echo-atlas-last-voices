@@ -66,6 +66,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [view, setView] = useState<View>("exhibit");
   const [focused, setFocused] = useState(false);
   const [cardHidden, setCardHidden] = useState(false);
+  const collapseRef = useRef<HTMLButtonElement>(null);
   const [mediaReady, setMediaReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const firstChapter = species.sections[0]?.id ?? "life";
