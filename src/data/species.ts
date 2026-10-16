@@ -198,4 +198,33 @@ export const SPECIES: Species[] = [
     ],
     sections: [],
   },
+  {
+    id: "lonesome-george",
+    commonName: "Lonesome George",
+    scientificName: "Chelonoidis niger abingdonii",
+    authority: "Günther, 1877",
+    location: "Pinta Island, Galápagos, Ecuador",
+    anchor: {
+      lat: 0.5858,
+      lng: -90.7553,
+      note: "Approximate island-level geographic anchor for George's native Pinta Island, not his exact discovery location.",
+    },
+    status: "Extinct",
+    statusNote:
+      "Lonesome George, the last known pure Pinta Island tortoise, died on 24 June 2012. Other Galápagos giant tortoise lineages survive, and hybrid tortoises carrying Pinta ancestry have been identified.",
+    classification: ["Reptilia", "Testudines", "Testudinidae", "Chelonoidis"],
+    classificationNote:
+      "ITIS recognizes Chelonoidis niger abingdonii as the current valid combination and Chelonoidis abingdonii as an older combination; authoritative sources treat the taxon at species or subspecies rank.",
+    intro:
+      "A giant tortoise from Pinta Island, Galápagos — the last known pure Pinta Island tortoise. Rediscovered in 1971, he lived in a conservation breeding centre on Santa Cruz until his death in 2012.",
+    habitat: "Native to Pinta Island, Galápagos; from 1972 he lived at the breeding centre on Santa Cruz Island.",
+    encounterIntro:
+      "Lonesome George was the last known pure Pinta Island giant tortoise. Rediscovered on his native island in 1971, he was moved to a conservation breeding centre on Santa Cruz. Despite decades of care and breeding attempts, no offspring survived. He died on 24 June 2012, leaving a lasting conservation legacy.",
+    sources: [
+      { label: "Charles Darwin Foundation · Remembering Lonesome George", url: "https://www.darwinfoundation.org/en/news/all-news-stories/remembering-lonesome-george-lessons-from-a-vanishing-species/" },
+      { label: "Galápagos Conservancy · Lonesome George", url: "https://www.galapagos.org/about_galapagos/lonesome-george/" },
+      { label: "ITIS taxonomic report", url: "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1233366" },
+    ],
+    sections: [],
+  },
 ];
