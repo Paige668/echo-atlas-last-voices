@@ -8,7 +8,7 @@ export type TimelineEvent = {
   kind: string;
   title: string;
   description: string;
-  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: { src: string; width: number; height: number }; record?: { kicker: string; heading: string; lines: string[]; source: string; url: string }; image?: { src: string; alt: string; credit: string; fit?: "cover" | "contain" } };
+  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: { src: string; width: number; height: number }; record?: { kicker: string; heading: string; lines: string[]; source: string; url: string }; image?: { src: string; alt: string; credit: string; fit?: "cover" | "contain"; caption?: string; link?: { label: string; url: string } } };
   /** Small secondary label shown under the year on the right card. */
   label?: string;
   source: { label: string; url: string };

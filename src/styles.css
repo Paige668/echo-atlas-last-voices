@@ -335,7 +335,7 @@
 .ea-tl-track { position: relative; height: 28px; cursor: grab; touch-action: none; outline: none; }
 .ea-tl-track.is-dragging { cursor: grabbing; }
 .ea-tl-rail, .ea-tl-fill { position: absolute; top: 50%; left: 0; height: 3px; border-radius: 3px; transform: translateY(-50%); }
-.ea-tl-rail { right: 0; background: color-mix(in oklab, var(--foreground) 18%, transparent); background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 45%, transparent) 2.5px, transparent 3px); background-size: 20% 100%; background-position: -10% 0; }
+.ea-tl-rail { right: 0; background: color-mix(in oklab, var(--foreground) 18%, transparent); }
 .ea-tl-fill { width: var(--tl-pos); background: var(--gold); transition: width .25s ease; }
 .ea-tl-thumb { position: absolute; top: 50%; left: var(--tl-pos); width: 20px; height: 20px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px color-mix(in oklab, var(--gold) 22%, transparent), 0 4px 14px oklch(0 0 0 / .35); transform: translate(-50%, -50%); transition: left .25s ease, transform .15s; }
 .ea-tl-track.is-dragging .ea-tl-fill, .ea-tl-track.is-dragging .ea-tl-thumb { transition: none; }
@@ -488,3 +488,11 @@
 @media (max-width: 767px) {
   .ea-encounter.view-remember .ea-species-context { display: none; }
 }
+
+/* Stage 5A polish · captioned timeline photographs (Thylacine 1935/1936) */
+.ea-tl-photo-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 12px 12px; min-height: 0; }
+.ea-tl-photo-wrap .ea-tl-photo { position: static; flex: 1 1 0; min-height: 0; height: auto; width: 100%; object-fit: contain; }
+.ea-tl-photo-cap { font-size: 11.5px; font-style: italic; color: var(--muted-foreground); text-align: center; }
+.ea-tl-watch { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent); border-radius: 999px; color: var(--gold); font-size: 13px; letter-spacing: .04em; }
+.ea-tl-watch:hover, .ea-tl-watch:focus-visible { background: color-mix(in oklab, var(--gold) 14%, transparent); }
+.ea-tl-watch svg { width: 14px; height: 14px; }
