@@ -5,6 +5,7 @@ import { ARCHIVE_TRACES, type ArchiveTrace } from "@/data/archiveTraces";
 import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
 import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
 import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
+import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 
 type Props = {
   species: Species[];
@@ -17,7 +18,9 @@ type Props = {
   onTextureError: () => void;
 };
 
-const TEXTURE = "/textures/earth-blue-marble.jpg";
+// Reversible ocean calibration: set false for the untouched original NASA map.
+const USE_CALIBRATED_OCEANS = true;
+const TEXTURE = USE_CALIBRATED_OCEANS ? calibratedEarth.url : "/textures/earth-blue-marble.jpg";
 const BUMP = "/textures/earth-topology.png";
 
 /** Hover photos: only hosted images whose licence permits reuse. */
