@@ -151,7 +151,9 @@
 .ea-marker-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); cursor: pointer; background: transparent; border: 0; border-radius: 9999px; pointer-events: auto; }
 .ea-marker-dot { width: 14px; height: 14px; border-radius: 9999px; background: var(--gold); border: 2px solid var(--foreground); box-shadow: var(--shadow-gold); transition: transform .2s ease; }
 .ea-marker-pulse { position: absolute; width: 14px; height: 14px; border-radius: 9999px; background: var(--gold); animation: ea-pulse 2.4s ease-out infinite; }
-.ea-marker-label { position: absolute; left: 40px; white-space: nowrap; font-family: var(--font-sans); font-size: 13px; color: var(--foreground); background: color-mix(in oklab, var(--deep) 80%, transparent); padding: 4px 10px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
+.ea-marker-label { position: absolute; left: 40px; white-space: nowrap; font-family: var(--font-sans); font-size: 13px; color: var(--foreground); background: color-mix(in oklab, var(--deep) 80%, transparent); padding: 5px 12px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.ea-marker-place { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted-foreground); }
+.ea-marker-place svg { color: var(--gold); }
 .ea-marker-btn:hover .ea-marker-dot, .ea-marker-btn:focus-visible .ea-marker-dot, .ea-marker[data-selected="true"] .ea-marker-dot { transform: scale(1.35); }
 
 /* Figma encounter tokens are local: the Earth palette remains unchanged. */
@@ -185,10 +187,12 @@
 .ea-cinema.is-ready .ea-player { opacity: 1; }
 .ea-close { position: absolute; z-index: 20; top: 20px; right: 28px; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 9999px; border: 1px solid oklch(0.943 0.008 237 / 55%); background: oklch(0.273 0.049 244 / 35%); color: var(--foreground); transition: background .25s ease, border-color .25s ease, transform .25s ease; }
 .ea-close svg { width: 26px; height: 26px; stroke-width: 1.4; }
+.ea-close { opacity: 0; transition: opacity 1s ease 1000ms, background .25s ease, border-color .25s ease; }
+.is-revealed .ea-close, .ea-close:focus-visible { opacity: 1; }
 .ea-close:hover { background: oklch(0.438 0.022 229 / 70%); border-color: var(--gold); }
 .ea-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .ea-film-link { position: absolute; top: 100%; left: 0; right: 0; padding: 14px 12px 0; text-align: center; font-size: 11px; line-height: 1.6; color: var(--muted-foreground); }
-.ea-evidence-label { margin-bottom: 10px; font-size: 10px; }
+.ea-evidence-label { margin-bottom: 10px; font-size: 10px; opacity: .7; letter-spacing: .02em; }
 .ea-original-film { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
 .ea-original-film svg { width: 16px; height: 16px; }
 .ea-film-note { margin-top: 5px; }
@@ -203,6 +207,7 @@
 .ea-scientific { margin: 9px 0 21px; font-family: "Gilda Display", serif; color: var(--muted-foreground); font-size: 14px; }
 .ea-status { font-size: 10px; text-transform: uppercase; margin-bottom: 17px; }
 .ea-status::before { content: ""; display: inline-block; width: 21px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 11px; }
+.ea-intro { font-size: 12px; line-height: 1.6; color: var(--foreground); opacity: .88; margin-bottom: 12px; }
 .ea-habitat { font-size: 12px; line-height: 1.65; color: var(--muted-foreground); }
 .ea-credits-link { padding: 0; height: 30px; margin-top: 10px; font-size: 11px; color: var(--gold); }
 .ea-focus-toggle { position: absolute; z-index: 7; right: 4.2%; bottom: 3.8%; opacity: 0; visibility: hidden; font-size: 10px; color: var(--muted-foreground); text-transform: uppercase; }
@@ -257,5 +262,5 @@
   .ea-habitat { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ea-interface, .ea-focus-toggle { transition-delay: 0ms !important; }
+  .ea-interface, .ea-focus-toggle, .ea-close { transition-delay: 0ms !important; }
 }

@@ -31,6 +31,8 @@ export type Species = {
   classificationNote: string;
   intro: string;
   habitat: string;
+  /** Short encounter-card summary (40–55 words), verified facts only. */
+  encounterIntro: string;
   sources: SourceRef[];
   sections: StorySection[];
   archive?: ArchiveExhibit;
@@ -87,6 +89,8 @@ export const SPECIES: Species[] = [
       "A forest bird of roughly 19.5 cm, found only on Kauaʻi. Its final records came from dense montane ʻōhiʻa forest in the Alakaʻi. The last plausible scientific record was a vocal response at Halepaʻakai Stream on 28 April 1987; repeated later surveys found none.",
     habitat:
       "Endemic to Kauaʻi. Its last documented habitat was dense montane ʻōhiʻa forest in the Alakaʻi region.",
+    encounterIntro:
+      "Found only on Kauaʻi, an island in Hawaiʻi, this forest bird lived among the island's native forests; its last documented habitat was dense montane ʻōhiʻa forest in the Alakaʻi. People left historical film and sound recordings of it. The species is now extinct, removed from the U.S. endangered species list in 2023.",
     sources: [
       {
         label: "USFWS 2023 final extinction delisting rule",

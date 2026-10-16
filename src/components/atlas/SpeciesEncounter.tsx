@@ -101,7 +101,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit"}>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
-        <p className="ea-evidence-label">Third-party YouTube video · original source and rights unverified · not the Cornell archive</p>
+        <p className="ea-evidence-label">Third-party YouTube video · Rights not verified</p>
         <a href={FILM_URL} target="_blank" rel="noreferrer" className="ea-original-film">View Original Archival Film · ML471766 <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
       </figcaption>
     </figure>
@@ -117,7 +117,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       <h2 id="encounter-title">{species.commonName}</h2>
       <p className="ea-scientific"><em>{species.scientificName}</em></p>
       <p className="ea-status">{species.status}</p>
-      <p className="ea-habitat">{species.habitat}</p>
+      <p className="ea-intro">{species.encounterIntro}</p>
       <Button variant="link" onClick={() => open("credits")} className="ea-credits-link">Sources &amp; credits</Button>
     </aside>
 

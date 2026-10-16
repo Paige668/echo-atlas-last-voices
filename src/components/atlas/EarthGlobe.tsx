@@ -129,10 +129,10 @@ export default function EarthGlobe({
             el.className = "ea-marker";
             el.dataset["selected"] = String(selectedId === s.id);
             el.innerHTML = `
-              <button type="button" aria-label="Open story: ${s.commonName}" class="ea-marker-btn">
+              <button type="button" aria-label="Open story: ${s.commonName}, ${s.location}" class="ea-marker-btn">
                 <span class="ea-marker-pulse"></span>
                 <span class="ea-marker-dot"></span>
-                <span class="ea-marker-label">${s.commonName}</span>
+                <span class="ea-marker-label"><span class="ea-marker-name">${s.commonName}</span><span class="ea-marker-place"><svg aria-hidden="true" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${s.location}</span></span>
               </button>`;
             const btn = el.querySelector("button")!;
             btn.addEventListener("pointerdown", (e) => e.stopPropagation());
