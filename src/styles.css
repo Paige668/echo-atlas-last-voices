@@ -278,7 +278,12 @@
 .ea-tl-media { position: relative; display: flex; flex-direction: column; aspect-ratio: 16 / 9; gap: 8px; padding: 2.5% 3% 2%; overflow: hidden; background: radial-gradient(120% 90% at 30% 40%, oklch(0.27 0.035 235), oklch(0.17 0.03 240)); border: 1px solid var(--border); animation: ea-tl-fade .35s ease both; }
 .ea-tl-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
 .ea-tl-stage .ea-tv { height: 100%; width: auto; max-width: 70%; }
-.ea-tl-photo { position: absolute; top: 0; left: var(--overlap); width: calc(100% - 2 * var(--overlap)); height: 100%; object-fit: contain; display: block; }
+.ea-tl-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; border-radius: 4px; display: block; }
+.ea-tl-record { max-width: 34em; padding: 0 8%; border-left: 2px solid var(--gold); display: flex; flex-direction: column; gap: 10px; }
+.ea-tl-record-kicker { color: var(--gold); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.ea-tl-record h3 { font-family: "Gilda Display", serif; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.2; }
+.ea-tl-record p { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.ea-tl-record a { font-size: 13px; margin-top: 6px; }
 .ea-tl-detail { margin-top: 6px; }
 .ea-tl-detail a { font-size: 12px; }
 .ea-tl-caption { flex: none; text-align: center; line-height: 1.5; }
