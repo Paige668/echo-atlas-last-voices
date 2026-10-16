@@ -15,3 +15,4 @@
 - Apply Earth illumination tuning to existing light instances after globe readiness; retain the renderer and directional light so adjustments do not rebuild WebGL or alter highlight placement.
 - Scope homepage atmosphere experiments to the homepage gradient and direct chrome selectors, keeping the accepted dark gradient named for reversal; shared card and encounter tokens must not inherit experimental text colors.
 - Produce Earth texture calibrations offline with a geographic land guard and deterministic pixel math, serve a separately named CDN asset, and retain an explicit original-texture switch; this preserves recoverability and avoids runtime effects or generated geography.
+- Keep external photograph fallback metadata on archive records and render source links without fetching the media; scope link focus handling and edge guards to those records so other markers and previews remain unchanged.

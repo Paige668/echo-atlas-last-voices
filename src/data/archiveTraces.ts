@@ -26,6 +26,8 @@ export type ArchiveTrace = {
   anchor: { lat: number; lng: number };
   /** Absent when no truthful reusable image was found: text-only card. */
   image?: TraceImage;
+  /** External authentic photograph when no eligible inline image is verified. */
+  photographSource?: { url: string; credit: string; date: string };
 };
 
 const t = (id: string, commonName: string, scientificName: string, region: string, line: string, lat: number, lng: number): ArchiveTrace =>
@@ -43,7 +45,14 @@ export const ARCHIVE_TRACES: ArchiveTrace[] = [
   t("passenger-pigeon", "Passenger pigeon", "Ectopistes migratorius", "Eastern United States", "Last known individual died: 1914", 39.9, -83.0),
   t("caribbean-monk-seal", "Caribbean monk seal", "Neomonachus tropicalis", "Caribbean Sea", "Last confirmed sighting: 1952", 15.8, -79.9),
   t("falkland-islands-wolf", "Falkland Islands wolf", "Dusicyon australis", "West Falkland", "Last known individual killed: 1876", -51.8, -60.0),
-  t("alagoas-foliage-gleaner", "Alagoas foliage-gleaner", "Philydor novaesi", "Northeastern Brazil", "Last confirmed record: 2011", -9.2, -35.9),
+  {
+    ...t("alagoas-foliage-gleaner", "Alagoas foliage-gleaner", "Philydor novaesi", "Northeastern Brazil", "Last confirmed record: 2011", -9.2, -35.9),
+    photographSource: {
+      url: "https://macaulaylibrary.org/asset/599346921",
+      credit: "Lars Petersson · Cornell ML599346921",
+      date: "5 January 2009",
+    },
+  },
 ];
 
 const IMAGES: Record<string, TraceImage> = {
