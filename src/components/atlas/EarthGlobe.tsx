@@ -162,7 +162,7 @@ export default function EarthGlobe({
               if (n) n.textContent = t;
             };
             const photo = MARKER_PHOTOS[s.id];
-            const card = el.querySelector(".ea-preview");
+            const card = el.querySelector<HTMLElement>(".ea-preview");
             if (photo && card) {
               const img = document.createElement("img");
               img.src = photo.src;
@@ -177,7 +177,6 @@ export default function EarthGlobe({
             set(".ea-preview-place", photo?.place ?? "");
             set(".ea-preview-date", photo?.date ?? "");
             set(".ea-preview-credit", photo?.credit ?? "");
-            const card = el.querySelector<HTMLElement>(".ea-preview");
             const show = () => {
               if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
               const token = ++focusToken;
