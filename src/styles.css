@@ -553,3 +553,11 @@
   .ea-tl-photo-wrap .ea-tl-photo-cap { font-size: 10.5px; }
   .ea-encounter.is-timeline .ea-tl-embed-slot .ea-tl-embed-box { max-height: none; }
 }
+
+/* Lonesome George · related animated short (Sources & credits only) */
+.ea-related-film { margin: 0.25rem 0 0.5rem; max-width: 26rem; }
+.ea-related-film-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid color-mix(in oklab, var(--gold, currentColor) 35%, transparent); background: color-mix(in oklab, currentColor 6%, transparent); }
+.ea-related-film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ea-related-film figcaption { margin-top: 0.6rem; display: grid; gap: 0.2rem; }
+.ea-related-film-title { font-family: var(--font-display, serif); font-size: 1rem; }
+.ea-related-film-note { font-size: 0.7rem; letter-spacing: 0.06em; opacity: 0.7; }
