@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
 
-describe("Alagoas authentic photograph provenance", () => {
-  it("links to the verified 2009 Cornell photograph rather than the 2011 video", () => {
-    const alagoas = ARCHIVE_TRACES.find((trace) => trace.id === "alagoas-foliage-gleaner");
-    expect(alagoas?.photographSource?.url).toBe("https://macaulaylibrary.org/asset/599346921");
-    expect(alagoas?.photographSource?.date).toBe("5 January 2009");
+describe("Alagoas foliage-gleaner archive photograph", () => {
+  const alagoas = ARCHIVE_TRACES.find((t) => t.id === "alagoas-foliage-gleaner");
+  it("shows the rights holder's CC BY-NC photograph with credit", () => {
+    expect(alagoas?.image?.kind).toBe("Photograph");
+    expect(alagoas?.image?.credit).toBe("Photo: Lars Petersson · CC BY-NC 4.0");
   });
-
-  it("does not inline an unlicensed Alagoas photograph", () => {
-    const alagoas = ARCHIVE_TRACES.find((trace) => trace.id === "alagoas-foliage-gleaner");
-    expect(alagoas).toBeDefined();
-    expect(alagoas?.image).toBeUndefined();
+  it("keeps the 2011 historical line", () => {
+    expect(alagoas?.line).toBe("Last confirmed record: 2011");
   });
 });
