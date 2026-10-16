@@ -19,7 +19,7 @@ function hasWebGL() {
 
 export function AtlasHome() {
   const [mode, setMode] = useState<Mode>("landing");
-  const [opening, setOpening] = useState<"checking" | "active" | "closed">("checking");
+  const [opening, setOpening] = useState<"checking" | "active" | "fading" | "closed">("checking");
   const home = useRef<HTMLElement>(null);
   const openingVisible = opening !== "closed";
   const [selected, setSelected] = useState<Species | null>(null);
