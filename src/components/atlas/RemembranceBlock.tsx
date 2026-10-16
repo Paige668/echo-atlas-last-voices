@@ -46,7 +46,7 @@ function Flower({ bloomed }: { bloomed: boolean }) {
         {[0, 60, 120, 180, 240, 300].map((r) => (
           <path
             key={r}
-            d="M40 34 C36 26 36 14 40 6 C44 14 44 26 40 34 Z"
+            d="M40 34 C31 27 32 11 40 4 C48 11 49 27 40 34 Z"
             fill="currentColor"
             className="ea-flower-petal ea-flower-petal-outer"
             transform={`rotate(${r} 40 34)`}
@@ -56,7 +56,7 @@ function Flower({ bloomed }: { bloomed: boolean }) {
         {[30, 90, 150, 210, 270, 330].map((r) => (
           <path
             key={r}
-            d="M40 34 C37.5 28 37.5 20 40 14 C42.5 20 42.5 28 40 34 Z"
+            d="M40 34 C34.5 28 35 18 40 13 C45 18 45.5 28 40 34 Z"
             fill="currentColor"
             className="ea-flower-petal ea-flower-petal-inner"
             transform={`rotate(${r} 40 34)`}
@@ -100,7 +100,7 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
         <button
           type="button"
           onClick={leave}
-          disabled={left}
+          aria-disabled={left}
           aria-label={
             left
               ? `A flower left in remembrance of the ${speciesName}`
@@ -108,18 +108,29 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
           }
           className={`ea-flower${left ? " is-left" : ""}${fresh ? " is-fresh" : ""}`}
         >
-          <Flower bloomed={left} />
+          <span className="ea-flower-sway">
+            <Flower bloomed={left} />
+          </span>
+          {fresh && (
+            <span className="ea-flower-motes" aria-hidden>
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <span key={i} className="ea-flower-mote" style={{ ["--i" as string]: i }} />
+              ))}
+            </span>
+          )}
         </button>
 
         {left && (
           <div aria-live="polite" className={fresh ? "animate-fade-up" : undefined}>
             <p className="mt-5 text-sm italic text-muted-foreground">Thank you for remembering.</p>
             {/* The Living Voices section is not built yet; this CTA is visual only until then. */}
-            <p className="ea-remember-cta mt-6 text-sm tracking-wide text-muted-foreground">
-              Remember the lost. Protect the living.{" "}
-              <span className="text-gold">Enter The Living Voices →</span>{" "}
-              <span className="ea-remember-soon">Coming Soon</span>
-            </p>
+            <div className="ea-remember-cta mx-auto mt-6 max-w-md border-t border-border/60 pt-5 text-sm tracking-wide text-muted-foreground">
+              <p>Remember the lost. Protect the living.</p>
+              <p className="mt-2">
+                <span className="text-gold">The Living Voices</span>{" "}
+                <span className="ea-remember-soon">Coming Soon</span>
+              </p>
+            </div>
           </div>
         )}
       </div>

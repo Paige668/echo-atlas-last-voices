@@ -21,7 +21,6 @@ import type { Species, SourceRef } from "@/data/species";
 import { Button } from "@/components/ui/button";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
 import { RemembranceBlock } from "./RemembranceBlock";
-import { CareEndingCard } from "./CareEndingCard";
 import { KAUAI_TIMELINE, TIMELINE_DEFAULT } from "@/data/kauaiTimeline";
 
 const REMEMBER_ENABLED = new Set(["kauai-oo"]);
@@ -266,7 +265,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             <SourceList sources={section.sourceIdx.map(i => species.sources[i]).filter((s): s is SourceRef => Boolean(s))} label="Sources for this section" />
           </article>
         </>}
-        {view === "remember" && <><RemembranceBlock speciesId={species.id} speciesName={species.commonName} /><CareEndingCard speciesName={species.commonName} onBackToStory={() => { setChapter(firstChapter); open("discover"); }} onReturnToEarth={onClose} /></>}
+        {view === "remember" && <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />}
         {view === "credits" && <>
           <div className="space-y-3 text-sm leading-relaxed"><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" />
           <p>{species.statusNote}</p><p><em>{species.scientificName}</em> {species.authority} · {species.classification.join(" · ")}</p><p>{species.classificationNote}</p><p>{species.anchor.note}</p></div>
