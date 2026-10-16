@@ -100,7 +100,7 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
         <button
           type="button"
           onClick={leave}
-          disabled={left}
+          aria-disabled={left}
           aria-label={
             left
               ? `A flower left in remembrance of the ${speciesName}`
@@ -108,7 +108,16 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
           }
           className={`ea-flower${left ? " is-left" : ""}${fresh ? " is-fresh" : ""}`}
         >
-          <Flower bloomed={left} />
+          <span className="ea-flower-sway">
+            <Flower bloomed={left} />
+          </span>
+          {fresh && (
+            <span className="ea-flower-motes" aria-hidden>
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <span key={i} className="ea-flower-mote" style={{ ["--i" as string]: i }} />
+              ))}
+            </span>
+          )}
         </button>
 
         {left && (
