@@ -1,4 +1,8 @@
 # Build 05A.2
+## Stage 6 · Earth brightness
+- [ ] Slightly lift existing ambient illumination; preserve textures, composition and interactions.
+- [ ] Verify normal Earth and featured-preview focus/return visually; report exact values and remaining verification limits.
+
 - [x] Restore the Figma encounter composition and staggered entry.
 - [x] Investigate Cornell film and apply the external-link fallback; official embed HTML and noncommercial eligibility remain unconfirmed.
 - [x] Preserve Discover, Remember and Care; browser-check chapters, flower persistence, focus and return to Earth.
