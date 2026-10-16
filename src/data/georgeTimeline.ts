@@ -17,7 +17,18 @@ export const GEORGE_EXHIBIT_PHOTO = {
   url: "https://commons.wikimedia.org/wiki/File:Lonesome_George_(2009).jpg",
 };
 
+const ITIS_VALID = "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1233366";
+const ITIS_ORIG = "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1233217";
+
 export const GEORGE_TIMELINE: TimelineEvent[] = [
+  {
+    year: "1877", kind: "Scientific record", title: "A Species Described",
+    description: "In 1877, Albert Günther formally described the Pinta Island tortoise in the scientific record. This early taxonomic description predates the rediscovery of Lonesome George as an individual, and marks the species' place in documented natural history.",
+    label: "Taxonomic record · ITIS",
+    media: { type: "Scientific record", label: "Testudo abingdonii Günther, 1877 · ITIS", meta: ["Integrated Taxonomic Information System", "Original combination: Testudo abingdonii Günther, 1877", "Current valid name: Chelonoidis niger abingdonii"], url: ITIS_ORIG, record: { kicker: "Taxonomic record · Original description", heading: "Testudo abingdonii Günther, 1877", lines: ["Pinta Island tortoise"], source: "ITIS · TSN 1233217", url: ITIS_ORIG } },
+    source: { label: "ITIS · Chelonoidis niger abingdonii (valid)", url: ITIS_VALID },
+    detail: "Current valid name: Chelonoidis niger abingdonii. Original combination: Testudo abingdonii Günther, 1877 (ITIS TSN 1233217). The card above is a text record, not a scan of the 1877 publication.",
+  },
   {
     year: "1971", kind: "Rediscovered", title: "Found on Pinta",
     description: "In 1971, researchers encountered a giant tortoise on Pinta Island, where its kind was believed to have disappeared. The animal later known as Lonesome George became the last known pure representative of the Pinta Island tortoise.",
