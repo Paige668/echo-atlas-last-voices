@@ -76,7 +76,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [showDetail, setShowDetail] = useState(false);
   const isTimeline = view === "discover" && !!timeline;
   const ev = timeline?.[tIdx];
-  const pickYear = (i: number) => { if (i !== tIdx) { setTIdx(i); setShowDetail(false); } };
+  const pickYear = (i: number) => { setTIdx(prev => { if (prev !== i) setShowDetail(false); return i; }); };
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [dragPos, setDragPos] = useState<number | null>(null);
