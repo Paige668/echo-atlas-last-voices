@@ -40,7 +40,7 @@ export function AtlasHome() {
   const close = useCallback(() => setSelected(null), []);
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground">
+    <main className="ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground">
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`absolute inset-x-0 top-[22vh] bottom-0 transition-all duration-1000 md:inset-y-0 md:top-0 ${
@@ -110,7 +110,7 @@ export function AtlasHome() {
 
       {/* Exploring helpers */}
       {exploring && !selected && (
-        <div className="animate-fade-up absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center">
+        <div className="ea-home-helpers animate-fade-up absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center">
           <p className="text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
           <div className="flex max-w-[calc(100vw-2rem)] flex-wrap justify-center gap-2">
             {SPECIES.map((s) => (

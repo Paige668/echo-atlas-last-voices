@@ -1,4 +1,6 @@
 # Build 05A.2
+## Reversible homepage atmosphere experiment
+- [ ] Test a pale muted blue-gray background, retaining the dark gradient and preserving Earth, cards, markers, navigation and Stage 6 behavior; do not begin Stage 7.
 ## Stage 6 · Earth brightness
 - [x] Slightly lift existing ambient illumination; preserve textures, composition and interactions.
 - [x] Verify normal Earth and featured-preview focus/return visually; report exact values and remaining verification limits. Browser confirmed 3 featured + 12 trace elements, hover photo, hold, focus return and keyboard encounter opening; real-device touch and full 15-marker interaction coverage remain manual checks.

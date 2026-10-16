@@ -109,10 +109,22 @@
   --atmos: oklch(0.55 0.07 240);
   --slate: oklch(0.67 0.05 232);
   --gold: oklch(0.78 0.1 82);
-  --gradient-atmosphere:
+  /* Accepted dark palette retained verbatim for the reversible homepage trial. */
+  --gradient-atmosphere-dark:
     radial-gradient(ellipse 70% 60% at 62% 48%, oklch(0.55 0.07 240 / 0.85) 0%, transparent 65%),
     radial-gradient(ellipse 120% 90% at 20% 110%, oklch(0.42 0.06 242) 0%, transparent 60%),
     linear-gradient(180deg, oklch(0.36 0.06 244) 0%, oklch(0.31 0.058 246) 100%);
+  --gradient-atmosphere: var(--gradient-atmosphere-dark);
+  --homepage-air: oklch(0.83 0.018 240 / 0.65);
+  --homepage-lower: oklch(0.70 0.025 242);
+  --homepage-top: oklch(0.76 0.022 244);
+  --homepage-bottom: oklch(0.72 0.024 246);
+  --homepage-ink: oklch(0.30 0.035 245);
+  --homepage-muted-ink: oklch(0.40 0.035 245);
+  --gradient-atmosphere-museum:
+    radial-gradient(ellipse 70% 60% at 62% 48%, var(--homepage-air) 0%, transparent 65%),
+    radial-gradient(ellipse 120% 90% at 20% 110%, var(--homepage-lower) 0%, transparent 60%),
+    linear-gradient(180deg, var(--homepage-top) 0%, var(--homepage-bottom) 100%);
   --shadow-gold: 0 0 0 4px oklch(0.78 0.1 82 / 0.22), 0 0 18px oklch(0.78 0.1 82 / 0.55);
   --shadow-panel: 0 30px 80px -30px oklch(0.2 0.05 248 / 0.7);
 }
@@ -134,6 +146,17 @@
 }
 
 @utility bg-atmosphere { background: var(--gradient-atmosphere); }
+/* Experiment switch: use --gradient-atmosphere-dark and remove these chrome
+   ink overrides to restore the accepted dark homepage. Shared card, marker,
+   encounter and cinematic-focus tokens intentionally stay untouched. */
+.ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
+.ea-home > header,
+.ea-home > section,
+.ea-home-helpers .text-foreground { color: var(--homepage-ink); }
+.ea-home > header .text-muted-foreground,
+.ea-home > section .text-muted-foreground,
+.ea-home-helpers .text-muted-foreground,
+.ea-home > p { color: var(--homepage-muted-ink); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
 @utility shadow-panel { box-shadow: var(--shadow-panel); }
 
