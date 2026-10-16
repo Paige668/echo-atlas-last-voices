@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { TimelineVisual } from "./TimelineVisual";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, X } from "lucide-react";
 import type { Species, SourceRef } from "@/data/species";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,17 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [showDetail, setShowDetail] = useState(false);
   const isTimeline = view === "discover" && !!timeline;
   const ev = timeline?.[tIdx];
-  const pickYear = (i: number) => { setTIdx(i); setShowDetail(false); };
+  const pickYear = (i: number) => { if (i !== tIdx) { setTIdx(i); setShowDetail(false); } };
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [dragPos, setDragPos] = useState<number | null>(null);
+  const scrub = (clientX: number) => {
+    const el = trackRef.current; if (!el || !timeline) return;
+    const r = el.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    setDragPos(f * 100);
+    pickYear(Math.round(f * (timeline.length - 1)));
+  };
   const section = species.sections.find(s => s.id === chapter);
   const entries = [ ...(species.sections.length ? ["discover" as const] : []), ...(REMEMBER_ENABLED.has(species.id) ? ["remember" as const] : []) ];
 
@@ -135,7 +146,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" onClick={event => {
     const target = event.target;
     // Leave navigation, reading, external links and the actual player untouched.
-    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], .ea-reading-space')) return;
+    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], [role="slider"], .ea-reading-space, .ea-timeline, .ea-tl-media')) return;
     onClose();
   }} className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
@@ -145,12 +156,15 @@ export function SpeciesEncounter({ species, onClose }: Props) {
 
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit" && !isTimeline}>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
-        <p className="ea-evidence-label">{ev.media.type} · {ev.year}</p>
-        <p className="ea-tl-media-title">{ev.media.label}</p>
-        <ul>{ev.media.meta.map(m => <li key={m}>{m}</li>)}</ul>
-        {ev.media.note && <p className="ea-tl-note">{ev.media.note}</p>}
-        <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
-        <p className="ea-tl-note">Shown as an archive link. In-app playback or display has not been cleared.</p>
+        <TimelineVisual ev={ev} />
+        <div className="ea-tl-media-text">
+          <p className="ea-evidence-label">{ev.media.type} · {ev.year}</p>
+          <p className="ea-tl-media-title">{ev.media.label}</p>
+          <ul>{ev.media.meta.map(m => <li key={m}>{m}</li>)}</ul>
+          {ev.media.note && <p className="ea-tl-note">{ev.media.note}</p>}
+          <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
+          <p className="ea-tl-note">Archive preview · in-app playback or display has not been cleared.</p>
+        </div>
       </div> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
@@ -158,8 +172,17 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <a href={FILM_URL} target="_blank" rel="noreferrer" className="ea-original-film">View Original Archival Film · ML471766 <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
       </figcaption></>}
       {isTimeline && timeline && <div className="ea-timeline ea-interface" inert={focused}>
-        <input type="range" min={0} max={timeline.length - 1} step={1} value={tIdx} onChange={e => pickYear(Number(e.target.value))} aria-label="Historical timeline" aria-valuetext={`${timeline[tIdx]?.year} · ${timeline[tIdx]?.title}`} className="ea-tl-range" />
-        <ol className="ea-tl-nodes">{timeline.map((t, i) => <li key={t.year}><button type="button" onClick={() => pickYear(i)} aria-label={`Explore the year ${t.year}`} aria-current={i === tIdx ? "step" : undefined} tabIndex={-1} className={i === tIdx ? "is-active" : ""}><span className="ea-tl-dot" aria-hidden />{t.year}</button></li>)}</ol>
+        <div ref={trackRef} role="slider" tabIndex={0} aria-label="Historical timeline" aria-valuemin={0} aria-valuemax={timeline.length - 1} aria-valuenow={tIdx} aria-valuetext={`${timeline[tIdx]?.year} · ${timeline[tIdx]?.title}`}
+          className={`ea-tl-track ${dragging ? "is-dragging" : ""}`} style={{ "--tl-pos": `${dragPos ?? (tIdx / (timeline.length - 1)) * 100}%` } as CSSProperties}
+          onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); scrub(e.clientX); }}
+          onPointerMove={e => { if (dragging) scrub(e.clientX); }}
+          onPointerUp={() => { setDragging(false); setDragPos(null); }}
+          onPointerCancel={() => { setDragging(false); setDragPos(null); }}
+          onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>
+          <span className="ea-tl-rail" /><span className="ea-tl-fill" /><span className="ea-tl-thumb" />
+        </div>
+        <ol className="ea-tl-nodes">{timeline.map((t, i) => <li key={t.year} style={{ left: `${(i / (timeline.length - 1)) * 100}%` }}><button type="button" onClick={() => pickYear(i)} aria-label={`Explore the year ${t.year}`} aria-current={i === tIdx ? "step" : undefined} tabIndex={-1} className={i === tIdx ? "is-active" : i < tIdx ? "is-past" : ""}>{t.year}</button></li>)}</ol>
+        <p className="ea-tl-hint">Drag to follow the traces of its story</p>
       </div>}
     </figure>
 
