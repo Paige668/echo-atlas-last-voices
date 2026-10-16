@@ -4,3 +4,6 @@
 - [x] Preserve Discover, Remember and Care; browser-check chapters, flower persistence, focus and return to Earth.
 - [ ] Direct film playback — blocked on official embed HTML and confirmation of permitted noncommercial use.
 - [ ] Globe marker and 3D rotation/zoom regression check — requires a browser/device capable of rendering the existing Earth scene.
+# Build 05A.3
+- [x] Side labels overlap player edges (50px), round X close, YouTube candidate player, Focus Mode keeps X.
+- [ ] Confirm YouTube candidate's original source and reuse rights — needs user decision.
