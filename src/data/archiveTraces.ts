@@ -12,6 +12,7 @@ import i_bubal_hartebeest from "@/assets/trace-bubal-hartebeest.jpg.asset.json";
 import i_passenger_pigeon from "@/assets/trace-passenger-pigeon.jpg.asset.json";
 import i_caribbean_monk_seal from "@/assets/trace-caribbean-monk-seal.jpg.asset.json";
 import i_falkland_islands_wolf from "@/assets/trace-falkland-islands-wolf.jpg.asset.json";
+import i_alagoas from "@/assets/trace-alagoas-foliage-gleaner.jpg.asset.json";
 
 export type TraceImage = { src: string; kind: "Photograph" | "Museum specimen" | "Historical illustration"; caption: string; credit?: string; commons: string };
 
@@ -45,14 +46,7 @@ export const ARCHIVE_TRACES: ArchiveTrace[] = [
   t("passenger-pigeon", "Passenger pigeon", "Ectopistes migratorius", "Eastern United States", "Last known individual died: 1914", 39.9, -83.0),
   t("caribbean-monk-seal", "Caribbean monk seal", "Neomonachus tropicalis", "Caribbean Sea", "Last confirmed sighting: 1952", 15.8, -79.9),
   t("falkland-islands-wolf", "Falkland Islands wolf", "Dusicyon australis", "West Falkland", "Last known individual killed: 1876", -51.8, -60.0),
-  {
-    ...t("alagoas-foliage-gleaner", "Alagoas foliage-gleaner", "Philydor novaesi", "Northeastern Brazil", "Last confirmed record: 2011", -9.2, -35.9),
-    photographSource: {
-      url: "https://macaulaylibrary.org/asset/599346921",
-      credit: "Lars Petersson · Cornell ML599346921",
-      date: "5 January 2009",
-    },
-  },
+  t("alagoas-foliage-gleaner", "Alagoas foliage-gleaner", "Philydor novaesi", "Northeastern Brazil", "Last confirmed record: 2011", -9.2, -35.9),
 ];
 
 const IMAGES: Record<string, TraceImage> = {
@@ -67,5 +61,7 @@ const IMAGES: Record<string, TraceImage> = {
   "passenger-pigeon": { src: i_passenger_pigeon.url, kind: "Photograph", caption: "Martha, Cincinnati Zoo, before 1914", commons: "https://commons.wikimedia.org/wiki/File:Last_Known_Living_Passenger_Pigeon_(Martha).jpg" },
   "caribbean-monk-seal": { src: i_caribbean_monk_seal.url, kind: "Photograph", caption: "New York Aquarium, c. 1910", commons: "https://commons.wikimedia.org/wiki/File:Cms-newyorkzoologicalsociety1910.jpg" },
   "falkland-islands-wolf": { src: i_falkland_islands_wolf.url, kind: "Museum specimen", caption: "Specimen, Otago Museum", credit: "Photo: Kane Fleury · CC BY 4.0", commons: "https://commons.wikimedia.org/wiki/File:Falkland_Island_wolf,_Dusicyon_australis_OMNZVT2369_!1pub_(cropped).jpg" },
+  // Rights holder's own CC BY-NC 4.0 licence on iNaturalist obs. 176078888 (same 2009 photo as Cornell ML599346921). Non-commercial use only.
+  "alagoas-foliage-gleaner": { src: i_alagoas.url, kind: "Photograph", caption: "Frei Caneca Reserve, Pernambuco, 2009", credit: "Photo: Lars Petersson · CC BY-NC 4.0", commons: "https://www.inaturalist.org/photos/306079526" },
 };
 for (const tr of ARCHIVE_TRACES) { const im = IMAGES[tr.id]; if (im) tr.image = im; }
