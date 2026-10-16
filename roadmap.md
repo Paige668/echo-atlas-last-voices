@@ -1,7 +1,7 @@
 # Build 05A.2
 ## Final Stage 6 · Alagoas archive preview
-- [ ] Verify Cornell photo records, official embed availability/permissions and reusable alternatives without copying copyrighted photographs.
-- [ ] Implement only a lawful Alagoas embed or reusable image; otherwise retain text-only card with “View authentic photograph” source link. Preserve “Last confirmed record: 2011”; check desktop/mobile and keyboard access; report findings. No Stage 7.
+- [x] Verify Cornell records and permissions: ML599346921 is a photograph; ML615114226 is video. Non-commercial embed eligibility and record-specific embed HTML unconfirmed. BirdLife's purported CC photo points to a Commons file deleted 13 March 2026 for copyright violation; no trustworthy reusable alternative established. No Cornell photograph copied.
+- [x] Retain Alagoas text-only card with “View authentic photograph” linking to ML599346921; preserve “Last confirmed record: 2011”. Browser verified desktop 1058×637 and touch-emulated 390×844, keyboard tab/link opening, card edge guard, 3 featured + 12 trace elements and no page errors. Three tests passed; build OK. Embed fit not tested because permission gate is unmet. No Stage 7.
 ## Reversible ocean texture calibration
 - [x] Preserve original NASA texture and accepted light background; calibrate ocean tones in a separate 4096×2048 texture.
 - [x] Compare Atlantic, Indian and Pacific views under identical camera and lighting; visually review African/South American land and coasts, verify preview/hold/focus/return and encounter/Escape/back, and deliver comparison plus rollback report. No Stage 7 or Alagoas changes. Real-display brightness, touch, exhaustive marker/rotation/zoom checks and Discover/Remember regression coverage remain manual.
