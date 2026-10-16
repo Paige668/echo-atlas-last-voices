@@ -3,6 +3,7 @@ import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { Species } from "@/data/species";
 import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
 import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
+import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 
 type Props = {
   species: Species[];
@@ -18,8 +19,10 @@ type Props = {
 const TEXTURE = "/textures/earth-blue-marble.jpg";
 const BUMP = "/textures/earth-topology.png";
 
-/** Hover photos: only hosted images whose licence permits reuse. Kauaʻi ʻōʻō has none yet. */
-const MARKER_PHOTOS: Record<string, { src: string; credit: string }> = {
+/** Hover photos: only hosted images whose licence permits reuse. */
+const MARKER_PHOTOS: Record<string, { src: string; credit: string; width?: number }> = {
+  // USFWS photo, public domain (PD-USGov-FWS); photographer per Wikimedia Commons File:Kauaioo.jpg. Native 260px wide — kept small.
+  "kauai-oo": { src: kauaiOoUsfws.url, credit: "Robert Shallenberger / USFWS · Public domain", width: 230 },
   thylacine: { src: THYLACINE_PHOTO_1928.src, credit: "Harry Burrell, c. 1928 · Public domain" },
   "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, credit: "Peter Wilton, 2009 · CC BY 2.0" },
 };
@@ -162,6 +165,7 @@ export default function EarthGlobe({
               img.alt = "";
               img.decoding = "async";
               img.loading = "lazy";
+              if (photo.width) img.style.width = `${photo.width}px`;
               card.prepend(img);
               el.dataset["photo"] = "true";
             }
