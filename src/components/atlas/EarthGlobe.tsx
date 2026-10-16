@@ -29,6 +29,8 @@ const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; 
 
 /** Only one marker preview may be open at a time. */
 let openPreview: HTMLElement | null = null;
+/** Increments on every show/hide so stale "Earth recedes" phases are cancelled. */
+let focusToken = 0;
 
 export default function EarthGlobe({
   species,
@@ -106,7 +108,7 @@ export default function EarthGlobe({
   const markers = useMemo(() => (showMarkers ? species : []), [showMarkers, species]);
 
   return (
-    <div ref={wrap} className="absolute inset-0">
+    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
       {size.w > 0 && (
         <Globe
           ref={ref}
@@ -175,8 +177,26 @@ export default function EarthGlobe({
             set(".ea-preview-place", photo?.place ?? "");
             set(".ea-preview-date", photo?.date ?? "");
             set(".ea-preview-credit", photo?.credit ?? "");
+            const card = el.querySelector<HTMLElement>(".ea-preview");
             const show = () => {
               if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
+              const token = ++focusToken;
+              const root = wrap.current;
+              root?.removeAttribute("data-focus");
+              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              const recede = () => {
+                if (token === focusToken && el.dataset["preview"] === "on") root?.setAttribute("data-focus", "on");
+              };
+              if (reduced || !card) recede();
+              else {
+                // Phase 2 starts only once the photo's own fade-in has finished.
+                const onEnd = (ev: TransitionEvent) => {
+                  if (ev.target !== card || ev.propertyName !== "opacity") return;
+                  card.removeEventListener("transitionend", onEnd);
+                  recede();
+                };
+                card.addEventListener("transitionend", onEnd);
+              }
               const r = btn.getBoundingClientRect();
               const W = window.innerWidth;
               const H = window.innerHeight;
@@ -188,6 +208,10 @@ export default function EarthGlobe({
             };
             const hide = () => {
               el.dataset["preview"] = "off";
+              if (openPreview === el || !openPreview) {
+                focusToken++;
+                wrap.current?.removeAttribute("data-focus");
+              }
               if (openPreview === el) openPreview = null;
             };
             btn.addEventListener("pointerenter", (e) => {

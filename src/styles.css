@@ -566,7 +566,14 @@
 .ea-marker { position: relative; }
 .ea-marker-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-preview { position: absolute; left: 0; top: 0; width: auto; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); color: var(--foreground); z-index: 5; transform: translate(30px, -50%); }
-.ea-marker[data-preview="on"] .ea-preview { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+.ea-marker[data-preview="on"] .ea-preview { opacity: 1; visibility: visible; transition: opacity .42s ease-out, visibility 0s; }
+.ea-preview img { transition: filter .15s ease; }
+.ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9) blur(3px); }
+.ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
+/* Stage 6A: the Earth recedes after the photo has fully emerged (CSS filter on the canvas only). */
+.ea-globe-wrap canvas { transition: filter .28s ease, opacity .28s ease; }
+.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(.45) contrast(.78) brightness(.82) sepia(.08) hue-rotate(-8deg); opacity: .72; transition: filter .36s ease, opacity .36s ease; }
+.ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: .45 !important; }
 .ea-marker[data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -50%); }
 .ea-marker[data-vert="below"] .ea-preview { transform: translate(30px, 10px); }
 .ea-marker[data-vert="below"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), 10px); }
@@ -580,4 +587,4 @@
 .ea-preview-name { font-size: 13px; margin-top: 2px; }
 .ea-preview-credit { opacity: .7; font-size: 8.5px; color: var(--muted-foreground); white-space: nowrap; text-shadow: 0 1px 6px var(--deep); margin-top: -4px; }
 .ea-marker:not([data-photo="true"]) .ea-preview { padding: 5px 10px; border-radius: 10px; background: color-mix(in oklab, var(--deep) 75%, transparent); }
-@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
