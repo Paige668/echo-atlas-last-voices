@@ -42,3 +42,10 @@
 
 ## Build 05B.10 — media sizing
 - 1975: 470×552 viewport, pale side margins nearly gone (no cropping). 2013: 900px tested, film picture only +3% with new pale bars → kept 640×570. 1987 map is height-limited (641×474), unchanged on desktop. Narrow: embeds/map capped above the info card.
+
+# Stage 7B · Cinematic Opening Refinement
+- [x] Dark blue-black (#071019) cinematic overlay scoped to .ea-opening; museum palette untouched.
+- [x] Removed the intermediate "An archival voice" page; Cornell ML228099 is now a small secondary link only (no rights-cleared controllable audio; no iframe, no fake waveform).
+- [x] Continuous scene: final text fades while the mounted Earth crossfades in beneath (1.4s opacity fade, onFading → exploring + globe-ready guard; no blank flash, no second Globe).
+- [x] 13 tests pass; browser-verified at 1058×637: invitation, beats, crossfade, 15 markers, returning-visitor landing, no page errors. Manual: real-device feel, screen reader, mobile.
+- [ ] Stage 7C (bird silhouette, Kauaʻi-first arrival, staggered marker reveal) — reserved, not started.
