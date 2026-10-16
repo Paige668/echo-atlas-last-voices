@@ -59,7 +59,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [showDetail, setShowDetail] = useState(false);
   const isTimeline = view === "discover" && !!timeline;
   const ev = timeline?.[tIdx];
-  const pickYear = (i: number) => { setTIdx(prev => { if (prev !== i) setShowDetail(false); return i; }); };
+  const pickYear = (i: number) => { if (i !== tIdx) { setTIdx(i); setShowDetail(false); } };
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [dragPos, setDragPos] = useState<number | null>(null);
@@ -146,7 +146,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" onClick={event => {
     const target = event.target;
     // Leave navigation, reading, external links and the actual player untouched.
-    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], .ea-reading-space')) return;
+    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], [role="slider"], .ea-reading-space, .ea-timeline, .ea-tl-media')) return;
     onClose();
   }} className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
