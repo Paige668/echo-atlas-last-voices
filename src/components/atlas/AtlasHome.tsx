@@ -1,6 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { SPECIES, type Species } from "@/data/species";
 import { SpeciesEncounter } from "./SpeciesEncounter";
+import { OpeningExperience } from "./OpeningExperience";
+import { hasSeenOpening, markOpeningSeen } from "@/lib/opening-state";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -17,6 +19,9 @@ function hasWebGL() {
 
 export function AtlasHome() {
   const [mode, setMode] = useState<Mode>("landing");
+  const [opening, setOpening] = useState<"checking" | "active" | "closed">("checking");
+  const home = useRef<HTMLElement>(null);
+  const openingVisible = opening !== "closed";
   const [selected, setSelected] = useState<Species | null>(null);
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -38,9 +43,29 @@ export function AtlasHome() {
   const onReady = useCallback(() => setReady(true), []);
   const onTexErr = useCallback(() => setTexError(true), []);
   const close = useCallback(() => setSelected(null), []);
+  useEffect(() => {
+    try {
+      setOpening(hasSeenOpening(window.localStorage) ? "closed" : "active");
+    } catch {
+      setOpening("active");
+    }
+  }, []);
+  const completeOpening = useCallback(() => {
+    try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
+    setMode("exploring");
+    setOpening("closed");
+  }, []);
+  const openingFinished = useRef(false);
+  useEffect(() => {
+    if (opening === "active") openingFinished.current = true;
+    if (opening !== "closed" || !openingFinished.current) return;
+    openingFinished.current = false;
+    home.current?.querySelector<HTMLElement>(".ea-home-helpers button")?.focus({ preventScroll: true });
+  }, [opening]);
 
   return (
-    <main className="ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground">
+    <>
+    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`absolute inset-x-0 top-[22vh] bottom-0 transition-all duration-1000 md:inset-y-0 md:top-0 ${
@@ -146,5 +171,7 @@ export function AtlasHome() {
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>
+    {openingVisible && <OpeningExperience onComplete={completeOpening} />}
+    </>
   );
 }
