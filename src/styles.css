@@ -358,3 +358,7 @@
   .ea-encounter.is-wide-audio .ea-species-context, .ea-encounter.is-wide-audio .ea-card-reveal { left: var(--wa-card-left); }
   .ea-encounter.is-wide-audio .ea-tl-embed-box { max-width: calc(2 * (min(var(--mw) / 2, 50vw - var(--wa-card) - 16px) - 14px)); margin-inline: auto; }
 }
+@media (max-width: 767px) {
+  /* Narrow: the card becomes a bottom sheet, so keep the 1986 player short enough to end above it. */
+  .ea-encounter.is-wide-audio .ea-tl-embed-box { max-height: max(140px, calc(100dvh - 4dvh - 384px)); align-self: start; }
+}
