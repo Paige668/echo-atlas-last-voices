@@ -273,3 +273,28 @@
   .ea-interface, .ea-focus-toggle, .ea-close { transition-delay: 0ms !important; }
   .ea-cinema, .ea-section-nav, .ea-species-context { translate: none; }
 }
+
+/* Build 05B · Kauaʻi ʻōʻō Discover timeline */
+.ea-tl-media { display: flex; aspect-ratio: 16 / 9; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 6%; text-align: center; background: oklch(0.2 0.03 240); border: 1px solid var(--border); animation: ea-tl-fade .3s ease both; }
+.ea-tl-media-title { font-family: "Gilda Display", serif; font-size: clamp(20px, 2.4vw, 32px); }
+.ea-tl-media ul { font-size: 13px; color: var(--muted-foreground); line-height: 1.7; }
+.ea-tl-note { font-size: 11px; color: var(--muted-foreground); line-height: 1.6; margin-top: 6px; }
+.ea-tl-card { animation: ea-tl-fade .3s ease both; }
+.ea-tl-year { margin-top: 10px; color: var(--gold); font-size: 13px; letter-spacing: .12em; }
+.ea-encounter.is-timeline .ea-species-context { cursor: default; }
+.ea-encounter.is-timeline .ea-species-context h2 { margin-top: 6px; font-size: 28px; }
+.ea-tl-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; font-size: 13px; }
+.ea-tl-actions a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.ea-tl-card button { padding-left: 0; height: auto; font-size: 13px; }
+.ea-timeline { position: absolute; top: calc(100% + 14px); left: 4%; right: 4%; }
+.ea-tl-range { position: absolute; inset: 0 0 auto; width: 100%; height: 22px; margin: 0; opacity: 0; cursor: grab; z-index: 2; }
+.ea-tl-range:focus-visible + .ea-tl-nodes { outline: 1px solid var(--gold); outline-offset: 6px; }
+.ea-tl-nodes { position: relative; display: flex; justify-content: space-between; }
+.ea-tl-nodes::before { content: ""; position: absolute; top: 10px; left: 3%; right: 3%; height: 1px; background: var(--border); }
+.ea-tl-nodes button { position: relative; z-index: 3; display: flex; min-width: 44px; min-height: 44px; flex-direction: column; align-items: center; gap: 8px; padding-top: 5px; font-size: 12px; color: var(--muted-foreground); background: none; border: 0; cursor: pointer; }
+.ea-tl-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted-foreground); box-shadow: 0 0 0 4px var(--background); transition: background .25s, box-shadow .25s; }
+.ea-tl-nodes button.is-active { color: var(--gold); font-weight: 600; }
+.ea-tl-nodes button.is-active .ea-tl-dot { background: var(--gold); box-shadow: 0 0 0 4px var(--background), 0 0 0 5px var(--gold); }
+.ea-encounter.is-focused .ea-timeline { opacity: 0; visibility: hidden; }
+@keyframes ea-tl-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ea-tl-media, .ea-tl-card { animation: none; } }
