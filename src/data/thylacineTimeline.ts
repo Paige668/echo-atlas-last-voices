@@ -3,7 +3,7 @@ import hobart1933 from "@/assets/thylacine-hobart-1933.jpg.asset.json";
 const COMMONS_1933 = "https://commons.wikimedia.org/wiki/File:ThylacineHobart1933.jpg";
 import type { TimelineEvent } from "./kauaiTimeline";
 // Thylacine Discover timeline (Stage 5A). Copy and sources from the Stage 5A brief.
-// The NFSA film is presented as a record card with an external link; no unofficial video embed.
+// The 1935 event embeds the official NFSA Film Australia YouTube upload (1933 footage, clearly captioned) plus a link to the NFSA 1935 article.
 
 const COMMONS_1928 = "https://commons.wikimedia.org/wiki/File:Thylacinus_cynocephalus_at_Hobart_Zoo_1928.jpg";
 const NFSA_FOOTAGE = "https://www.nfsa.gov.au/stories/articles/tasmanian-tiger-last-known-footage-thylacine";

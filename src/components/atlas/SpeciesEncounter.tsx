@@ -3,7 +3,7 @@ import { TimelineVisual } from "./TimelineVisual";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, Minus, X } from "lucide-react";
 
 // Official embed rendered at its native 640×510 and scaled uniformly to fit — no cropping, no inner scroll.
-function FittedEmbed({ src, title, w, h, native }: { src: string; title: string; w: number; h: number; native?: boolean }) {
+function FittedEmbed({ src, title, w, h, native }: { src: string; title: string; w: number; h: number; native?: boolean | undefined }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useEffect(() => {
