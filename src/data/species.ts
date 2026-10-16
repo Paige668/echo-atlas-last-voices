@@ -169,4 +169,33 @@ export const SPECIES: Species[] = [
       ],
     },
   },
+  {
+    id: "thylacine",
+    commonName: "Thylacine",
+    scientificName: "Thylacinus cynocephalus",
+    authority: "Temminck, 1824",
+    location: "Tasmania, Australia",
+    anchor: {
+      lat: -42.8821,
+      lng: 147.3272,
+      note: "Marker placed at Hobart, Tasmania, as an archival anchor connected to the last known captive thylacine footage and photographs.",
+    },
+    status: "Extinct",
+    statusNote:
+      "The thylacine is widely recognized as extinct; the last known captive individual died in Hobart in 1936.",
+    classification: ["Mammalia", "Dasyuromorphia", "Thylacinidae", "Thylacinus"],
+    classificationNote:
+      "The thylacine was a carnivorous marsupial endemic to Tasmania, mainland Australia, and New Guinea in earlier times.",
+    intro:
+      "A carnivorous marsupial, also known as the Tasmanian tiger. It is now extinct and is remembered through historical photographs and film.",
+    habitat: "Historically found in Tasmania; the final captive records are associated with Hobart.",
+    encounterIntro:
+      "The thylacine, also known as the Tasmanian tiger, was a carnivorous marsupial last known from Tasmania. Photographs taken at Hobart Zoo and film from 1935 preserve its appearance. The last known captive thylacine died in Hobart on 7 September 1936. The species is now recognized as extinct.",
+    sources: [
+      { label: "NFSA · Colourised footage of the last Tasmanian tiger", url: "https://www.nfsa.gov.au/stories/articles/colourised-footage-last-tasmanian-tiger" },
+      { label: "NFSA · The last known footage of a thylacine", url: "https://www.nfsa.gov.au/stories/articles/tasmanian-tiger-last-known-footage-thylacine" },
+      { label: "Australian Museum · Thylacine", url: "https://australian.museum/learn/animals/mammals/thylacine/" },
+    ],
+    sections: [],
+  },
 ];
