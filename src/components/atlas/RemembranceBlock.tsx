@@ -12,16 +12,57 @@ function readStored(id: string): boolean {
   }
 }
 
-function Flower() {
+function Flower({ bloomed }: { bloomed: boolean }) {
   return (
-    <svg viewBox="0 0 64 96" className="h-24 w-16" aria-hidden focusable="false">
-      <path d="M32 44 C32 62 31 78 32 94" stroke="currentColor" strokeWidth="1.4" fill="none" className="text-muted-foreground" />
-      <path d="M32 74 C24 70 20 64 19 58 C26 60 30 66 32 74 Z" fill="currentColor" className="text-muted-foreground/60" />
-      <g className="text-gold" fill="currentColor">
-        {[0, 72, 144, 216, 288].map((r) => (
-          <ellipse key={r} cx="32" cy="22" rx="6.5" ry="12" transform={`rotate(${r} 32 32)`} opacity="0.55" />
+    <svg
+      viewBox="0 0 80 120"
+      className={`ea-flower-svg${bloomed ? " is-bloomed" : ""}`}
+      aria-hidden
+      focusable="false"
+    >
+      {/* stem — a gentle, slightly uneven curve */}
+      <path
+        d="M40 52 C41 68 38 88 40 114"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        fill="none"
+        strokeLinecap="round"
+        className="ea-flower-stem"
+      />
+      {/* two small leaves */}
+      <path
+        d="M40 88 C32 84 27 77 26 69 C34 72 39 79 40 88 Z"
+        fill="currentColor"
+        className="ea-flower-leaf"
+      />
+      <path
+        d="M40 98 C47 95 51 89 52 82 C45 85 41 91 40 98 Z"
+        fill="currentColor"
+        className="ea-flower-leaf ea-flower-leaf-r"
+      />
+      {/* blossom: layered, tapered petals */}
+      <g className="ea-flower-head">
+        {/* outer petals */}
+        {[0, 60, 120, 180, 240, 300].map((r) => (
+          <path
+            key={r}
+            d="M40 34 C36 26 36 14 40 6 C44 14 44 26 40 34 Z"
+            fill="currentColor"
+            className="ea-flower-petal ea-flower-petal-outer"
+            transform={`rotate(${r} 40 34)`}
+          />
         ))}
-        <circle cx="32" cy="32" r="4" opacity="0.95" />
+        {/* inner petals, offset */}
+        {[30, 90, 150, 210, 270, 330].map((r) => (
+          <path
+            key={r}
+            d="M40 34 C37.5 28 37.5 20 40 14 C42.5 20 42.5 28 40 34 Z"
+            fill="currentColor"
+            className="ea-flower-petal ea-flower-petal-inner"
+            transform={`rotate(${r} 40 34)`}
+          />
+        ))}
+        <circle cx="40" cy="34" r="3.4" className="ea-flower-heart" fill="currentColor" />
       </g>
     </svg>
   );
@@ -47,33 +88,38 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
   };
 
   return (
-    <section className="py-6 text-center" aria-labelledby="remember-statement">
-      <p id="remember-statement" className="mx-auto max-w-sm font-display text-2xl leading-snug text-foreground md:text-[26px]">
-        Their voices have fallen silent. But in you, they echo still.
+    <section className="ea-remember py-6 text-center" aria-labelledby="remember-statement">
+      <p
+        id="remember-statement"
+        className="mx-auto max-w-sm font-display text-2xl leading-snug text-foreground md:text-[26px]"
+      >
+        Their voices have fallen silent, but in you they echo still.
       </p>
 
-      <div className="mt-10 flex min-h-[220px] flex-col items-center">
-        {left ? (
-          <div className={fresh ? "animate-fade-up" : undefined}>
-            <div role="img" aria-label={`A flower left in remembrance of the ${speciesName}`} className="mx-auto w-fit">
-              <Flower />
-            </div>
-            <div aria-live="polite">
-              <p className="mx-auto mt-6 max-w-xs font-display text-xl leading-snug text-foreground">
-                They are gone, but their story has found a home in you.
-              </p>
-              <p className="mt-3 text-sm italic text-muted-foreground">Thank you for remembering.</p>
-            </div>
+      <div className="mt-8 flex min-h-[240px] flex-col items-center">
+        <button
+          type="button"
+          onClick={leave}
+          disabled={left}
+          aria-label={
+            left
+              ? `A flower left in remembrance of the ${speciesName}`
+              : `Leave a flower in remembrance of the ${speciesName}`
+          }
+          className={`ea-flower${left ? " is-left" : ""}${fresh ? " is-fresh" : ""}`}
+        >
+          <Flower bloomed={left} />
+        </button>
+
+        {left && (
+          <div aria-live="polite" className={fresh ? "animate-fade-up" : undefined}>
+            <p className="mt-5 text-sm italic text-muted-foreground">Thank you for remembering.</p>
+            {/* The Living Voices section is not built yet; this CTA is visual only for now. */}
+            <p className="ea-remember-cta mt-6 text-sm tracking-wide text-muted-foreground">
+              Remember the lost. Protect the living.{" "}
+              <span className="text-gold">Enter The Living Voices →</span>
+            </p>
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={leave}
-            aria-label={`Leave a flower in remembrance of the ${speciesName}`}
-            className="min-h-11 rounded-full border border-gold/60 px-6 text-sm tracking-wide text-foreground transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-          >
-            Leave a Flower
-          </button>
         )}
       </div>
     </section>
