@@ -3,17 +3,17 @@ import { TimelineVisual } from "./TimelineVisual";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, Minus, X } from "lucide-react";
 
 // Official embed rendered at its native 640×510 and scaled uniformly to fit — no cropping, no inner scroll.
-function FittedEmbed({ src, title }: { src: string; title: string }) {
+function FittedEmbed({ src, title, w, h }: { src: string; title: string; w: number; h: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useEffect(() => {
     const el = box.current; if (!el) return;
-    const ro = new ResizeObserver(([e]) => { if (e) setScale(Math.min(e.contentRect.width / 640, e.contentRect.height / 510)); });
+    const ro = new ResizeObserver(([e]) => { if (e) setScale(Math.min(e.contentRect.width / w, e.contentRect.height / h)); });
     ro.observe(el); return () => ro.disconnect();
-  }, []);
+  }, [w, h]);
   return <div ref={box} className="ea-tl-embed-box">
-    <div style={{ width: 640 * scale, height: 510 * scale }} className="ea-tl-embed-frame">
-      {scale > 0 && <iframe className="ea-tl-embed" src={src} title={title} width={640} height={510} allowFullScreen style={{ transform: `scale(${scale})` }} />}
+    <div style={{ width: w * scale, height: h * scale }} className="ea-tl-embed-frame">
+      {scale > 0 && <iframe className="ea-tl-embed" src={src} title={title} width={w} height={h} allowFullScreen style={{ width: w, height: h, transform: `scale(${scale})` }} />}
     </div>
   </div>;
 }
@@ -171,7 +171,13 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
         <div className="ea-tl-stage">
           {ev.media.embed
-            ? <FittedEmbed src={ev.media.embed} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
+            ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
+                        : ev.media.record ? <article className="ea-tl-record">
+              <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
+              <h3>{ev.media.record.heading}</h3>
+              {ev.media.record.lines.map(l => <p key={l}>{l}</p>)}
+              <a href={ev.media.record.url} target="_blank" rel="noreferrer" className="ea-original-film">Source: {ev.media.record.source} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
+            </article>
             : ev.media.image ? <img className="ea-tl-photo" src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
@@ -222,7 +228,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         {showDetail && <div className="ea-tl-detail">
           {ev.detail && <p className="ea-tl-note">{ev.detail}</p>}
           <p className="ea-tl-note"><strong>{ev.media.label}</strong> · {ev.media.meta.join(" · ")}{ev.media.note ? ` · ${ev.media.note}` : ""}</p>
-          {!ev.media.embed && !ev.media.image && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
+          {!ev.media.embed && !ev.media.image && !ev.media.record && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
           <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
         </div>}
         {ev.year === "2023" && REMEMBER_ENABLED.has(species.id) && <Button variant="link" onClick={() => open("remember")}>Remember</Button>}
