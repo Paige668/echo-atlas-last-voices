@@ -1,4 +1,6 @@
 # Build 05A.2
+## Reversible homepage atmosphere experiment
+- [x] Test a pale muted blue-gray background; retain dark gradient for reversal. Earth parameters, card palettes, assets, content and interactions unchanged. Verified at 1058×640: 3 featured + 12 archive elements, preview/hold/focus/return, encounter/escape/back; routing test passed, build OK, no page errors. Real-device palette and touch/all-marker checks remain manual; narrow-screen retained layout has an existing CTA/headline overlap and cropped globe. Stage 7 not started.
 ## Stage 6 · Earth brightness
 - [x] Slightly lift existing ambient illumination; preserve textures, composition and interactions.
 - [x] Verify normal Earth and featured-preview focus/return visually; report exact values and remaining verification limits. Browser confirmed 3 featured + 12 trace elements, hover photo, hold, focus return and keyboard encounter opening; real-device touch and full 15-marker interaction coverage remain manual checks.

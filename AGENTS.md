@@ -13,3 +13,4 @@
 - Encounter closes only via the round X or top-layer Escape (never background clicks), and timeline drags use window-level pointer listeners so lost pointer capture cannot break or close them; apply mouse parallax through local translation variables with reduced-motion opt-out.
 - Treat official archival player integration as a verification gate: require official embed HTML and applicable reuse eligibility, otherwise show the original source link with approved supporting evidence, never a guessed iframe URL.
 - Apply Earth illumination tuning to existing light instances after globe readiness; retain the renderer and directional light so adjustments do not rebuild WebGL or alter highlight placement.
+- Scope homepage atmosphere experiments to the homepage gradient and direct chrome selectors, keeping the accepted dark gradient named for reversal; shared card and encounter tokens must not inherit experimental text colors.
