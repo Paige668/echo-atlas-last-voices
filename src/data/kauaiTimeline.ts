@@ -35,7 +35,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1986", kind: "A Song Recorded", title: "A Voice from Alakaʻi",
     description: "In May 1986, Jim Jacobi recorded the song of a Kauaʻi ʻōʻō in Alakaʻi Swamp.",
-    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099", embed: { src: "https://macaulaylibrary.org/asset/228099/embed", width: 640, height: 510 } },
+    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099", embed: { src: "https://macaulaylibrary.org/asset/228099/embed", width: 900, height: 510 } },
     source: { label: "Macaulay Library · ML228099", url: "https://macaulaylibrary.org/asset/228099" },
     detail: "Archive metadata notes “Playback used”. It is not documented as the species' last song.",
   },

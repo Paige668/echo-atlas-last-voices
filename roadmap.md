@@ -21,3 +21,6 @@
 - 1986 node uses official Cornell embed iframe (macaulaylibrary.org/asset/228099/embed); unmounts on year change (keyed by year), no autoplay; "Open original record" kept.
 - Verified headless 1440×900: player loads with attribution (needs normal UA — Cornell bot check blocks plain headless), play advances 0:00→0:05, no card overlap, iframe gone after switching to 1987, no page errors.
 - Untested: real-device audio out, phone layout of the embed.
+
+## Build 05B.9 — wider 1986 Cornell player (done)
+- 900×510 viewport; Discover side panels clear the frame in 1986 only. Rendered 812×460 @1440, 682×387 @1280, 401×228 @691. Narrow screens: the card still covers the timeline (existing issue).
