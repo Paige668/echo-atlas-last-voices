@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
+import { AtlasHome } from "@/components/atlas/AtlasHome";
 import { hasSeenOpening, markOpeningSeen, OPENING_SEEN_KEY } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); });
@@ -90,5 +91,32 @@ describe("Opening progression rules", () => {
     unmount();
     act(() => vi.advanceTimersByTime(10000));
     expect(complete).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Replay Opening", () => {
+  it("returning visitor sees the homepage; Replay Opening restarts the invitation", async () => {
+    localStorage.setItem(OPENING_SEEN_KEY, "true");
+    render(<AtlasHome />);
+    expect(await screen.findByText("The Last Voices")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Replay Opening" }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText("Some voices are never heard again.")).toBeInTheDocument();
+  });
+  it("repeated replay works in one session; skip returns to exploration; remembrance intact", async () => {
+    localStorage.setItem(OPENING_SEEN_KEY, "true");
+    localStorage.setItem("ea_remembrance_kauai-oo", "true");
+    render(<AtlasHome />);
+    fireEvent.click(await screen.findByRole("button", { name: "Replay Opening" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Skip Opening" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // Second replay without any refresh.
+    fireEvent.click(await screen.findByRole("button", { name: "Replay Opening" }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(localStorage.getItem("ea_remembrance_kauai-oo")).toBe("true");
+    expect(localStorage.getItem(OPENING_SEEN_KEY)).toBe("true");
   });
 });
