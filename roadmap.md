@@ -1,4 +1,7 @@
 # Build 05A.2
+# Stage 7B · The Unanswered Call
+- [ ] Add isolated first-visit invitation, listening-source fallback, silent narrative and safe exploring handoff.
+- [ ] Verify storage, consent, cleanup, keyboard/mobile flows and existing exploration; report permission and manual limits. No Stage 7C.
 ## Final Stage 6 · Alagoas archive preview
 - [x] Verify Cornell records and permissions: ML599346921 is a photograph; ML615114226 is video. Non-commercial embed eligibility and record-specific embed HTML unconfirmed. BirdLife's purported CC photo points to a Commons file deleted 13 March 2026 for copyright violation; no trustworthy reusable alternative established. No Cornell photograph copied.
 - [x] Retain Alagoas text-only card with “View authentic photograph” linking to ML599346921; preserve “Last confirmed record: 2011”. Browser verified desktop 1058×637 and touch-emulated 390×844, keyboard tab/link opening, card edge guard, 3 featured + 12 trace elements and no page errors. Three tests passed; build OK. Embed fit not tested because permission gate is unmet. No Stage 7.
