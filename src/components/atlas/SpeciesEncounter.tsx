@@ -156,14 +156,16 @@ export function SpeciesEncounter({ species, onClose }: Props) {
 
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit" && !isTimeline}>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
-        <TimelineVisual ev={ev} />
+        {ev.media.embed
+          ? <iframe className="ea-tl-embed" src={ev.media.embed} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} allowFullScreen />
+          : <TimelineVisual ev={ev} />}
         <div className="ea-tl-media-text">
           <p className="ea-evidence-label">{ev.media.type} · {ev.year}</p>
           <p className="ea-tl-media-title">{ev.media.label}</p>
           <ul>{ev.media.meta.map(m => <li key={m}>{m}</li>)}</ul>
           {ev.media.note && <p className="ea-tl-note">{ev.media.note}</p>}
           <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
-          <p className="ea-tl-note">Archive preview · in-app playback or display has not been cleared.</p>
+          {!ev.media.embed && <p className="ea-tl-note">Archive preview · in-app playback or display has not been cleared.</p>}
         </div>
       </div> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />

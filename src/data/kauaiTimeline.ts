@@ -6,7 +6,7 @@ export type TimelineEvent = {
   kind: string;
   title: string;
   description: string;
-  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string };
+  media: { type: "Habitat photograph" | "Historical photograph" | "Sound recording" | "Scientific record" | "Historical film" | "Official document"; label: string; meta: string[]; url: string; note?: string; embed?: string };
   source: { label: string; url: string };
   detail?: string;
 };
@@ -30,7 +30,7 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   {
     year: "1986", kind: "A Song Recorded", title: "A Voice from Alakaʻi",
     description: "In May 1986, Jim Jacobi recorded the song of a Kauaʻi ʻōʻō in Alakaʻi Swamp.",
-    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099" },
+    media: { type: "Sound recording", label: "Song · ML228099", meta: ["Jim Jacobi", "May 1986", "Alakaʻi Swamp, Kauaʻi"], url: "https://macaulaylibrary.org/asset/228099", embed: "https://macaulaylibrary.org/asset/228099/embed" },
     source: { label: "Macaulay Library · ML228099", url: "https://macaulaylibrary.org/asset/228099" },
     detail: "Archive metadata notes “Playback used”. It is not documented as the species' last song.",
   },
