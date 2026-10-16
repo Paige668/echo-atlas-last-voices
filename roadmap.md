@@ -16,3 +16,8 @@
 # Build 05B · Discover timeline
 - [x] Six-node Kauaʻi ʻōʻō timeline (drag, click, arrow keys), default 1975, synced media state + right card, More details, Remember at 2023, Focus Mode hides timeline.
 - [ ] Real photo/audio/film embeds — blocked on confirmed official embed eligibility; archive links shown instead.
+
+## Build 05B.3 — Cornell ML228099 embed (done)
+- 1986 node uses official Cornell embed iframe (macaulaylibrary.org/asset/228099/embed); unmounts on year change (keyed by year), no autoplay; "Open original record" kept.
+- Verified headless 1440×900: player loads with attribution (needs normal UA — Cornell bot check blocks plain headless), play advances 0:00→0:05, no card overlap, iframe gone after switching to 1987, no page errors.
+- Untested: real-device audio out, phone layout of the embed.
