@@ -503,7 +503,8 @@
 .ea-tl-photo-wrap .ea-tl-photo-cap { max-width: min(92%, 640px); }
 @media (max-width: 767px) {
   .ea-tl-photo-wrap:has(.ea-tl-embed-slot) { position: relative; inset: auto; padding: 6px 0 8px; }
-  .ea-tl-embed-slot { flex: none; aspect-ratio: 16 / 9; }
+  .ea-tl-embed-slot { flex: none; aspect-ratio: 16 / 9; width: min(100%, 250px); }
+  .ea-tl-watch { padding: 5px 12px; font-size: 12px; }
   .ea-tl-media:has(.ea-tl-embed-slot) { aspect-ratio: auto; }
   .ea-tl-photo-wrap .ea-tl-photo-cap { font-size: 10.5px; }
   .ea-encounter.is-timeline .ea-tl-embed-slot .ea-tl-embed-box { max-height: none; }
