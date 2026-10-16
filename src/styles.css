@@ -291,7 +291,7 @@
 .ea-tl-range:focus-visible + .ea-tl-nodes { outline: 1px solid var(--gold); outline-offset: 6px; }
 .ea-tl-nodes { position: relative; display: flex; justify-content: space-between; }
 .ea-tl-nodes::before { content: ""; position: absolute; top: 10px; left: 3%; right: 3%; height: 1px; background: var(--border); }
-.ea-tl-nodes button { position: relative; z-index: 3; display: flex; min-width: 44px; min-height: 44px; flex-direction: column; align-items: center; gap: 8px; padding-top: 5px; font-size: 12px; color: var(--muted-foreground); background: none; border: 0; cursor: pointer; }
+.ea-tl-nodes button { position: relative; z-index: 1; display: flex; min-width: 44px; min-height: 44px; flex-direction: column; align-items: center; gap: 8px; padding-top: 5px; font-size: 12px; color: var(--muted-foreground); background: none; border: 0; cursor: pointer; }
 .ea-tl-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted-foreground); box-shadow: 0 0 0 4px var(--background); transition: background .25s, box-shadow .25s; }
 .ea-tl-nodes button.is-active { color: var(--gold); font-weight: 600; }
 .ea-tl-nodes button.is-active .ea-tl-dot { background: var(--gold); box-shadow: 0 0 0 4px var(--background), 0 0 0 5px var(--gold); }
