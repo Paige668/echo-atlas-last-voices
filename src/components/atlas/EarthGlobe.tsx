@@ -20,11 +20,11 @@ const TEXTURE = "/textures/earth-blue-marble.jpg";
 const BUMP = "/textures/earth-topology.png";
 
 /** Hover photos: only hosted images whose licence permits reuse. */
-const MARKER_PHOTOS: Record<string, { src: string; credit: string; width?: number }> = {
+const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; credit?: string; width?: number }> = {
   // USFWS photo, public domain (PD-USGov-FWS); photographer per Wikimedia Commons File:Kauaioo.jpg. Native 260px wide — kept small.
-  "kauai-oo": { src: kauaiOoUsfws.url, credit: "Robert Shallenberger / USFWS · Public domain", width: 230 },
-  thylacine: { src: THYLACINE_PHOTO_1928.src, credit: "Harry Burrell, c. 1928 · Public domain" },
-  "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, credit: "Peter Wilton, 2009 · CC BY 2.0" },
+  "kauai-oo": { src: kauaiOoUsfws.url, place: "Kauaʻi, Hawaiʻi", date: "Last recorded: 1987", width: 230 },
+  thylacine: { src: THYLACINE_PHOTO_1928.src, place: "Tasmania, Australia", date: "Last known captive died: 1936" },
+  "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, place: "Pinta Island, Galápagos", date: "George died: 2012", credit: "Photo: Peter Wilton · CC BY 2.0" },
 };
 
 /** Only one marker preview may be open at a time. */
@@ -149,6 +149,8 @@ export default function EarthGlobe({
               </button>
               <div class="ea-preview" aria-hidden="true">
                 <span class="ea-preview-name"></span>
+                <span class="ea-preview-place"></span>
+                <span class="ea-preview-date"></span>
                 <span class="ea-preview-credit"></span>
               </div>`;
             const btn = el.querySelector("button");
@@ -170,6 +172,8 @@ export default function EarthGlobe({
               el.dataset["photo"] = "true";
             }
             set(".ea-preview-name", s.commonName);
+            set(".ea-preview-place", photo?.place ?? "");
+            set(".ea-preview-date", photo?.date ?? "");
             set(".ea-preview-credit", photo?.credit ?? "");
             const show = () => {
               if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
