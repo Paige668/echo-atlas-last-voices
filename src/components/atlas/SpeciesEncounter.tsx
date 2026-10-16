@@ -181,7 +181,11 @@ export function SpeciesEncounter({ species, onClose }: Props) {
               {ev.media.record.lines.map(l => <p key={l}>{l}</p>)}
               <a href={ev.media.record.url} target="_blank" rel="noreferrer" className="ea-original-film">Source: {ev.media.record.source} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
             </article>
-            : ev.media.image ? <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
+            : ev.media.image ? (ev.media.image.caption || ev.media.image.link ? <div className="ea-tl-photo-wrap">
+              <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
+              <p className="ea-tl-photo-cap">{ev.media.image.caption}{ev.media.image.caption && " · "}{ev.media.image.credit}</p>
+              {ev.media.image.link && <a href={ev.media.image.link.url} target="_blank" rel="noreferrer" className="ea-tl-watch">{ev.media.image.link.label} <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>}
+            </div> : <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />)
             : <TimelineVisual ev={ev} />}
         </div>
       </div> : species.id === "thylacine" ? <>
