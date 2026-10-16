@@ -173,8 +173,8 @@ export default function EarthGlobe({
               const W = window.innerWidth;
               const H = window.innerHeight;
               // Flip away from viewport edges so the card stays on screen and off the marker.
-              el.dataset["side"] = r.left + 300 > W ? "left" : "right";
-              el.dataset["vert"] = r.top < 140 ? "below" : r.bottom + 40 > H ? "above" : "mid";
+              el.dataset["side"] = r.left + 340 > W ? "left" : "right";
+              el.dataset["vert"] = r.top < 190 ? "below" : r.bottom + 190 > H ? "above" : "mid";
               el.dataset["preview"] = "on";
               openPreview = el;
             };
