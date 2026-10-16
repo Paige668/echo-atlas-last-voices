@@ -188,7 +188,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <div ref={trackRef} role="slider" tabIndex={0} aria-label="Historical timeline" aria-valuemin={0} aria-valuemax={timeline.length - 1} aria-valuenow={tIdx} aria-valuetext={`${timeline[tIdx]?.year} · ${timeline[tIdx]?.title}`}
           className={`ea-tl-track ${dragging ? "is-dragging" : ""}`} style={{ "--tl-pos": `${dragPos ?? (tIdx / (timeline.length - 1)) * 100}%` } as CSSProperties}
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); scrub(e.clientX); }}
-          onPointerMove={e => { if (dragging) scrub(e.clientX); }}
+          onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) scrub(e.clientX); }}
           onPointerUp={() => { setDragging(false); setDragPos(null); }}
           onPointerCancel={() => { setDragging(false); setDragPos(null); }}
           onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>
