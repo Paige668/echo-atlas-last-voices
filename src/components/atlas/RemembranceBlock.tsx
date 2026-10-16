@@ -43,24 +43,26 @@ function Flower({ bloomed }: { bloomed: boolean }) {
       {/* blossom: layered, tapered petals */}
       <g className="ea-flower-head">
         {/* outer petals */}
-        {[0, 60, 120, 180, 240, 300].map((r) => (
-          <path
-            key={r}
-            d="M40 34 C31 27 32 11 40 4 C48 11 49 27 40 34 Z"
-            fill="currentColor"
-            className="ea-flower-petal ea-flower-petal-outer"
-            transform={`rotate(${r} 40 34)`}
-          />
+        {[0, 60, 120, 180, 240, 300].map((r, i) => (
+          <g key={r} transform={`rotate(${r} 40 34)`}>
+            <path
+              d="M40 34 C31 27 32 11 40 4 C48 11 49 27 40 34 Z"
+              fill="currentColor"
+              className="ea-flower-petal ea-flower-petal-outer"
+              style={{ ["--i" as string]: i }}
+            />
+          </g>
         ))}
         {/* inner petals, offset */}
-        {[30, 90, 150, 210, 270, 330].map((r) => (
-          <path
-            key={r}
-            d="M40 34 C34.5 28 35 18 40 13 C45 18 45.5 28 40 34 Z"
-            fill="currentColor"
-            className="ea-flower-petal ea-flower-petal-inner"
-            transform={`rotate(${r} 40 34)`}
-          />
+        {[30, 90, 150, 210, 270, 330].map((r, i) => (
+          <g key={r} transform={`rotate(${r} 40 34)`}>
+            <path
+              d="M40 34 C34.5 28 35 18 40 13 C45 18 45.5 28 40 34 Z"
+              fill="currentColor"
+              className="ea-flower-petal ea-flower-petal-inner"
+              style={{ ["--i" as string]: i }}
+            />
+          </g>
         ))}
         <circle cx="40" cy="34" r="3.4" className="ea-flower-heart" fill="currentColor" />
       </g>
@@ -121,7 +123,7 @@ export function RemembranceBlock({ speciesId, speciesName }: Props) {
         </button>
 
         {left && (
-          <div aria-live="polite" className={fresh ? "animate-fade-up" : undefined}>
+          <div aria-live="polite" className={fresh ? "ea-remember-thanks-fresh" : undefined}>
             <p className="mt-4 text-sm italic text-muted-foreground">Thank you for remembering.</p>
             {/* The Living Voices section is not built yet; this CTA is visual only until then. */}
             <div className="ea-remember-cta mx-auto mt-4 max-w-md border-t border-border/60 pt-4 text-sm tracking-wide text-muted-foreground">
