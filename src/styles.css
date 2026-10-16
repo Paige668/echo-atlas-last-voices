@@ -678,3 +678,12 @@
 /* Hover-to-hold: only a visible card takes the pointer */
 .ea-marker[data-preview="on"] .ea-preview { pointer-events: auto; cursor: pointer; }
 .ea-trace[data-preview="on"] .ea-trace-card { pointer-events: auto; }
+
+/* Alagoas source fallback only; shared archive photo cards remain unchanged. */
+.ea-trace[data-source-link="true"] .ea-trace-card { translate: var(--ea-source-card-shift, 0px) 0; }
+.ea-trace[data-source-link="true"] .ea-trace-name,
+.ea-trace[data-source-link="true"] .ea-trace-region,
+.ea-trace[data-source-link="true"] .ea-trace-line { white-space: normal; }
+.ea-trace-photo-source { font-size: 10.5px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 3px; margin-top: 5px; line-height: 1.5; }
+.ea-trace-photo-source:hover { color: var(--gold); }
+.ea-trace-photo-source:focus-visible { color: var(--gold); outline: 1px solid var(--gold); outline-offset: 3px; border-radius: 2px; }

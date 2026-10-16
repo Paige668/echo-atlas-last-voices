@@ -67,6 +67,16 @@ function placeCard(el: HTMLElement, btn: HTMLElement) {
   const r = btn.getBoundingClientRect();
   el.dataset["side"] = r.left + 260 > window.innerWidth ? "left" : "right";
   el.dataset["vert"] = r.top < 170 ? "below" : r.bottom + 170 > window.innerHeight ? "above" : "mid";
+  // Only the source-link card needs a narrow-screen edge guard; other traces stay unchanged.
+  if (el.dataset["sourceLink"] === "true") {
+    const card = el.querySelector<HTMLElement>(".ea-trace-card");
+    if (card) {
+      card.style.setProperty("--ea-source-card-shift", "0px");
+      const bounds = card.getBoundingClientRect();
+      const shift = bounds.left < 8 ? 8 - bounds.left : bounds.right > window.innerWidth - 8 ? window.innerWidth - 8 - bounds.right : 0;
+      card.style.setProperty("--ea-source-card-shift", `${shift}px`);
+    }
+  }
 }
 function traceElement(t: ArchiveTrace) {
   const el = document.createElement("div");
@@ -108,6 +118,17 @@ function traceElement(t: ArchiveTrace) {
   }
   btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}`);
   const card = el.querySelector<HTMLElement>(".ea-trace-card");
+  if (t.photographSource && card) {
+    el.dataset["sourceLink"] = "true";
+    const link = document.createElement("a");
+    link.className = "ea-trace-photo-source";
+    link.href = t.photographSource.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View authentic photograph";
+    link.title = `${t.photographSource.credit} · ${t.photographSource.date} · Opens in a new tab`;
+    card.append(link);
+  }
   const show = () => {
     hold.cancel();
     if (hoverTrace === el && el.dataset["preview"] === "on") return;
@@ -129,7 +150,16 @@ function traceElement(t: ArchiveTrace) {
   card?.addEventListener("pointerdown", (e) => e.stopPropagation());
   card?.addEventListener("click", (e) => e.stopPropagation());
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) show(); });
-  btn.addEventListener("blur", hide);
+  btn.addEventListener("blur", (e) => {
+    if (t.photographSource && e.relatedTarget instanceof Node && card?.contains(e.relatedTarget)) return;
+    hide();
+  });
+  if (t.photographSource) {
+    card?.addEventListener("focusin", () => hold.cancel());
+    card?.addEventListener("focusout", (e) => {
+      if (!(e.relatedTarget instanceof Node) || !el.contains(e.relatedTarget)) hide();
+    });
+  }
   btn.addEventListener("pointerdown", (e) => e.stopPropagation());
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
