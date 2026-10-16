@@ -286,7 +286,7 @@
 .ea-tl-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; font-size: 13px; }
 .ea-tl-actions a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
 .ea-tl-card button { padding-left: 0; height: auto; font-size: 13px; }
-.ea-timeline { position: absolute; top: calc(100% + 14px); left: 4%; right: 4%; }
+.ea-timeline { position: absolute; top: calc(100% + 14px); left: 6%; right: 9%; }
 .ea-tl-range { position: absolute; inset: 0 0 auto; width: 100%; height: 22px; margin: 0; opacity: 0; cursor: grab; z-index: 2; }
 .ea-tl-range:focus-visible + .ea-tl-nodes { outline: 1px solid var(--gold); outline-offset: 6px; }
 .ea-tl-nodes { position: relative; display: flex; justify-content: space-between; }
