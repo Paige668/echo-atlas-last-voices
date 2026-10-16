@@ -196,7 +196,7 @@
 .ea-section-link { width: 174px; height: 68px; justify-content: space-between; padding: 14px 16px; border-radius: 0; border: 1px solid var(--border); background: var(--encounter-surface); box-shadow: var(--encounter-shadow); backdrop-filter: blur(10px); font-family: "Gilda Display", serif; font-size: 28px; font-weight: 400; color: var(--foreground); }
 .ea-section-link svg { color: var(--gold); width: 12px; }
 .ea-section-link:hover, .ea-section-link.is-active { background: var(--encounter-surface-active); color: var(--foreground); border-color: var(--gold); }
-.ea-species-context { position: absolute; z-index: 4; left: calc(50% + var(--mw) / 2 - var(--overlap)); bottom: calc(50% + 10px - var(--mh) / 2 + 72px); width: min(21vw,284px); padding: 24px 25px; background: var(--encounter-surface); border: 1px solid var(--border); box-shadow: var(--encounter-shadow); backdrop-filter: blur(12px); transform: translateX(10px); }
+.ea-species-context { position: absolute; z-index: 4; left: calc(50% + var(--mw) / 2 - var(--overlap)); bottom: calc(50% + 10px - var(--mh) / 2 + 34px); width: min(21vw,284px); padding: 24px 25px; background: var(--encounter-surface); border: 1px solid var(--border); box-shadow: var(--encounter-shadow); backdrop-filter: blur(12px); transform: translateX(10px); }
 .ea-location { color: var(--gold); font-size: 10px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
 .ea-location::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; margin-right: 9px; background: var(--gold); }
 .ea-species-context h2 { margin-top: 19px; font-family: "Gilda Display", serif; font-size: 38px; line-height: 1.1; }
