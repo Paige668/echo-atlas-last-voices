@@ -14,3 +14,4 @@
 - Treat official archival player integration as a verification gate: require official embed HTML and applicable reuse eligibility, otherwise show the original source link with approved supporting evidence, never a guessed iframe URL.
 - Apply Earth illumination tuning to existing light instances after globe readiness; retain the renderer and directional light so adjustments do not rebuild WebGL or alter highlight placement.
 - Scope homepage atmosphere experiments to the homepage gradient and direct chrome selectors, keeping the accepted dark gradient named for reversal; shared card and encounter tokens must not inherit experimental text colors.
+- Produce Earth texture calibrations offline with a geographic land guard and deterministic pixel math, serve a separately named CDN asset, and retain an explicit original-texture switch; this preserves recoverability and avoids runtime effects or generated geography.
