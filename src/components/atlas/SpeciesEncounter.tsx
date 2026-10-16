@@ -70,6 +70,38 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     if (view !== "exhibit") headingRef.current?.focus();
   }, [view]);
   useEffect(() => {
+    const stage = dialogRef.current;
+    if (!stage) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const reset = () => {
+      window.cancelAnimationFrame(frame);
+      stage.style.setProperty("--encounter-shift-x", "0px");
+      stage.style.setProperty("--encounter-shift-y", "0px");
+    };
+    const move = (event: PointerEvent) => {
+      if (reduced.matches || event.pointerType !== "mouse" || view !== "exhibit") return;
+      const bounds = stage.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 8;
+      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 6;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        stage.style.setProperty("--encounter-shift-x", `${x}px`);
+        stage.style.setProperty("--encounter-shift-y", `${y}px`);
+      });
+    };
+    reset();
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerleave", reset);
+    reduced.addEventListener("change", reset);
+    return () => {
+      reset();
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerleave", reset);
+      reduced.removeEventListener("change", reset);
+    };
+  }, [view]);
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -92,11 +124,16 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const changeChapter = (id: ChapterId, focus = false) => { setChapter(id); readingRef.current?.scrollTo({ top: 0 }); if (focus) chRefs.current[id]?.focus(); };
   const back = () => { setView("exhibit"); navRefs.current[view]?.focus(); };
 
-  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" ? "is-reading" : ""}`}>
+  return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" onClick={event => {
+    const target = event.target;
+    // Leave navigation, reading, external links and the actual player untouched.
+    if (!(target instanceof Element) || target.closest('button, a, iframe, input, select, textarea, [role="button"], .ea-reading-space')) return;
+    onClose();
+  }} className={`ea-encounter ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" ? "is-reading" : ""}`}>
     <header className="ea-topbar ea-interface" inert={focused}>
       <div className="ea-wordmark"><span>Echo Atlas</span><span className="ea-divider" aria-hidden /><span>The Last Voices</span></div>
     </header>
-    <button ref={closeRef} type="button" onClick={onClose} aria-label="Return to Earth" title="Return to Earth" className="ea-close"><X aria-hidden /></button>
+    <Button ref={closeRef} variant="ghost" type="button" onClick={onClose} aria-label="Return to Earth" title="Return to Earth" className="ea-close"><X aria-hidden /></Button>
 
     <figure className={`ea-cinema ${mediaReady ? "is-ready" : ""}`} inert={view !== "exhibit"}>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
