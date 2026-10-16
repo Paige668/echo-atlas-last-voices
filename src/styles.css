@@ -211,6 +211,11 @@
 .ea-status { font-size: 10px; text-transform: uppercase; margin-bottom: 17px; }
 .ea-status::before { content: ""; display: inline-block; width: 21px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 11px; }
 .ea-intro { font-size: 12px; line-height: 1.6; color: var(--foreground); opacity: .88; margin-bottom: 12px; }
+.ea-key-facts { display: grid; gap: 8px; padding-left: 13px; margin-bottom: 8px; list-style: disc; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); }
+.ea-key-facts li::marker { color: var(--gold); font-size: 8px; }
+.ea-key-facts strong { color: var(--foreground); font-weight: 600; }
+.ea-species-context { cursor: pointer; }
+.ea-encounter .ea-species-context.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0ms; }
 .ea-habitat { font-size: 12px; line-height: 1.65; color: var(--muted-foreground); }
 .ea-credits-link { padding: 0; height: 30px; margin-top: 10px; font-size: 11px; color: var(--gold); }
 .ea-focus-toggle { position: absolute; z-index: 7; right: 4.2%; bottom: 3.8%; opacity: 0; visibility: hidden; font-size: 10px; color: var(--muted-foreground); text-transform: uppercase; }
