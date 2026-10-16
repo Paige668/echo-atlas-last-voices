@@ -117,9 +117,11 @@ export function AtlasHome() {
               <button
                 key={s.id}
                 onClick={() => choose(s)}
-                className="min-h-11 whitespace-nowrap rounded-full border border-gold/50 px-5 text-sm text-foreground transition-colors hover:bg-gold/15"
+                aria-label={`Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}`}
+                className="flex min-h-11 flex-col items-center justify-center whitespace-nowrap rounded-full border border-gold/50 px-5 py-1 text-sm leading-tight text-foreground transition-colors hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
-                Open {s.commonName}
+                <span>{s.commonName}</span>
+                <span className="text-[10px] text-muted-foreground">{s.preview.region}</span>
               </button>
             ))}
             <button
