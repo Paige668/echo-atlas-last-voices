@@ -21,9 +21,10 @@ import type { Species, SourceRef } from "@/data/species";
 import { Button } from "@/components/ui/button";
 import { ArchiveFeature, ArchiveRecords } from "./ArchiveExhibit";
 import { RemembranceBlock } from "./RemembranceBlock";
-import { KAUAI_TIMELINE, TIMELINE_DEFAULT } from "@/data/kauaiTimeline";
+import { timelineFor } from "@/data/speciesTimelines";
+import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
 
-const REMEMBER_ENABLED = new Set(["kauai-oo"]);
+const REMEMBER_ENABLED = new Set(["kauai-oo", "thylacine"]);
 const FILM_URL = "https://macaulaylibrary.org/asset/471766";
 // Third-party YouTube candidate: uploader chain, authenticity and reuse rights are unverified.
 const YT_ID = "x2KH5AoyeBc";
@@ -70,8 +71,11 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [revealed, setRevealed] = useState(false);
   const firstChapter = species.sections[0]?.id ?? "life";
   const [chapter, setChapter] = useState<ChapterId>(firstChapter);
-  const timeline = species.id === "kauai-oo" ? KAUAI_TIMELINE : null;
-  const [tIdx, setTIdx] = useState(TIMELINE_DEFAULT);
+  const tl = timelineFor(species.id);
+  const timeline = tl?.events ?? null;
+  const [rawIdx, setTIdx] = useState(tl?.defaultIndex ?? 0);
+  useEffect(() => { setTIdx(tl?.defaultIndex ?? 0); }, [species.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tIdx = timeline ? Math.min(Math.max(0, rawIdx), timeline.length - 1) : 0;
   const [showDetail, setShowDetail] = useState(false);
   const isTimeline = view === "discover" && !!timeline;
   const ev = timeline?.[tIdx];
@@ -87,7 +91,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     pickYear(Math.round(f * (timeline.length - 1)));
   };
   const section = species.sections.find(s => s.id === chapter);
-  const entries = [ ...(species.sections.length ? ["discover" as const] : []), ...(REMEMBER_ENABLED.has(species.id) ? ["remember" as const] : []) ];
+  const entries = [ ...(species.sections.length || timeline ? ["discover" as const] : []), ...(REMEMBER_ENABLED.has(species.id) ? ["remember" as const] : []) ];
 
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -170,7 +174,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-media">
         <div className="ea-tl-stage">
           {ev.media.embed
-            ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — Cornell Lab of Ornithology | Macaulay Library`} />
+            ? <FittedEmbed key={ev.media.embed.src} src={ev.media.embed.src} w={ev.media.embed.width} h={ev.media.embed.height} title={`${ev.media.label} — ${ev.media.meta.at(-1) ?? "official archive player"}`} />
                         : ev.media.record ? <article className={`ea-tl-record ${ev.media.type === "Official document" ? "is-document" : ""}`}>
               <p className="ea-tl-record-kicker">{ev.media.record.kicker}</p>
               <h3>{ev.media.record.heading}</h3>
@@ -180,7 +184,12 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             : ev.media.image ? <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
-      </div> : <>
+      </div> : species.id === "thylacine" ? <>
+      <img className="ea-tl-photo is-contain" src={THYLACINE_PHOTO_1928.src} alt={THYLACINE_PHOTO_1928.alt} width={1280} height={853} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} />
+      <figcaption className="ea-film-link ea-interface">
+        <p className="ea-evidence-label">Historical photograph · Hobart Zoo, c. 1928 · {THYLACINE_PHOTO_1928.credit}</p>
+        <a href={THYLACINE_PHOTO_1928.url} target="_blank" rel="noreferrer" className="ea-original-film">View original record · Wikimedia Commons <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
+      </figcaption></> : <>
       <iframe className="ea-player" src={`https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0`} title="Kauaʻi ʻōʻō — third-party YouTube video (source unverified)" allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => setMediaReady(true)} />
       <figcaption className="ea-film-link ea-interface">
         <p className="ea-evidence-label">Third-party YouTube video · Rights not verified</p>
@@ -231,7 +240,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
           {!ev.media.embed && !ev.media.image && !ev.media.record && <p className="ea-tl-note">Centre image is an illustration only; in-app display of the archive media has not been cleared.</p>}
           <a href={ev.media.url} target="_blank" rel="noreferrer" className="ea-original-film">Open original record <ArrowUpRight aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
         </div>}
-        {ev.year === "2023" && REMEMBER_ENABLED.has(species.id) && <Button variant="link" onClick={() => open("remember")}>Remember</Button>}
+        {tIdx === timeline!.length - 1 && REMEMBER_ENABLED.has(species.id) && <Button variant="link" onClick={() => open("remember")}>Remember</Button>}
         <Button variant="link" onClick={back}>Back to exhibit</Button>
       </div> : <>
       <p className="ea-location">{species.location}</p>
@@ -267,7 +276,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         </>}
         {view === "remember" && <RemembranceBlock speciesId={species.id} speciesName={species.commonName} />}
         {view === "credits" && <>
-          <div className="space-y-3 text-sm leading-relaxed"><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" />
+          <div className="space-y-3 text-sm leading-relaxed">{species.id === "thylacine" ? <><p>Exhibit image: Thylacine at Hobart Zoo, c. 1928.</p><p>Harry Burrell · G.P. Whitley Papers, Australian Museum Archives (AMS139/4/20/1) · via Wikimedia Commons · Public domain.</p><p>A historical photograph from captivity, not a record of the species in the wild. The 1935 NFSA film is linked externally and not embedded.</p><SourceList sources={[{ label: "Wikimedia Commons · Hobart Zoo 1928", url: THYLACINE_PHOTO_1928.url }, ...(timeline ?? []).slice(1).map(e => e.source)]} label="Media sources" /></> : <><p>Kauaʻi ʻōʻō · ML471766</p><p>John L. Sincock · Cornell Lab of Ornithology | Macaulay Library</p><p>Filming date unknown.</p><p>Official film link only. In-app embedding has not been cleared for this use.</p><p>Exhibit player: a third-party YouTube video candidate uploaded by “LeSNE”. Its original source, authenticity and reuse permission are unverified; it is not the Cornell archive above, and embeddability does not imply reuse permission.</p><SourceList sources={[{ label: "Third-party YouTube candidate · source and rights unverified", url: YT_URL }, { label: "Original archival film · ML471766", url: FILM_URL }, { label: "Cornell media-use and embedding policy", url: "https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" }]} label="Film sources" /></>}
           <p>{species.statusNote}</p><p><em>{species.scientificName}</em> {species.authority} · {species.classification.join(" · ")}</p><p>{species.classificationNote}</p><p>{species.anchor.note}</p></div>
           <SourceList sources={species.sources} label="Scientific sources" />
           {species.archive && <><ArchiveFeature archive={species.archive} /><ArchiveRecords archive={species.archive} /></>}
