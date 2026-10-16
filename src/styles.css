@@ -570,10 +570,23 @@
 .ea-preview img { transition: filter .15s ease; }
 .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9) blur(3px); }
 .ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
-/* Stage 6A: the Earth recedes after the photo has fully emerged (CSS filter on the canvas only). */
-.ea-globe-wrap canvas { transition: filter .28s ease, opacity .28s ease; }
-.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(.45) contrast(.78) brightness(.82) sepia(.08) hue-rotate(-8deg); opacity: .72; transition: filter .36s ease, opacity .36s ease; }
-.ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: .45 !important; }
+/* Stage 6A · Unified soft scene fade. Tune via these variables. */
+.ea-globe-wrap {
+  --focus-tone: oklch(0.78 0.025 240);      /* pale muted blue-gray */
+  --focus-veil: .42;                        /* page-background veil strength */
+  --focus-earth-saturate: .4;
+  --focus-earth-contrast: .7;
+  --focus-earth-brightness: 1.12;
+  --focus-earth-opacity: .78;
+  --focus-marker-opacity: .3;
+  --focus-in: .38s; --focus-out: .28s;
+}
+.ea-globe-wrap::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 50%, var(--focus-tone), color-mix(in oklab, var(--focus-tone) 70%, transparent)); opacity: 0; transition: opacity var(--focus-out) ease; }
+.ea-globe-wrap > div { position: relative; z-index: 1; }
+.ea-globe-wrap canvas { transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
+.ea-globe-wrap[data-focus="on"]::before { opacity: var(--focus-veil); transition: opacity var(--focus-in) ease; }
+.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(var(--focus-earth-saturate)) contrast(var(--focus-earth-contrast)) brightness(var(--focus-earth-brightness)); opacity: var(--focus-earth-opacity); transition: filter var(--focus-in) ease, opacity var(--focus-in) ease; }
+.ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: var(--focus-marker-opacity) !important; }
 .ea-marker[data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -50%); }
 .ea-marker[data-vert="below"] .ea-preview { transform: translate(30px, 10px); }
 .ea-marker[data-vert="below"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), 10px); }
@@ -587,4 +600,4 @@
 .ea-preview-name { font-size: 13px; margin-top: 2px; }
 .ea-preview-credit { opacity: .7; font-size: 8.5px; color: var(--muted-foreground); white-space: nowrap; text-shadow: 0 1px 6px var(--deep); margin-top: -4px; }
 .ea-marker:not([data-photo="true"]) .ea-preview { padding: 5px 10px; border-radius: 10px; background: color-mix(in oklab, var(--deep) 75%, transparent); }
-@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
+@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas, .ea-globe-wrap::before, .ea-globe-wrap[data-focus="on"]::before { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
