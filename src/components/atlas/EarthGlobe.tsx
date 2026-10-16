@@ -164,6 +164,16 @@ export default function EarthGlobe({
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
 
+  // Lift shaded texture detail gently without changing directional highlights,
+  // materials, atmosphere, or the existing CSS cinematic-focus treatment.
+  useEffect(() => {
+    const g = ref.current;
+    if (!globeReady || !g) return;
+    for (const light of g.lights()) {
+      if (light.type === "AmbientLight") light.intensity = Math.PI * 1.08;
+    }
+  }, [globeReady]);
+
   useEffect(() => {
     const img = new Image();
     img.onerror = () => {
