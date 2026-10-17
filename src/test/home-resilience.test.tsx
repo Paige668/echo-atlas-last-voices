@@ -1,0 +1,84 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AtlasHome } from "@/components/atlas/AtlasHome";
+import { OpeningExperience } from "@/components/atlas/OpeningExperience";
+
+vi.mock("@/components/atlas/EarthGlobe", () => ({ default: () => <div data-testid="delayed-earth" /> }));
+
+beforeEach(() => {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);
+});
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
+
+describe("B01 homepage access", () => {
+  it("returning visitor never mounts Opening and can explore while Earth is still initializing", async () => {
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    expect(await screen.findByRole("button", { name: /Open story: Kaua/ })).toBeEnabled();
+    expect(document.querySelector("main")?.inert).not.toBe(true);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+  });
+  it("first visit stays cinematic with unavailable storage; silent exit still restores landing", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
+    render(<AtlasHome />);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(document.querySelector("main")).toHaveAttribute("aria-hidden", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Begin Exploring" })).toBeEnabled();
+  });
+  it("delayed Earth does not prematurely close journey, and completion exposes exploration", async () => {
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(4950));
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-journey", "true");
+    act(() => vi.advanceTimersByTime(9450));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: /Open story: Kaua/ })).toBeEnabled();
+    expect(screen.getByRole("status")).toBeInTheDocument();
+  });
+  it("unavailable WebGL still allows Skip and species navigation", () => {
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
+    render(<AtlasHome />);
+    fireEvent.click(screen.getByRole("button", { name: "Skip Opening" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("Simplified view")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Open story: Kaua/ })).toBeEnabled();
+  });
+});
+
+describe("B01 suspended automatic transitions", () => {
+  it("resumes overdue journey once even if its timers never fired", () => {
+    vi.useFakeTimers();
+    const complete = vi.fn();
+    render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(4950));
+    vi.setSystemTime(Date.now() + 20000);
+    act(() => window.dispatchEvent(new Event("pageshow")));
+    expect(complete).toHaveBeenCalledTimes(1);
+    act(() => window.dispatchEvent(new Event("pageshow")));
+    expect(complete).toHaveBeenCalledTimes(1);
+  });
+  it("resume never advances invitation or Voice choices", () => {
+    vi.useFakeTimers();
+    const complete = vi.fn();
+    const fading = vi.fn();
+    render(<OpeningExperience onComplete={complete} onFading={fading} onExitToLanding={vi.fn()} />);
+    vi.setSystemTime(Date.now() + 600000);
+    act(() => window.dispatchEvent(new Event("pageshow")));
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    vi.setSystemTime(Date.now() + 600000);
+    act(() => document.dispatchEvent(new Event("visibilitychange")));
+    expect(complete).not.toHaveBeenCalled();
+    expect(fading).not.toHaveBeenCalled();
+  });
+});
