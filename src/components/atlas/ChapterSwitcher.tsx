@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Leaf } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export function ChapterSwitcher({ onLivingVoices }: { onLivingVoices: () => void }) {
   const [open, setOpen] = useState(false);
