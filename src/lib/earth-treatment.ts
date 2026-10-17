@@ -6,7 +6,7 @@ export interface EarthStyle { id: EarthStyleId; label: string; ambient: number; 
 export const EARTH_STYLES: EarthStyle[] = [
   { id: "luminous", label: "Luminous", ambient: 1.55, oceanLift: 0.05, oceanTint: [0.55, 0.85, 1.0], shadowFill: 0.18, limb: 0.42, shellGain: 1.5, air: "#d6ecff", dawn: [1, 1, 1], dawnAmount: 0, desaturate: 0 },
   { id: "specimen", label: "Specimen", ambient: 1.45, oceanLift: 0.035, oceanTint: [0.72, 0.78, 0.84], shadowFill: 0.1, limb: 0.22, shellGain: 0.6, air: "#eef3f7", dawn: [1, 1, 1], dawnAmount: 0, desaturate: 0.35 },
-  { id: "indigo", label: "Indigo", ambient: 1.35, oceanLift: 0.03, oceanTint: [0.3, 0.38, 0.9], shadowFill: 0.12, limb: 0.36, shellGain: 0.55, air: "#c4d4ff", dawn: [1.0, 0.82, 0.52], dawnAmount: 0.14, desaturate: 0 },
+  { id: "indigo", label: "Indigo", ambient: 1.35, oceanLift: 0.03, oceanTint: [0.3, 0.38, 0.9], shadowFill: 0.12, limb: 0.25, shellGain: 0.33, air: "#c4d4ff", dawn: [1.0, 0.82, 0.52], dawnAmount: 0.14, desaturate: 0 },
   { id: "mist", label: "Morning Mist", ambient: 1.85, oceanLift: 0.07, oceanTint: [0.7, 0.86, 0.98], shadowFill: 0.32, limb: 0.5, shellGain: 1.8, air: "#e6f2fb", dawn: [1, 1, 1], dawnAmount: 0, desaturate: 0.12 },
 ];
 const shared = {
@@ -138,7 +138,7 @@ export function refineEarthAtmosphere(scene: Object3D): void {
     if (!('__globeObjType' in object) || object.__globeObjType !== 'atmosphere' || !('material' in object)) return;
     const material = object.material;
     if (!(material instanceof ShaderMaterial)) return;
-    if (material.uniforms['coefficient']) material.uniforms['coefficient'].value = 0.28;
+    if (material.uniforms['coefficient']) material.uniforms['coefficient'].value = 0.2;
     if (material.uniforms['power']) material.uniforms['power'].value = 2.4;
   });
 }
