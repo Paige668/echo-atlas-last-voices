@@ -871,7 +871,7 @@
   opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0 round 10px); pointer-events: none;
   transition: opacity .22s ease, transform .22s ease, clip-path .22s ease; }
 .ea-chapter[data-open] .ea-chapter-menu { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 10px); pointer-events: auto; }
-.ea-chapter-item { display: flex; width: 100%; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; text-align: left; color: var(--homepage-muted-ink); }
+.ea-chapter-item { display: flex; width: 100%; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; text-align: left; color: var(--homepage-muted-ink); text-transform: inherit; }
 .ea-chapter-item:hover, .ea-chapter-item:focus-visible { background: color-mix(in oklab, var(--living-green) 9%, transparent); outline: none; }
 .ea-chapter-text { display: flex; flex: 1; }
 .ea-chapter-name { font-size: inherit; font-weight: inherit; }
