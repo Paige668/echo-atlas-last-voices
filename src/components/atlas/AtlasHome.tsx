@@ -4,6 +4,7 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
+import { ChevronRight, Home } from "lucide-react";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -260,7 +261,7 @@ export function AtlasHome() {
         </section>
       )}
 
-      {/* Exploring helpers: vertical Featured Stories list + separate Back + hint */}
+      {/* Exploring helpers: vertical Featured Stories cards + separate Back + hint */}
       {exploring && (
         <>
           <aside
@@ -276,18 +277,24 @@ export function AtlasHome() {
                   key={s.id}
                   onClick={() => choose(s)}
                   aria-label={`Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}`}
-                  className="ea-stories-item flex min-h-11 flex-col items-start justify-center rounded-md border-l-2 border-gold/40 py-1 pl-4 pr-3 text-left leading-tight text-foreground transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="ea-stories-item"
                 >
-                  <span className="text-sm">{s.commonName}</span>
-                  <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{s.preview.region}</span>
+                  <img src={s.thumbnail.src} alt="" className="ea-stories-thumb" loading="lazy" />
+                  <span className="ea-stories-text">
+                    <span className="ea-stories-name">{s.commonName}</span>
+                    <span className="ea-stories-region">{s.preview.region}</span>
+                  </span>
+                  <ChevronRight className="ea-stories-chevron" aria-hidden="true" />
                 </button>
               ))}
             </nav>
             <button
               onClick={() => setMode("landing")}
-              className="ea-back-home mt-4 min-h-11 self-start rounded-full border border-border px-5 text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="ea-back-home"
             >
-              Back to Home
+              <Home className="ea-back-home-icon" aria-hidden="true" />
+              <span>Back to Home</span>
+              <ChevronRight className="ea-back-home-chevron" aria-hidden="true" />
             </button>
           </aside>
           <p ref={hint} className={`ea-globe-hint absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
