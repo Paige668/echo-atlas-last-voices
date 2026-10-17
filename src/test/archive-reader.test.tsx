@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { ArchiveReader, READER_RECORDS } from "@/components/atlas/ArchiveReader";
+import { ARCHIVE_TRACES } from "@/data/archiveTraces";
 
 function Harness({ onEnter = () => {}, onClose = () => {} }: { onEnter?: (s: unknown) => void; onClose?: () => void }) {
   const [i, setI] = useState(0);
@@ -19,6 +20,31 @@ describe("Browse All 15 reader", () => {
     for (const r of READER_RECORDS) expect(r.image?.credit || r.image?.source || r.photographSource).toBeTruthy();
   });
 
+  it("preserves every lightweight record's key fact and evidence link", () => {
+    for (const trace of ARCHIVE_TRACES) {
+      const record = READER_RECORDS.find((r) => r.id === trace.id);
+      expect(record?.line).toBe(trace.line);
+      expect(record?.image?.source).toBe(trace.image?.commons);
+      expect(record?.image?.credit).toBe(trace.image?.credit);
+    }
+  });
+
+  it("side navigation visits all records and opens each featured species", () => {
+    const onEnter = vi.fn();
+    render(<Harness onEnter={onEnter} />);
+    for (let index = 0; index < 15; index++) {
+      if (index < 3) {
+        fireEvent.click(screen.getByRole("button", { name: /Enter Story/ }));
+        expect(onEnter).toHaveBeenLastCalledWith(READER_RECORDS[index]?.species);
+      }
+      if (index < 14) fireEvent.click(screen.getByRole("button", { name: "Next record" }));
+    }
+    expect(screen.getByText("15 / 15")).toBeTruthy();
+    for (let index = 14; index > 0; index--) fireEvent.click(screen.getByRole("button", { name: "Previous record" }));
+    expect(screen.getByText("01 / 15")).toBeTruthy();
+    expect(onEnter).toHaveBeenCalledTimes(3);
+  });
+
   it("disables Previous on 01 and Next on 15, arrows step through", () => {
     render(<Harness />);
     expect(screen.getByText("01 / 15")).toBeTruthy();
@@ -34,7 +60,7 @@ describe("Browse All 15 reader", () => {
     const onClose = vi.fn(); const onEnter = vi.fn();
     render(<Harness onClose={onClose} onEnter={onEnter} />);
     fireEvent.click(screen.getByRole("button", { name: /Enter Story/ }));
-    expect(onEnter).toHaveBeenCalledWith(READER_RECORDS[0]!.species);
+    expect(onEnter).toHaveBeenCalledWith(READER_RECORDS[0]?.species);
     for (let k = 0; k < 3; k++) fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(screen.queryByRole("button", { name: /Enter Story/ })).toBeNull();
     fireEvent.keyDown(window, { key: "Escape" });

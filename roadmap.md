@@ -1,3 +1,7 @@
+# Archive · exhibition cards
+- [x] Replace long summaries with 2–3 existing-information highlights and retain key facts, sources and Featured Story links.
+- [x] Move navigation to circular side arrows; all 15 records verified at 1440×900, 1102×637, 834×1112 and 390×844 with images loaded, source URLs retained, no desktop/tablet overflow or runtime errors. All three Enter Story/return flows preserve index; 72 tests pass and automatic build is clean.
+
 # Build 05A.2
 # Opening → Kauaʻi automatic preview
 - [x] Natural journey completion signals natural=true (Skip/Escape/recovery signal false); AtlasHome increments a one-shot autoPreviewNonce only on natural completion; Replay resets it.
