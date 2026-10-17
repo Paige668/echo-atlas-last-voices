@@ -43,16 +43,32 @@ describe("Opening progression rules", () => {
     expect(complete).not.toHaveBeenCalled();
     expect(fading).not.toHaveBeenCalled();
   });
-  it("no playable audio exists: the Cornell link is secondary and no iframe is rendered", () => {
+  it("unavailable Listen never starts playback or advances the silent narrative", () => {
+    vi.useFakeTimers();
+    const { complete, fading } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    act(() => vi.advanceTimersByTime(60000));
+    expect(complete).not.toHaveBeenCalled();
+    expect(fading).not.toHaveBeenCalled();
+    expect(document.querySelector("iframe, audio, video")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    act(() => vi.advanceTimersByTime(1250));
+    act(() => vi.advanceTimersByTime(2000));
+    expect(fading).toHaveBeenCalledTimes(1);
+  });
+  it("the original archive remains available at revelation without embedded media", () => {
+    vi.useFakeTimers();
     renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    act(() => vi.advanceTimersByTime(1250));
     const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
     expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
     expect(document.querySelector("iframe, audio, video")).toBeNull();
   });
-  it("Listen starts the silent narrative; the fade begins only after both timed beats", () => {
+  it("the silent route starts the narrative; the fade begins only after both timed beats", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
     act(() => vi.advanceTimersByTime(1250));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1999));
@@ -71,6 +87,17 @@ describe("Opening progression rules", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("data-fading", "true");
     fireEvent.transitionEnd(dialog, { propertyName: "opacity" });
+    expect(complete).toHaveBeenCalledTimes(1);
+  });
+  it("a missing fade event cannot block completion or complete it twice", () => {
+    vi.useFakeTimers();
+    const { complete } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    act(() => vi.advanceTimersByTime(1250));
+    act(() => vi.advanceTimersByTime(2000));
+    act(() => vi.advanceTimersByTime(1600));
+    expect(complete).toHaveBeenCalledTimes(1);
+    fireEvent.transitionEnd(screen.getByRole("dialog"), { propertyName: "opacity" });
     expect(complete).toHaveBeenCalledTimes(1);
   });
   it("silent path uses the archival-preservation wording, never implying the visitor heard it", () => {

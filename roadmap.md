@@ -1,4 +1,8 @@
 # Build 05A.2
+# Stage 7 · Opening corrections
+- [x] Simplified invitation; Manrope narrative titles scoped to Opening, wordmark/dark atmosphere unchanged; credits and archive link only in Revelation.
+- [x] Inspected audio/rights: no direct audio asset or direct-playback/editing authorization. Listen shows an honest unavailable-audio disclosure, waits for the silent choice, and never plays a waveform or auto-advances. 17 tests pass; desktop 1056×640 and mobile 390×844 verified, including repeated replay, Skip/Escape, returning visits and reduced-motion handoff; no page errors, build OK. Stage 6 code unchanged.
+- [ ] Authentic Voice scene and one-click playback — blocked on a directly playable authentic recording plus website playback authorization; a 5–6 second edit also needs editing permission. No audio-completion claim.
 # Stage 7B · The Unanswered Call
 - [x] Add isolated first-visit invitation, listening-source fallback, silent narrative and safe exploring handoff.
 - [x] Verify storage, consent, cleanup, keyboard/mobile flows and existing exploration; 12 tests passed, build OK, desktop 1058×637 and touch-emulated 390×844 checked. Cornell Opening-context permission unconfirmed, so link only. Report delivered; physical-device audio/screen-reader and exhaustive existing-flow checks remain manual. No Stage 7C.
