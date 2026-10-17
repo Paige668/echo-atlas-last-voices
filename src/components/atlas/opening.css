@@ -10,7 +10,7 @@
   position: fixed; inset: 0; z-index: 40; overflow-y: auto;
   background: #071019;
   color: var(--opening-ink);
-  font-family: "Rajdhani", var(--font-sans); letter-spacing: 0.02em;
+  font-family: var(--font-sans); letter-spacing: 0;
   opacity: 1;
   transition: opacity 1.4s ease;
 }
@@ -38,19 +38,22 @@
 .ea-opening-horizon {
   position: absolute; left: -10%; right: -10%; bottom: -4%; height: 64%;
   background:
-    /* Band 1 — farthest, a faint misty line high in the stack */
-    radial-gradient(150% 34% at 32% 26%, oklch(0.34 0.03 238 / 0.30), transparent 64%),
-    radial-gradient(160% 30% at 70% 32%, oklch(0.32 0.032 242 / 0.32), transparent 62%),
-    /* Band 2 — low rolling contour */
-    radial-gradient(170% 42% at 48% 46%, oklch(0.29 0.034 245 / 0.48), transparent 66%),
-    radial-gradient(180% 38% at 78% 52%, oklch(0.27 0.036 248 / 0.50), transparent 64%),
-    /* Band 3 — nearer, darker swell */
-    radial-gradient(190% 55% at 38% 68%, oklch(0.22 0.034 250 / 0.72), transparent 68%),
-    radial-gradient(200% 50% at 72% 74%, oklch(0.20 0.032 252 / 0.75), transparent 66%),
-    /* Band 4 — nearest, darkest water */
-    radial-gradient(210% 80% at 45% 92%, oklch(0.15 0.03 254 / 0.95), transparent 74%),
-    radial-gradient(220% 75% at 70% 100%, oklch(0.13 0.028 255 / 0.95), transparent 72%);
-  filter: blur(3px);
+    /* Band 1 — farthest misty line, high in the stack */
+    radial-gradient(150% 30% at 30% 22%, oklch(0.38 0.03 236 / 0.42), transparent 62%),
+    radial-gradient(160% 28% at 72% 28%, oklch(0.36 0.032 240 / 0.44), transparent 60%),
+    /* Band 2 — distant rolling contour */
+    radial-gradient(170% 38% at 44% 40%, oklch(0.32 0.034 243 / 0.60), transparent 64%),
+    radial-gradient(180% 34% at 76% 46%, oklch(0.30 0.036 246 / 0.62), transparent 62%),
+    /* Band 3 — mid swell */
+    radial-gradient(190% 48% at 36% 60%, oklch(0.26 0.034 248 / 0.80), transparent 66%),
+    radial-gradient(200% 44% at 70% 66%, oklch(0.24 0.032 250 / 0.82), transparent 64%),
+    /* Band 4 — nearer dark water */
+    radial-gradient(210% 62% at 48% 80%, oklch(0.19 0.03 252 / 0.95), transparent 70%),
+    radial-gradient(220% 58% at 74% 86%, oklch(0.17 0.03 253 / 0.95), transparent 68%),
+    /* Band 5 — nearest, darkest silhouette */
+    radial-gradient(230% 85% at 40% 100%, oklch(0.12 0.028 255 / 1), transparent 76%),
+    radial-gradient(240% 80% at 68% 106%, oklch(0.11 0.026 256 / 1), transparent 74%);
+  filter: blur(2px);
   animation: ea-opening-horizon-sway 34s ease-in-out infinite alternate;
 }
 /* Soft glow resting just above the horizon line, plus a faint mist band. */
