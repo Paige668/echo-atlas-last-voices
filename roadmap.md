@@ -1,3 +1,7 @@
+# Archive · exhibition cards
+- [ ] Replace long summaries with 2–3 existing-information highlights and retain key facts, sources and Featured Story links.
+- [ ] Move navigation to circular side arrows; verify all 15 records at desktop, tablet and mobile and run reader tests.
+
 # Build 05A.2
 # Opening → Kauaʻi automatic preview
 - [x] Natural journey completion signals natural=true (Skip/Escape/recovery signal false); AtlasHome increments a one-shot autoPreviewNonce only on natural completion; Replay resets it.
