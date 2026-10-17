@@ -131,7 +131,7 @@
   --homepage-accent-gold: oklch(0.85 0.13 82);
   /* Deeper, richer warm gold: card strips, chevrons and the archive icon. */
   --homepage-gold-deep: oklch(0.70 0.14 78);
-  /* Headline accent: the approved museum gold for the word "echo" (mockup 01). */
+  /* Headline accent: the approved museum gold for the word "echo". */
   --homepage-headline-gold: #b18a42;
   /* Living Voices: light fresh green for the future-chapter icon and accents. */
   --living-green: oklch(0.60 0.10 150);
