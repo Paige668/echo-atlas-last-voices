@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SPECIES, type Species } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
@@ -15,6 +15,7 @@ export type ReaderRecord = {
   image?: undefined | { src: string; alt: string; caption?: string; credit?: string | undefined; source?: string | undefined };
   photographSource?: { url: string; credit: string; date: string } | undefined;
   sources: { label: string; url: string }[];
+  anchor: { lat: number; lng: number };
   species?: Species;
 };
 
@@ -64,6 +65,7 @@ export const READER_RECORDS: ReaderRecord[] = [
     highlights: FEATURED_HIGHLIGHTS[s.id] ?? [s.habitat, s.preview.line],
     image: { src: s.thumbnail.src, alt: s.thumbnail.alt, caption: "Photograph", credit: FEATURED_CREDIT[s.id]?.credit, source: FEATURED_CREDIT[s.id]?.source },
     sources: s.sources,
+    anchor: s.anchor,
     species: s,
   })),
   ...ARCHIVE_TRACES.map((t): ReaderRecord => ({
@@ -76,10 +78,12 @@ export const READER_RECORDS: ReaderRecord[] = [
     image: t.image && { src: t.image.src, alt: `${t.commonName}, ${t.image.kind.toLowerCase()}`, caption: `${t.image.kind} · ${t.image.caption}`, credit: t.image.credit, source: t.image.commons },
     photographSource: t.photographSource,
     sources: [],
+    anchor: t.anchor,
   })),
 ];
 
-export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
+export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnGlobe }: {
+  onViewOnGlobe?: (r: ReaderRecord) => void;
   index: number;
   onIndex: (i: number) => void;
   onClose: () => void;
@@ -181,11 +185,18 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
               {r.highlights.map((fact) => <li key={fact}>{fact}</li>)}
             </ul>
             <p className="ea-reader-line">{r.line}</p>
+            <div className="ea-reader-actions">
             {r.species && (
               <Button variant="ghost" className="ea-reader-enter" onClick={() => { if (r.species) onEnterStory(r.species); }}>
                 Enter Story <ChevronRight aria-hidden="true" />
               </Button>
             )}
+            {onViewOnGlobe && (
+              <button type="button" className="ea-reader-globe" onClick={() => onViewOnGlobe(r)}>
+                <MapPin aria-hidden="true" /> View on Globe
+              </button>
+            )}
+            </div>
           </div>
         </article>
         </div>

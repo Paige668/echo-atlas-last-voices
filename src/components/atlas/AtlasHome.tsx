@@ -4,8 +4,8 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
-import { ArchiveReader } from "./ArchiveReader";
+import { ArrowLeft, BookOpen, ChevronRight, MapPin, Move, Play } from "lucide-react";
+import { ArchiveReader, READER_RECORDS } from "./ArchiveReader";
 import { ChapterSwitcher } from "./ChapterSwitcher";
 import { LivingVoices } from "./LivingVoices";
 import echoAtlasLogo from "@/assets/echo-atlas-logo-refined-v3.png";
@@ -50,7 +50,7 @@ export function AtlasHome() {
   const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
   const [hoveredStory, setHoveredStory] = useState<string | null>(null);
-  const [focusReq, setFocusReq] = useState<{ species: Species; id: number; source?: "featured-hover" } | null>(null);
+  const [focusReq, setFocusReq] = useState<{ species: { id: string; anchor: { lat: number; lng: number } }; id: number; source?: "featured-hover" | "archive-peek" } | null>(null);
   const focusSequence = useRef(0);
   const requestFocus = useCallback((s: Species | undefined) => {
     if (s) setFocusReq({ species: s, id: ++focusSequence.current });
@@ -77,13 +77,29 @@ export function AtlasHome() {
   // Browse All 15 reader: index survives an Encounter opened from it.
   const [readerIndex, setReaderIndex] = useState<number | null>(null);
   const readerReturn = useRef(false);
+  // "View on Globe": the reader is hidden (index kept) while the Earth focuses.
+  const [peek, setPeek] = useState(false);
+  const peekBack = useRef<HTMLButtonElement>(null);
+  const viewOnGlobe = useCallback((r: { id: string; anchor: { lat: number; lng: number } }) => {
+    setHoveredStory(null);
+    setPeek(true);
+    setFocusReq({ species: { id: r.id, anchor: r.anchor }, id: ++focusSequence.current, source: "archive-peek" });
+  }, []);
+  const backToArchive = useCallback(() => setPeek(false), []);
+  useEffect(() => {
+    if (!peek) return;
+    peekBack.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setPeek(false); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [peek]);
   const close = useCallback(() => {
     if (!readerReturn.current) setReaderIndex(null);
     readerReturn.current = false;
     setSelected(null);
     resetExploring();
   }, [resetExploring]);
-  useEffect(() => { if (!exploring) { setReaderIndex(null); readerReturn.current = false; } }, [exploring]);
+  useEffect(() => { if (!exploring) { setReaderIndex(null); setPeek(false); readerReturn.current = false; } }, [exploring]);
   // Optional replay: restart the cinematic Opening from the invitation,
   // regardless of ea_opening_seen; first-visit behavior is unchanged.
   const replayOpening = useCallback(() => {
@@ -217,7 +233,7 @@ export function AtlasHome() {
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
-              featuredHoverId={exploring && !openingVisible && !selected && !living && readerIndex === null ? hoveredStory : null}
+              featuredHoverId={exploring && !openingVisible && !selected && !living ? (readerIndex === null ? hoveredStory : peek ? READER_RECORDS[readerIndex]?.id ?? null : null) : null}
               onSelect={choose}
               onReady={onReady}
               onTextureError={onTexErr}
@@ -356,9 +372,27 @@ export function AtlasHome() {
         </p>
       )}
 
-      {exploring && !selected && readerIndex !== null && (
+      {exploring && !selected && readerIndex !== null && peek && (() => {
+        const rec = READER_RECORDS[readerIndex];
+        if (!rec) return null;
+        const n = (v: number) => String(v).padStart(2, "0");
+        return (
+          <div className="ea-peek" role="region" aria-label={`${rec.commonName} on the globe`}>
+            <p className="ea-peek-kicker">Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}</p>
+            <h2 className="ea-peek-name">{rec.commonName}</h2>
+            <p className="ea-peek-loc"><MapPin aria-hidden="true" />{rec.region}</p>
+            <p className="ea-peek-note">Representative historical location, not the full habitat range.</p>
+            <button ref={peekBack} type="button" className="ea-peek-back" onClick={backToArchive}>
+              <ArrowLeft aria-hidden="true" /> Back to Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}
+            </button>
+          </div>
+        );
+      })()}
+
+      {exploring && !selected && readerIndex !== null && !peek && (
         <ArchiveReader
           index={readerIndex}
+          onViewOnGlobe={viewOnGlobe}
           onIndex={setReaderIndex}
           onClose={() => setReaderIndex(null)}
           onEnterStory={(s) => { readerReturn.current = true; choose(s); }}
