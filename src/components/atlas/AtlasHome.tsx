@@ -201,27 +201,28 @@ export function AtlasHome() {
 
       {/* Message */}
       {!exploring && (
-        <section ref={message} className="ea-home-message animate-fade-up relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+        <section ref={message} className="ea-home-message relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+          <div className="animate-fade-up">
           <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
             The Earth was never ours alone.
           </h1>
           <p className="mt-4 hidden max-w-sm text-muted-foreground md:block">
             A quiet atlas of species we have lost — anchored in place, grounded in evidence.
           </p>
+          </div>
+          <div ref={cta} className="ea-home-cta fixed inset-x-0 bottom-8 flex justify-center md:static md:block">
           <Button
             onClick={() => {
               setMode("exploring");
               resetExploring();
             }}
-            className="mt-8 hidden min-h-12 rounded-full px-8 py-3 text-sm font-semibold tracking-wide transition-transform hover:scale-[1.03] md:inline-flex"
+            className="min-h-12 rounded-full px-8 py-3 text-sm font-semibold tracking-wide transition-transform hover:scale-[1.03] md:mt-8"
           >
             Begin Exploring
           </Button>
+          </div>
         </section>
       )}
-      {!exploring && <div ref={cta} className="ea-home-cta absolute inset-x-0 bottom-8 z-20 flex justify-center md:hidden">
-        <Button onClick={() => { setMode("exploring"); resetExploring(); }} className="min-h-12 rounded-full px-8 py-3 text-sm font-semibold tracking-wide">Begin Exploring</Button>
-      </div>}
 
       {/* Exploring helpers */}
       {exploring && (
