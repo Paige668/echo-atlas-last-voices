@@ -10,7 +10,7 @@
   position: fixed; inset: 0; z-index: 40; overflow-y: auto;
   background: #071019;
   color: var(--opening-ink);
-  font-family: var(--font-sans); letter-spacing: 0;
+  font-family: "Rajdhani", var(--font-sans); letter-spacing: 0.02em;
   opacity: 1;
   transition: opacity 1.4s ease;
 }
