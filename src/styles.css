@@ -138,6 +138,10 @@
   --homepage-gold-deep: oklch(0.70 0.14 78);
   /* Headline accent: the approved museum gold for the word "echo". */
   --homepage-headline-gold: #e2b65c;
+  /* Approved chrome colors: quiet light labels on the deep-ocean background. */
+  --chrome-last-voices: #dbe5ec;
+  --chrome-replay: #c3d3df;
+  --chrome-warm-white: #f5f3ef;
   /* Living Voices: light fresh green for the future-chapter icon and accents. */
   --living-green: oklch(0.60 0.10 150);
   /* Frosted sage panel used by the chapter dropdown. */
@@ -240,15 +244,15 @@
 .ea-stories-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--homepage-name-ink); transition: font-size .36s ease; }
 .ea-stories-region { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--homepage-region-ink); transition: font-size .36s ease; }
 .ea-stories-chevron { margin-left: auto; width: 18px; height: 18px; flex-shrink: 0; color: var(--homepage-gold-deep); }
-.ea-browse-archive { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 42%, transparent); box-shadow: var(--homepage-card-shadow); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--homepage-ink-strong); transition: border-color .2s ease, background .2s ease; }
-.ea-browse-archive:hover { border-color: color-mix(in oklab, var(--homepage-accent-gold) 70%, transparent); background: color-mix(in oklab, oklch(1 0 0) 60%, transparent); }
+.ea-browse-archive { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--chrome-warm-white) 24%, transparent); background: color-mix(in oklab, oklch(0.25 0.05 246) 80%, transparent); box-shadow: 0 10px 26px oklch(0.18 0.05 246 / 32%); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--chrome-warm-white); transition: border-color .2s ease, background .2s ease; }
+.ea-browse-archive:hover { border-color: color-mix(in oklab, var(--homepage-accent-gold) 75%, transparent); background: color-mix(in oklab, oklch(0.31 0.055 246) 84%, transparent); }
 .ea-browse-archive:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-gold-deep); }
+.ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-accent-gold); }
 .ea-browse-archive { position: relative; }
 .ea-browse-archive-tip { color: var(--homepage-chrome-muted) !important; position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--homepage-muted-ink); }
 .ea-browse-archive:hover .ea-browse-archive-tip, .ea-browse-archive:focus-visible .ea-browse-archive-tip { opacity: 1; transform: none; }
 @media (hover: none) { .ea-browse-archive-tip { display: none; } }
-.ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-gold-deep); }
+.ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-accent-gold); }
 /* Lighter secondary exit: quiet text link under the archive entry. */
 .ea-back-home-link { position: absolute; z-index: 20; left: 32px; bottom: var(--ea-bottom-rail); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--homepage-ink); transition: color .2s ease; }
 .ea-back-home-link:hover { color: var(--homepage-ink-strong); }
@@ -259,8 +263,8 @@
 .ea-globe-hint-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--homepage-ink); }
 /* Header nav: thin divider and circled play control before Replay Opening. */
 .ea-header-divider { width: 1px; height: 18px; flex-shrink: 0; background: color-mix(in oklab, var(--homepage-ink) 32%, transparent); }
-.ea-replay { display: flex; align-items: center; gap: 10px; color: var(--homepage-ink); font-size: 13px; letter-spacing: 0; text-transform: none; transition: color .2s ease; }
-.ea-replay-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; border: 1.5px solid color-mix(in oklab, var(--homepage-ink) 55%, transparent); transition: border-color .2s ease; }
+.ea-replay { display: flex; align-items: center; gap: 10px; color: var(--chrome-replay); font-weight: 400; font-size: 13px; letter-spacing: 0; text-transform: none; transition: color .2s ease; }
+.ea-replay-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; border: 1.5px solid color-mix(in oklab, var(--chrome-replay) 45%, transparent); transition: border-color .2s ease; }
 .ea-replay-play { width: 12px; height: 12px; margin-left: 1px; }
 .ea-replay:hover .ea-replay-circle, .ea-replay:focus-visible .ea-replay-circle { border-color: var(--gold); }
 /* Wide exploring: center the hint under the globe stage (stage starts at the
@@ -311,6 +315,8 @@
 .ea-home-message .text-muted-foreground, .ea-home > p { color: var(--homepage-chrome-muted); }
 .ea-home > header { --homepage-ink: var(--homepage-chrome-ink); }
 .ea-chapter-menu { --homepage-ink: oklch(0.30 0.035 245); color: var(--homepage-ink-strong); }
+/* Featured Stories heading: warm white; weight, size and gold rule unchanged. */
+.ea-stories-heading { color: var(--chrome-warm-white); }
 /* Homepage headline: approved font 03 (DM Serif Display). Scoped to the
    homepage h1 only — Encounter/reader titles keep their own fonts. */
 .ea-home h1 { font-family: "DM Serif Display", Georgia, serif; }
@@ -931,7 +937,7 @@
 
 /* Chapter switcher (header) */
 .ea-chapter { position: relative; }
-.ea-chapter-trigger { display: flex; align-items: center; gap: 7px; text-transform: uppercase; letter-spacing: inherit; color: inherit; position: relative; padding-bottom: 3px; }
+.ea-chapter-trigger { display: flex; align-items: center; gap: 7px; text-transform: uppercase; letter-spacing: inherit; color: var(--chrome-last-voices); font-weight: 500; position: relative; padding-bottom: 3px; }
 .ea-chapter-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 /* Expandable affordance: soft hover glow on the label (no underline rule). */
 .ea-chapter-trigger:hover, .ea-chapter[data-open] .ea-chapter-trigger { text-shadow: 0 0 12px color-mix(in oklab, var(--homepage-accent-gold) 45%, transparent); }

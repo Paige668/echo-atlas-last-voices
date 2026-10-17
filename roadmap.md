@@ -1,3 +1,8 @@
+# Landing/Exploring · chrome label colors
+- [x] Applied the approved chrome palette: THE LAST VOICES #DBE5EC at weight 500 (letter-spacing kept), Replay Opening #C3D3DF at weight 400 with a matching quiet circled play border, Featured Stories #F5F3EF (600, gold rule unchanged), Browse Archive #F5F3EF bold 700 on a deepened dark navy pill with luminous gold icon and chevron.
+- [x] Recolored only the "Atlas" lettering pixels of the header/Opening logo to the headline gold #e2b65c (new asset echo-atlas-logo-light-v2.png), protecting the warm sound-line pixels so the bird emblem and its lines are untouched; verified by pixel diff and vision read.
+- [x] Browser-verified computed colors/weights at 1280×800 and 390×844 with no console errors; 107 tests and automatic production build pass. Layout, cards, globe, Opening and Archive behavior unchanged.
+
 # Earth · natural illumination refinement
 - [x] Replace matte rim with two reversible additive atmospheric shells and a restrained map-gated neutral dark-ocean shader lift; preserve layout and interactions.
 - [x] All 107 tests and automatic production build pass; desktop/mobile Landing, Exploring, rotation/zoom, Archive Peek and exact-index return verified on one retained canvas, including mobile reduced motion. No shader/runtime/network errors; software-WebGL capture warns about GPU readback stalls, physical-device performance remains unmeasured.
