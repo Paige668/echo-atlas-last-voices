@@ -311,7 +311,9 @@ export default function EarthGlobe({
   // markers keep their existing background reveal. Never re-fires from
   // rerenders: the nonce changes only on a new natural completion.
   useEffect(() => {
-    if (!autoPreviewNonce || !globeReady || !showMarkers || openingMarkerReveal !== null) return;
+    // Readiness-based: do not wait for all 15 markers (openingMarkerReveal === null);
+    // tryShow below fires as soon as the Kauaʻi marker itself is visible.
+    if (!autoPreviewNonce || !globeReady || !showMarkers) return;
     let frame = 0;
     let active = true;
     let shown = false;
