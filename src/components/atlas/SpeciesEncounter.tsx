@@ -164,7 +164,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   }, [focused, view, onClose]);
   const open = (next: View) => { setView(next); readingRef.current?.scrollTo({ top: 0 }); };
   const changeChapter = (id: ChapterId, focus = false) => { setChapter(id); readingRef.current?.scrollTo({ top: 0 }); if (focus) chRefs.current[id]?.focus(); };
-  const back = () => { setView("exhibit"); navRefs.current[view]?.focus(); };
+  const back = () => { setCardHidden(false); setView("exhibit"); navRefs.current[view]?.focus(); };
 
   // Only the round X (or Escape at the top layer) returns to Earth; background clicks never close.
   return <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="encounter-title" className={`ea-encounter view-${view} ${revealed ? "is-revealed" : ""} ${focused ? "is-focused" : ""} ${view !== "exhibit" && !isTimeline ? "is-reading" : ""} ${isTimeline ? "is-timeline" : ""} ${isTimeline && ev?.media.type === "Sound recording" && !focused ? "is-wide-audio" : ""}`}>
