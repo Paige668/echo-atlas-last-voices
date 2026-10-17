@@ -4,7 +4,7 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { BookOpen, ChevronRight, Home, Move, Play } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader } from "./ArchiveReader";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
@@ -325,7 +325,7 @@ export function AtlasHome() {
             onClick={() => setMode("landing")}
             className={`ea-back-home-link${selected ? " invisible" : ""}`}
           >
-            <Home className="ea-back-home-link-icon" aria-hidden="true" />
+            <ArrowLeft className="ea-back-home-link-icon" aria-hidden="true" />
             <span>Back to Home</span>
           </button>
         </>
