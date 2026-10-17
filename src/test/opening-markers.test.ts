@@ -15,8 +15,8 @@ describe("Opening marker reveal rules", () => {
   });
   it("preserves the final marker fade buffer before restoring interaction", () => {
     expect(OPENING_JOURNEY_MS).toBe(7630);
-    expect(openingMarkerCount(6960, 15)).toBe(15);
-    expect(OPENING_JOURNEY_MS - 6960).toBe(490);
+    expect(openingMarkerCount(7140, 15)).toBe(15);
+    expect(OPENING_JOURNEY_MS - 7140).toBe(490);
   });
   it("reveals Kauai alone for 500ms after the bird arrives", () => {
     expect(openingMarkerCount(4299, 15)).toBe(0);
@@ -34,7 +34,7 @@ describe("Opening marker reveal rules", () => {
       expect(openingMarkerCount(time - 1, markers.length)).toBe(index);
       expect(openingMarkerCount(time, markers.length)).toBe(index + 1);
     }
-    expect(openingMarkerCount(6960, 15)).toBe(15);
+    expect(openingMarkerCount(7140, 15)).toBe(15);
   });
   it("gates hidden markers and restores normal hemisphere ownership on completion or skip", () => {
     const el = document.createElement("div");
