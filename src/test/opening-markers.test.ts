@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_BIRD_DISSOLVE_MS, OPENING_BIRD_MS, OPENING_JOURNEY_MS, openingMarkerCount } from "@/lib/opening-state";
+import { OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_BIRD_DISSOLVE_MS, OPENING_BIRD_MS, OPENING_JOURNEY_MS, OPENING_MARKER_INTERVAL_MS, openingMarkerCount } from "@/lib/opening-state";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { SPECIES } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
