@@ -316,15 +316,18 @@ export function AtlasHome() {
               <span>Browse Archive</span>
               <ChevronRight className="ea-browse-archive-chevron" aria-hidden="true" />
             </button>
-            <button onClick={() => setMode("landing")} className="ea-back-home-link">
-              <Home className="ea-back-home-link-icon" aria-hidden="true" />
-              <span>Back to Home</span>
-            </button>
           </aside>
           <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
             <Move className="ea-globe-hint-icon" aria-hidden="true" />
             Drag to rotate · Scroll or pinch to zoom
           </p>
+          <button
+            onClick={() => setMode("landing")}
+            className={`ea-back-home-link${selected ? " invisible" : ""}`}
+          >
+            <Home className="ea-back-home-link-icon" aria-hidden="true" />
+            <span>Back to Home</span>
+          </button>
         </>
       )}
 
