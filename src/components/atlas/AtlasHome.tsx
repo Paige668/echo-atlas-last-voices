@@ -4,7 +4,8 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Home, Move, Play } from "lucide-react";
+import { BookOpen, ChevronRight, Home, Move, Play } from "lucide-react";
+import { ArchiveReader } from "./ArchiveReader";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -65,7 +66,16 @@ export function AtlasHome() {
     setFocusReq(null);
     setDefaultViewId(id => id + 1);
   }, []);
-  const close = useCallback(() => { setSelected(null); resetExploring(); }, [resetExploring]);
+  // Browse All 15 reader: index survives an Encounter opened from it.
+  const [readerIndex, setReaderIndex] = useState<number | null>(null);
+  const readerReturn = useRef(false);
+  const close = useCallback(() => {
+    if (!readerReturn.current) setReaderIndex(null);
+    readerReturn.current = false;
+    setSelected(null);
+    resetExploring();
+  }, [resetExploring]);
+  useEffect(() => { if (!exploring) { setReaderIndex(null); readerReturn.current = false; } }, [exploring]);
   // Optional replay: restart the cinematic Opening from the invitation,
   // regardless of ea_opening_seen; first-visit behavior is unchanged.
   const replayOpening = useCallback(() => {
@@ -279,7 +289,13 @@ export function AtlasHome() {
             aria-hidden={selected ? true : undefined}
             className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
           >
-            <h2 className="ea-stories-heading">Featured Stories</h2>
+            <div className="ea-stories-headrow">
+              <h2 className="ea-stories-heading">Featured Stories</h2>
+              <button onClick={() => setReaderIndex(readerIndex ?? 0)} className="ea-browse-all" aria-haspopup="dialog">
+                <BookOpen aria-hidden="true" />
+                Browse All 15 <span aria-hidden="true">→</span>
+              </button>
+            </div>
             <nav aria-label="Featured Stories" className="ea-stories-list">
               {SPECIES.map((s) => (
                 <button
@@ -317,6 +333,15 @@ export function AtlasHome() {
         <p role="alert" className="absolute right-6 top-20 z-20 text-xs text-muted-foreground">
           Earth imagery failed to load — showing a plain globe.
         </p>
+      )}
+
+      {exploring && !selected && readerIndex !== null && (
+        <ArchiveReader
+          index={readerIndex}
+          onIndex={setReaderIndex}
+          onClose={() => setReaderIndex(null)}
+          onEnterStory={(s) => { readerReturn.current = true; choose(s); }}
+        />
       )}
 
       {selected && <SpeciesEncounter key={selected.id} species={selected} onClose={close} />}
