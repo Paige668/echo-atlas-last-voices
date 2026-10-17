@@ -127,6 +127,8 @@
   /* Featured Stories contrast steps: dedicated, so the panel can be sharpened
      without touching the shared homepage ink used elsewhere. */
   --homepage-ink-strong: oklch(0.24 0.04 245);
+  /* Brighter warm gold for Exploring card accents (strips + chevrons). */
+  --homepage-accent-gold: oklch(0.85 0.13 82);
   --homepage-region-ink: oklch(0.34 0.035 245);
   --homepage-card-edge: oklch(0.30 0.035 245 / 0.24);
   --homepage-card-shadow: 0 10px 26px -18px oklch(0.25 0.05 248 / 0.5);
@@ -161,12 +163,13 @@
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
 /* Exploring chrome: left-side vertical Featured Stories cards (wide layouts),
-   separate Back to Home control, and a centered inline Globe hint. */
+   archive entry control, and a centered inline Globe hint. */
 .ea-stories { left: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; width: 300px; }
 .ea-stories-heading { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.26em; color: var(--homepage-ink); margin-bottom: 14px; position: relative; padding-top: 14px; }
 .ea-stories-heading::before { content: ""; position: absolute; top: 0; left: 0; width: 26px; height: 2px; background: var(--gold); }
 .ea-stories-list { display: flex; flex-direction: column; gap: 12px; }
-.ea-stories-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 54%, transparent); box-shadow: var(--homepage-card-shadow); text-align: left; transition: border-color .2s ease, background .2s ease; }
+.ea-stories-item { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 54%, transparent); box-shadow: var(--homepage-card-shadow); text-align: left; transition: border-color .2s ease, background .2s ease; }
+.ea-stories-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 14px 0 0 14px; background: var(--homepage-accent-gold); }
 .ea-stories-item:hover { border-color: color-mix(in oklab, var(--gold) 70%, transparent); background: color-mix(in oklab, oklch(1 0 0) 70%, transparent); }
 .ea-stories-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-stories-thumb { width: 48px; height: 48px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
