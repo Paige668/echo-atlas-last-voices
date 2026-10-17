@@ -48,7 +48,7 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
   onEnterStory: (s: Species) => void;
 }) {
   const total = READER_RECORDS.length;
-  const r = READER_RECORDS[index];
+  const r = READER_RECORDS[Math.min(Math.max(index, 0), total - 1)]!;
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pad = (n: number) => String(n).padStart(2, "0");
 
