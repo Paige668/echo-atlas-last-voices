@@ -168,7 +168,7 @@ export function AtlasHome() {
       // measured reserve, and touch controls always keep theirs.
       const headerReserve = (top ?? 64) + 8;
       const wide = exploring && w >= 900;
-      el.style.setProperty("--globe-top", `${stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : wide ? Math.max(56, headerReserve > 76 ? headerReserve : 56) : exploring || mobile ? headerReserve : 0}px`);
+      el.style.setProperty("--globe-top", `${stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : wide ? (headerReserve > 124 ? headerReserve : 56) : exploring || mobile ? headerReserve : 0}px`);
       el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : wide ? 24 : Math.max(0, h - bottom + 12)}px`);
       const msgRight = message.current?.getBoundingClientRect().right;
       el.style.setProperty("--globe-left", `${tabletLanding && !stackedTablet && msgRight ? msgRight + 24 : 520}px`);
