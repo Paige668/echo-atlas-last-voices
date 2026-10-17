@@ -1,7 +1,7 @@
 # Build 05A.2
 # Stage 8.5 · Remember header and return
-- [ ] Refine only the top Remember label; fix same-species Back to exhibit without closing the Encounter.
-- [ ] Verify all three species, remembrance persistence, X, Discover/credits navigation, tests and automatic production build.
+- [x] Refine only the top Remember label to 20px medium DM Sans in existing gold; remove decorative topbar click interception and restore the species panel on same-species return without closing the Encounter.
+- [x] All three species verified at 1058×640 and 390×844: same-species media/navigation restored, saved flowers preserved, Discover/credits, layered Escape and X work with no page errors. All 33 tests pass; automatic production build OK. Opening, globe, media sources, timelines and RemembranceBlock untouched.
 # Stage 8.5 · Focused Opening polish
 - [x] Rename the recording continuation to Continue the Story; preserve explicit choice and external-tab behavior.
 - [x] Extend the existing bird to 1.3s appearance, 2.5s flight and 0.5s dissolve; coordinate veil over 5.6s and retain 320ms marker cadence.
