@@ -20,7 +20,7 @@ type Props = {
   /** >0 requests a one-shot automatic Kauaʻi preview after a natural Opening. */
   autoPreviewNonce?: number;
   /** Explicit camera request; `id` changes on every user selection. */
-  focus: { species: Species; id: number; source?: "featured-hover" } | null;
+  focus: { species: { id: string; anchor: { lat: number; lng: number } }; id: number; source?: "featured-hover" | "archive-peek" } | null;
   featuredHoverId?: string | null;
   defaultViewId?: number;
   selectedId: string | null;
@@ -247,7 +247,7 @@ export default function EarthGlobe({
     if (!globeReady || !g) return;
     const controls = g.controls();
     const interrupt = () => {
-      if (liveFocus.current?.source !== "featured-hover") return;
+      if (!liveFocus.current?.source) return;
       cancelledHoverId.current = liveFocus.current.id;
       if (hoverFlight.current) {
         const current = g.pointOfView();
@@ -408,12 +408,12 @@ export default function EarthGlobe({
       const pov = g.pointOfView();
       if (newFocus) {
         appliedFocusId.current = focus.id;
-        if (focus.source === "featured-hover" && cancelledHoverId.current === focus.id) return;
+        if (focus.source && cancelledHoverId.current === focus.id) return;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         // globe.gl ends its old tween at the old destination. Snapshot/reset
         // first so a hover retarget starts at the live pose, without that jump.
         if (hoverFlight.current) g.pointOfView(pov, 0);
-        hoverFlight.current = focus.source === "featured-hover";
+        hoverFlight.current = !!focus.source;
         g.pointOfView({ lat: focus.species.anchor.lat - 4, lng: focus.species.anchor.lng, altitude: hoverFlight.current ? pov.altitude : fit / 100 - 1 }, reduced ? 0 : 1800);
       } else if (reset || previous.fit !== fit) {
         const distance = reset ? fit : resizedGlobeDistance((pov.altitude + 1) * 100, previous.fit, fit);

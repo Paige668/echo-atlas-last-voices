@@ -4,8 +4,8 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
-import { ArchiveReader } from "./ArchiveReader";
+import { ArrowLeft, BookOpen, ChevronRight, MapPin, Move, Play } from "lucide-react";
+import { ArchiveReader, READER_RECORDS } from "./ArchiveReader";
 import { ChapterSwitcher } from "./ChapterSwitcher";
 import { LivingVoices } from "./LivingVoices";
 import echoAtlasLogo from "@/assets/echo-atlas-logo-refined-v3.png";
@@ -50,7 +50,7 @@ export function AtlasHome() {
   const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
   const [hoveredStory, setHoveredStory] = useState<string | null>(null);
-  const [focusReq, setFocusReq] = useState<{ species: Species; id: number; source?: "featured-hover" } | null>(null);
+  const [focusReq, setFocusReq] = useState<{ species: { id: string; anchor: { lat: number; lng: number } }; id: number; source?: "featured-hover" | "archive-peek" } | null>(null);
   const focusSequence = useRef(0);
   const requestFocus = useCallback((s: Species | undefined) => {
     if (s) setFocusReq({ species: s, id: ++focusSequence.current });
@@ -77,13 +77,29 @@ export function AtlasHome() {
   // Browse All 15 reader: index survives an Encounter opened from it.
   const [readerIndex, setReaderIndex] = useState<number | null>(null);
   const readerReturn = useRef(false);
+  // "View on Globe": the reader is hidden (index kept) while the Earth focuses.
+  const [peek, setPeek] = useState(false);
+  const peekBack = useRef<HTMLButtonElement>(null);
+  const viewOnGlobe = useCallback((r: { id: string; anchor: { lat: number; lng: number } }) => {
+    setHoveredStory(null);
+    setPeek(true);
+    setFocusReq({ species: { id: r.id, anchor: r.anchor }, id: ++focusSequence.current, source: "archive-peek" });
+  }, []);
+  const backToArchive = useCallback(() => setPeek(false), []);
+  useEffect(() => {
+    if (!peek) return;
+    peekBack.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setPeek(false); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [peek]);
   const close = useCallback(() => {
     if (!readerReturn.current) setReaderIndex(null);
     readerReturn.current = false;
     setSelected(null);
     resetExploring();
   }, [resetExploring]);
-  useEffect(() => { if (!exploring) { setReaderIndex(null); readerReturn.current = false; } }, [exploring]);
+  useEffect(() => { if (!exploring) { setReaderIndex(null); setPeek(false); readerReturn.current = false; } }, [exploring]);
   // Optional replay: restart the cinematic Opening from the invitation,
   // regardless of ea_opening_seen; first-visit behavior is unchanged.
   const replayOpening = useCallback(() => {
@@ -217,7 +233,7 @@ export function AtlasHome() {
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
-              featuredHoverId={exploring && !openingVisible && !selected && !living && readerIndex === null ? hoveredStory : null}
+              featuredHoverId={exploring && !openingVisible && !selected && !living ? (readerIndex === null ? hoveredStory : peek ? READER_RECORDS[readerIndex]?.id ?? null : null) : null}
               onSelect={choose}
               onReady={onReady}
               onTextureError={onTexErr}
@@ -297,9 +313,9 @@ export function AtlasHome() {
         <>
           <aside
             ref={helpers}
-            inert={!!selected}
-            aria-hidden={selected ? true : undefined}
-            className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
+            inert={!!selected || peek}
+            aria-hidden={selected || peek ? true : undefined}
+            className={`ea-stories absolute z-20${selected || peek ? " invisible" : ""}`}
           >
             <h2 className="ea-stories-heading">Featured Stories</h2>
             <nav aria-label="Featured Stories" className="ea-stories-list" data-active-story={hoveredStory ?? undefined} onPointerLeave={() => setHoveredStory(null)}>
@@ -309,7 +325,7 @@ export function AtlasHome() {
                   key={s.id}
                   data-expanded={hoveredStory === s.id || undefined}
                   onPointerEnter={(event) => {
-                    if (event.pointerType !== "mouse" || openingVisible || selected || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
+                    if (event.pointerType !== "mouse" || openingVisible || selected || peek || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
                     setHoveredStory(s.id);
                     setFocusReq({ species: s, id: ++focusSequence.current, source: "featured-hover" });
                   }}
@@ -336,13 +352,13 @@ export function AtlasHome() {
               <ChevronRight className="ea-browse-archive-chevron" aria-hidden="true" />
             </button>
           </aside>
-          <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
+          <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected || peek ? " invisible" : ""}`}>
             <Move className="ea-globe-hint-icon" aria-hidden="true" />
             Drag to rotate · Scroll or pinch to zoom
           </p>
           <button
             onClick={() => { setHoveredStory(null); setMode("landing"); }}
-            className={`ea-back-home-link${selected ? " invisible" : ""}`}
+            className={`ea-back-home-link${selected || peek ? " invisible" : ""}`}
           >
             <ArrowLeft className="ea-back-home-link-icon" aria-hidden="true" />
             <span>Back to Home</span>
@@ -356,9 +372,27 @@ export function AtlasHome() {
         </p>
       )}
 
-      {exploring && !selected && readerIndex !== null && (
+      {exploring && !selected && readerIndex !== null && peek && (() => {
+        const rec = READER_RECORDS[readerIndex];
+        if (!rec) return null;
+        const n = (v: number) => String(v).padStart(2, "0");
+        return (
+          <div className="ea-peek" role="region" aria-label={`${rec.commonName} on the globe`}>
+            <p className="ea-peek-kicker">Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}</p>
+            <h2 className="ea-peek-name">{rec.commonName}</h2>
+            <p className="ea-peek-loc"><MapPin aria-hidden="true" />{rec.region}</p>
+            <p className="ea-peek-note">Representative historical location, not the full habitat range.</p>
+            <button ref={peekBack} type="button" className="ea-peek-back" onClick={backToArchive}>
+              <ArrowLeft aria-hidden="true" /> Back to Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}
+            </button>
+          </div>
+        );
+      })()}
+
+      {exploring && !selected && readerIndex !== null && !peek && (
         <ArchiveReader
           index={readerIndex}
+          onViewOnGlobe={viewOnGlobe}
           onIndex={setReaderIndex}
           onClose={() => setReaderIndex(null)}
           onEnterStory={(s) => { readerReturn.current = true; choose(s); }}
