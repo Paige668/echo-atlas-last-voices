@@ -187,10 +187,11 @@
 }
 .ea-home > header,
 .ea-home-message,
-.ea-home-helpers .text-foreground { color: var(--homepage-ink); }
+.ea-stories .text-foreground { color: var(--homepage-ink); }
 .ea-home > header .text-muted-foreground,
 .ea-home-message .text-muted-foreground,
-.ea-home-helpers .text-muted-foreground,
+.ea-stories .text-muted-foreground,
+.ea-globe-hint,
 .ea-home > p { color: var(--homepage-muted-ink); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
 @utility shadow-panel { box-shadow: var(--shadow-panel); }
