@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { Species } from "@/data/species";
 import { ARCHIVE_TRACES, type ArchiveTrace } from "@/data/archiveTraces";
@@ -304,40 +304,7 @@ export default function EarthGlobe({
     };
   }, []);
 
-  return (
-    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
-      {size.w > 0 && (
-        <Globe
-          ref={ref}
-          width={size.w}
-          height={size.h}
-          backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl={texOk ? TEXTURE : null}
-          bumpImageUrl={texOk ? BUMP : null}
-          showAtmosphere
-          atmosphereColor="#a9c8dd"
-          atmosphereAltitude={0.16}
-          showGraticules={false}
-          onGlobeReady={() => {
-            setGlobeReady(true);
-            onReady();
-          }}
-          animateIn
-          htmlElementsData={markers}
-          htmlLat={(d) => (d as Species).anchor.lat}
-          htmlLng={(d) => (d as Species).anchor.lng}
-          htmlAltitude={0.01}
-          htmlTransitionDuration={0}
-          htmlElementVisibilityModifier={(el, visible) => {
-            el.style.opacity = visible ? "1" : "0";
-            el.style.pointerEvents = visible ? "auto" : "none";
-            if (!visible && el === pinnedTrace) closePinned();
-            (el.querySelector("button") as HTMLButtonElement | null)?.setAttribute(
-              "tabindex",
-              visible ? "0" : "-1",
-            );
-          }}
-          htmlElement={(d) => {
+  const createMarker = useCallback((d: object) => {
             const decorate = (el: HTMLElement) => {
               const id = (d as Species | ArchiveTrace).id;
               const index = [...species, ...ARCHIVE_TRACES].findIndex((m) => m.id === id);
@@ -464,7 +431,42 @@ export default function EarthGlobe({
               onSelectRef.current(s);
             });
             return decorate(el);
+  }, [species, selectedId]);
+
+  return (
+    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
+      {size.w > 0 && (
+        <Globe
+          ref={ref}
+          width={size.w}
+          height={size.h}
+          backgroundColor="rgba(0,0,0,0)"
+          globeImageUrl={texOk ? TEXTURE : null}
+          bumpImageUrl={texOk ? BUMP : null}
+          showAtmosphere
+          atmosphereColor="#a9c8dd"
+          atmosphereAltitude={0.16}
+          showGraticules={false}
+          onGlobeReady={() => {
+            setGlobeReady(true);
+            onReady();
           }}
+          animateIn
+          htmlElementsData={markers}
+          htmlLat={(d) => (d as Species).anchor.lat}
+          htmlLng={(d) => (d as Species).anchor.lng}
+          htmlAltitude={0.01}
+          htmlTransitionDuration={0}
+          htmlElementVisibilityModifier={(el, visible) => {
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+            if (!visible && el === pinnedTrace) closePinned();
+            (el.querySelector("button") as HTMLButtonElement | null)?.setAttribute(
+              "tabindex",
+              visible ? "0" : "-1",
+            );
+          }}
+          htmlElement={createMarker}
         />
       )}
     </div>
