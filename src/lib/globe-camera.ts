@@ -8,7 +8,9 @@ export type GlobeFitMode = "landing" | "exploring";
  */
 const FIT: Record<GlobeFitMode, { fill: number; clearance: number }> = {
   landing: { fill: 0.88, clearance: 116 },
-  exploring: { fill: 0.95, clearance: 130 },
+  // Exploring carries a clearly fuller Earth: the shell still lands inside the
+  // frame (fill < 1), so the atmosphere glow is never cropped.
+  exploring: { fill: 0.98, clearance: 130 },
 };
 
 /** Fit a radius-100 sphere, including atmosphere clearance, inside a perspective canvas. */
