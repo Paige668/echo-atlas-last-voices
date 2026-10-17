@@ -66,6 +66,13 @@ export function AtlasHome() {
     setMode("exploring");
     setOpening("closed");
   }, []);
+  // "Explore without sound": skip the narrative entirely and land on the
+  // normal homepage (landing mode), marking the Opening as seen.
+  const exitOpeningToLanding = useCallback(() => {
+    try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
+    setMode("landing");
+    setOpening("closed");
+  }, []);
   // Final beat: reveal the already-mounted Earth beneath the fading overlay.
   const beginOpeningFade = useCallback(() => {
     setMode("exploring");
@@ -203,7 +210,7 @@ export function AtlasHome() {
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>
-    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} />}
+    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} />}
     </>
   );
 }
