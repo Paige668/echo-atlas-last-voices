@@ -40,6 +40,38 @@ const records = [...SPECIES, ...ARCHIVE_TRACES];
 const request = (record: typeof records[number], id: number) => ({ species: record, id, source: "archive-peek" as const });
 const settle = (record: typeof records[number]) => { camera.pov = { ...camera.pov, lat: record.anchor.lat - 4, lng: record.anchor.lng }; act(() => vi.advanceTimersByTime(48)); };
 describe("Archive one-shot existing previews", () => {
+  it("clears a manual preview when leaving Exploring and ignores its detached marker", () => {
+    const { container, rerender } = render(<EarthGlobe {...base} focus={null} />);
+    const root = container.querySelector(".ea-globe-wrap");
+    const marker = container.querySelector('.ea-marker-btn');
+    if (!marker) throw new Error("Missing featured marker");
+    fireEvent.focus(marker);
+    expect(root?.getAttribute("data-focus")).toBe("on");
+    rerender(<EarthGlobe {...base} focus={null} showMarkers={false} />);
+    expect(root?.hasAttribute("data-focus")).toBe(false);
+    fireEvent.focus(marker);
+    expect(root?.hasAttribute("data-focus")).toBe(false);
+    rerender(<EarthGlobe {...base} focus={null} />);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+  });
+  it("clears preview ownership on Encounter entry, return and unmount", () => {
+    const { container, rerender, unmount } = render(<EarthGlobe {...base} focus={null} />);
+    const root = container.querySelector(".ea-globe-wrap");
+    const show = () => {
+      const marker = container.querySelector('.ea-marker-btn');
+      if (!marker) throw new Error("Missing featured marker");
+      fireEvent.focus(marker);
+      expect(root?.getAttribute("data-focus")).toBe("on");
+    };
+    show();
+    rerender(<EarthGlobe {...base} focus={null} selectedId="kauai-oo" />);
+    expect(root?.hasAttribute("data-focus")).toBe(false);
+    rerender(<EarthGlobe {...base} focus={null} />);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+    show();
+    unmount();
+    expect(root?.hasAttribute("data-focus")).toBe(false);
+  });
   it.each(records)("waits for $commonName to settle, opens one existing preview, and does not reopen after dismissal", record => {
     const { rerender } = render(<EarthGlobe {...base} focus={request(record, 1)} archivePreviewRequestId={1} />);
     act(() => vi.advanceTimersByTime(1000));
