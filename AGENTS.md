@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep Encounter and its tokens/fonts isolated from Earth, with on-demand reading views.
-- Use an intrinsically sized transparent homepage-header logo and its bird as favicon; leave Opening/chapter branding isolated.
+- Homepage and Opening reuse the same approved transparent logo asset, with independently scoped dimensions; its bird is the favicon and chapter branding stays isolated.
 - Keep reading-view return controls unobstructed; Back to exhibit restores species context; Encounter and selected species stay mounted.
 - Encounter closes only via round X or top-layer Escape; timeline drags use window-level pointer listeners; parallax uses local translations with reduced-motion opt-out.
 - Archival player integration needs official embed HTML plus reuse eligibility; otherwise show the original source link with approved evidence, never a guessed iframe URL.
