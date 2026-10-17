@@ -941,7 +941,9 @@
 /* Archive "View on Globe": reuse the featured highlight on trace markers. */
 .ea-globe-wrap[data-earth="exploring"] .ea-trace[data-featured-hover="on"] { opacity: 1 !important; }
 .ea-globe-wrap[data-earth="exploring"] .ea-trace[data-featured-hover="on"] .ea-trace-dot { transform: scale(1.6); opacity: 1; background: var(--featured-marker-light); box-shadow: var(--featured-marker-halo); }
-.ea-reader-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.ea-reader-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 20px; }
+.ea-reader-actions .ea-reader-enter, .ea-reader-actions .ea-reader-globe { margin-top: 0; align-self: center; height: 46px; min-height: 46px; }
+@media (min-width: 768px) and (max-height: 720px) { .ea-reader-actions { margin-top: 12px; } }
 .ea-reader-globe {
   --globe-action-glass: linear-gradient(135deg, oklch(0.94 0.018 240 / .88), oklch(0.86 0.027 240 / .7));
   --globe-action-edge: oklch(0.99 0.008 240 / .9);
