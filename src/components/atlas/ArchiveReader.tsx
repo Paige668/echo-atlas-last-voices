@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SPECIES, type Species } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
@@ -119,20 +119,6 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
               {r.highlights.map((fact) => <li key={fact}>{fact}</li>)}
             </ul>
             <p className="ea-reader-line">{r.line}</p>
-            <h3 className="ea-reader-source-heading">Sources</h3>
-            {r.photographSource && (
-              <a className="ea-reader-link" href={r.photographSource.url} target="_blank" rel="noreferrer">
-                View photograph ({r.photographSource.date}) · {r.photographSource.credit} <ExternalLink aria-hidden="true" />
-              </a>
-            )}
-            {(r.sources.length > 0 || r.image?.source) && (
-              <ul className="ea-reader-sources">
-                {r.image?.source && <li><a href={r.image.source} target="_blank" rel="noreferrer">Image record<span className="sr-only"> (opens in a new tab)</span></a></li>}
-                {r.sources.map((s) => (
-                  <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}<span className="sr-only"> (opens in a new tab)</span></a></li>
-                ))}
-              </ul>
-            )}
             {r.species && (
               <Button variant="ghost" className="ea-reader-enter" onClick={() => { if (r.species) onEnterStory(r.species); }}>
                 Enter Story <ChevronRight aria-hidden="true" />

@@ -29,6 +29,18 @@ describe("Browse All 15 reader", () => {
     }
   });
 
+  it("shows no right-side Sources section and keeps credit/source beneath each image", () => {
+    render(<Harness />);
+    for (let index = 0; index < 15; index++) {
+      expect(screen.queryByText("Sources")).toBeNull();
+      expect(screen.queryByText(/View photograph/)).toBeNull();
+      expect(screen.queryByText(/Image record/)).toBeNull();
+      const caption = document.querySelector("figcaption.ea-reader-caption");
+      expect(caption?.textContent).toMatch(/·/);
+      if (index < 14) fireEvent.click(screen.getByRole("button", { name: "Next record" }));
+    }
+  });
+
   it("side navigation visits all records and opens each featured species", () => {
     const onEnter = vi.fn();
     render(<Harness onEnter={onEnter} />);
