@@ -37,101 +37,57 @@ describe("Opening visit rules", () => {
 });
 
 describe("Opening progression rules", () => {
-  it("invitation never auto-advances", () => {
+  it("invitation waits indefinitely for a user choice", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
     act(() => vi.advanceTimersByTime(60000));
     expect(complete).not.toHaveBeenCalled();
     expect(fading).not.toHaveBeenCalled();
   });
-  it("the Voice scene is a visual interlude: no playback, no auto-advance, Continue leads on", () => {
+  it("silent story advances automatically through the preserved beats and journey", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    expect(screen.getByText("A single voice, calling into the dark.")).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(60000));
-    expect(complete).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    act(() => vi.advanceTimersByTime(3099));
     expect(fading).not.toHaveBeenCalled();
-    expect(document.querySelector("iframe, audio, video")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    expect(screen.getByText("No other voice answered.")).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(3100));
-    act(() => vi.advanceTimersByTime(3400));
-    expect(fading).toHaveBeenCalledTimes(1);
-  });
-  it("the old unavailable-audio title screen is gone", () => {
-    vi.useFakeTimers();
-    renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    expect(screen.queryByText("Audio is not available here yet.")).toBeNull();
-  });
-  it("the original archive remains available at revelation without embedded media", () => {
-    vi.useFakeTimers();
-    renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    act(() => vi.advanceTimersByTime(1));
     act(() => vi.advanceTimersByTime(3100));
     const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
     expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
     expect(document.querySelector("iframe, audio, video")).toBeNull();
-  });
-  it("Explore without sound exits the Opening immediately without starting the narrative", () => {
-    vi.useFakeTimers();
-    const { complete, fading, exitToLanding } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    expect(exitToLanding).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText("No other voice answered.")).toBeNull();
-    act(() => vi.advanceTimersByTime(60000));
-    expect(fading).not.toHaveBeenCalled();
-    expect(complete).not.toHaveBeenCalled();
-  });
-  it("the fade begins only after both timed beats", () => {
-    vi.useFakeTimers();
-    const { complete, fading } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    act(() => vi.advanceTimersByTime(3100));
-    expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(3399));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
-    // Completion waits for the crossfade transition to end, not a timer.
+    act(() => vi.advanceTimersByTime(5899));
+    expect(complete).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(complete).toHaveBeenCalledTimes(1);
+  });
+  it("Explore without sound exits directly without starting any timed narrative", () => {
+    vi.useFakeTimers();
+    const { complete, fading, exitToLanding } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    expect(exitToLanding).toHaveBeenCalledTimes(1);
+    act(() => vi.advanceTimersByTime(60000));
+    expect(fading).not.toHaveBeenCalled();
     expect(complete).not.toHaveBeenCalled();
   });
-  it("completion fires when the overlay fade transition ends", () => {
-    vi.useFakeTimers();
-    const { complete } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    act(() => vi.advanceTimersByTime(3100));
-    act(() => vi.advanceTimersByTime(3400));
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveAttribute("data-fading", "true");
-    fireEvent.transitionEnd(dialog, { propertyName: "opacity" });
-    expect(complete).toHaveBeenCalledTimes(1);
-  });
-  it("a missing fade event cannot block completion or complete it twice", () => {
-    vi.useFakeTimers();
-    const { complete } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    act(() => vi.advanceTimersByTime(3100));
-    act(() => vi.advanceTimersByTime(3400));
-    act(() => vi.advanceTimersByTime(1600));
-    expect(complete).toHaveBeenCalledTimes(1);
-    fireEvent.transitionEnd(screen.getByRole("dialog"), { propertyName: "opacity" });
-    expect(complete).toHaveBeenCalledTimes(1);
-  });
-  it("Escape skips immediately and unmount cancels pending timers", () => {
+  it("Escape during the journey skips once and unmount cancels reveal callbacks", () => {
     vi.useFakeTimers();
     const complete = vi.fn();
-    const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    const reveal = vi.fn();
+    const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3400));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(complete).toHaveBeenCalledTimes(1);
     unmount();
-    act(() => vi.advanceTimersByTime(10000));
+    const calls = reveal.mock.calls.length;
+    act(() => vi.advanceTimersByTime(60000));
+    expect(reveal).toHaveBeenCalledTimes(calls);
     expect(complete).toHaveBeenCalledTimes(1);
   });
 });
