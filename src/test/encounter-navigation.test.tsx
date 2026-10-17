@@ -71,4 +71,12 @@ describe.each(["kauai-oo", "thylacine", "lonesome-george"])("Encounter navigatio
     fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
     expect(close).toHaveBeenCalledTimes(1);
   });
+  it("mobile navigation works immediately without waiting for media readiness", () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(query => ({ matches: query.includes("max-width"), addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList));
+    const { close, nav } = setup();
+    fireEvent.click(nav.getByRole("button", { name: "Remember" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back to exhibit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
+    expect(close).toHaveBeenCalledTimes(1);
+  });
 });
