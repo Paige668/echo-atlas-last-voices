@@ -245,6 +245,9 @@ export default function EarthGlobe({
     if (!globeReady || !globe) return;
     const renderer = globe.renderer();
     const canvas = renderer.domElement;
+    // Acquire while healthy: getExtension can return null after context loss.
+    // Three caches this same extension for forceContextRestore.
+    renderer.getContext().getExtension("WEBGL_lose_context");
     let restoreTimer: ReturnType<typeof setTimeout> | undefined;
     const lost = (event: Event) => {
       event.preventDefault();

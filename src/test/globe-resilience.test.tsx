@@ -8,7 +8,7 @@ const lifecycle = vi.hoisted(() => ({ pause: vi.fn(), resume: vi.fn(), restore: 
 vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props: { width: number; height: number; onGlobeReady: () => void }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useImperativeHandle(ref, () => ({
-    renderer: () => ({ domElement: canvas.current, forceContextRestore: lifecycle.restore }),
+    renderer: () => ({ domElement: canvas.current, forceContextRestore: lifecycle.restore, getContext: () => ({ getExtension: () => null }) }),
     pauseAnimation: lifecycle.pause, resumeAnimation: lifecycle.resume,
     lights: () => [], controls: () => ({}),
   }));
