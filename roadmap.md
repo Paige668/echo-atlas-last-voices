@@ -1,4 +1,10 @@
 # Build 05A.2
+# Opening → Kauaʻi automatic preview
+- [x] Natural journey completion signals natural=true (Skip/Escape/recovery signal false); AtlasHome increments a one-shot autoPreviewNonce only on natural completion; Replay resets it.
+- [x] EarthGlobe waits for the Kauaʻi marker to be visible (rAF poll, 4s cap), then reuses the existing marker preview show(); remaining 14 markers keep their background reveal. Dismissal: Escape, pointer down outside the card, marker/card click into the Encounter, or leaving Exploring. Never re-fires on rerenders; closing the Encounter does not reopen it.
+- [x] Narrow-viewport edge guard: --ea-preview-shift-x/y clamp (edgeClampShift, 8px margin) keeps the whole card on screen on all preview placements.
+- [x] Verified live: desktop 1440×900, mobile 390×844, tablet 1058×640 dpr=2 — auto preview appears after natural completion, fully inside viewport; Skip and Explore-without-sound show none; Replay+natural shows it again; Escape dismisses; card click opens the Encounter; closing it does not reopen the preview; no page errors. 63 tests pass, build OK.
+
 # B04 follow-up · Tablet Landing only
 - [x] Separate tablet Landing text and Earth: measured stacked area at 768–899px, disjoint right canvas at 900–1199px; desktop/mobile and shared camera unchanged, Opening explicitly excluded.
 - [x] Screenshot and projected-sphere clearance verified at 768×800, 820×820, 834×640, 900×800, 1024×768 and 1100×800; live resize through mobile/tablet/desktop remains clear. Fresh-entry desktop/mobile bounds match baseline; Exploring 15 markers and Opening/Skip verified without page errors. All 51 tests and automatic build pass; physical tablet acceptance remains manual.
