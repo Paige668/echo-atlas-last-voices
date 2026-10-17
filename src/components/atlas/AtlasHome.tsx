@@ -4,7 +4,7 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, BookOpen, ChevronRight, MapPin, Move, Play } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader, READER_RECORDS } from "./ArchiveReader";
 import { ChapterSwitcher } from "./ChapterSwitcher";
 import { LivingVoices } from "./LivingVoices";
@@ -85,14 +85,14 @@ export function AtlasHome() {
     setPeek(true);
     setFocusReq({ species: { id: r.id, anchor: r.anchor }, id: ++focusSequence.current, source: "archive-peek" });
   }, []);
-  const backToArchive = useCallback(() => setPeek(false), []);
+  const backToArchive = useCallback(() => { setPeek(false); setFocusReq(null); }, []);
   useEffect(() => {
     if (!peek) return;
     peekBack.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setPeek(false); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); backToArchive(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [peek]);
+  }, [peek, backToArchive]);
   const close = useCallback(() => {
     if (!readerReturn.current) setReaderIndex(null);
     readerReturn.current = false;
@@ -230,6 +230,7 @@ export function AtlasHome() {
               showMarkers={exploring}
               openingMarkerReveal={openingMarkerReveal}
               autoPreviewNonce={autoPreview}
+              archivePreviewRequestId={peek && !selected && !openingVisible ? focusReq?.id ?? null : null}
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
@@ -377,15 +378,9 @@ export function AtlasHome() {
         if (!rec) return null;
         const n = (v: number) => String(v).padStart(2, "0");
         return (
-          <div className="ea-peek" role="region" aria-label={`${rec.commonName} on the globe`}>
-            <p className="ea-peek-kicker">Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}</p>
-            <h2 className="ea-peek-name">{rec.commonName}</h2>
-            <p className="ea-peek-loc"><MapPin aria-hidden="true" />{rec.region}</p>
-            <p className="ea-peek-note">Representative historical location, not the full habitat range.</p>
-            <button ref={peekBack} type="button" className="ea-peek-back" onClick={backToArchive}>
+            <Button variant="ghost" ref={peekBack} className="ea-peek-back" onClick={backToArchive} title="Return to the same archive record">
               <ArrowLeft aria-hidden="true" /> Back to Archive · {n(readerIndex + 1)} / {n(READER_RECORDS.length)}
-            </button>
-          </div>
+            </Button>
         );
       })()}
 

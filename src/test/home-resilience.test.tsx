@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 
-const camera = vi.hoisted(() => ({ props: {} as { defaultViewId?: number; featuredHoverId?: string | null; focus?: { id: number; species: { id: string }; source?: string } | null } }));
+const camera = vi.hoisted(() => ({ props: {} as { archivePreviewRequestId?: number | null; defaultViewId?: number; featuredHoverId?: string | null; focus?: { id: number; species: { id: string }; source?: string } | null } }));
 vi.mock("@/components/atlas/EarthGlobe", () => ({ default: (props: typeof camera.props) => { camera.props = props; return <div data-testid="delayed-earth" />; } }));
 
 beforeEach(() => {
@@ -12,6 +12,26 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe("B01 homepage access", () => {
+  it("Archive Peek preserves all 15 record indices and cancels preview requests on button or Escape return", async () => {
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    fireEvent.click(screen.getByRole("button", { name: "Browse Archive" }));
+    for (let i = 0; i < 15; i++) {
+      fireEvent.click(screen.getByRole("button", { name: "View on Globe" }));
+      expect(camera.props.focus?.source).toBe("archive-peek");
+      expect(camera.props.archivePreviewRequestId).toBe(camera.props.focus?.id);
+      expect(camera.props.defaultViewId).toBe(1);
+      const back = screen.getByRole("button", { name: `Back to Archive · ${String(i + 1).padStart(2, "0")} / 15` });
+      if (i % 2) fireEvent.keyDown(window, { key: "Escape" });
+      else fireEvent.click(back);
+      expect(camera.props.archivePreviewRequestId).toBeNull();
+      expect(camera.props.focus).toBeNull();
+      expect(document.querySelector(".ea-reader-progress")?.textContent).toBe(`${String(i + 1).padStart(2, "0")} / 15`);
+      if (i < 14) fireEvent.click(screen.getByRole("button", { name: "Next record" }));
+    }
+  });
   it("rapid mouse hover selects the latest species through the existing focus channel; leaving never resets it", async () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
     localStorage.setItem("ea_opening_seen", "true");

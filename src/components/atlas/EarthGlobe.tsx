@@ -19,6 +19,8 @@ type Props = {
   openingMarkerReveal?: number | null;
   /** >0 requests a one-shot automatic Kauaʻi preview after a natural Opening. */
   autoPreviewNonce?: number;
+  /** One-shot Archive Peek request; null cancels/hides its automatic preview. */
+  archivePreviewRequestId?: number | null;
   /** Explicit camera request; `id` changes on every user selection. */
   focus: { species: { id: string; anchor: { lat: number; lng: number } }; id: number; source?: "featured-hover" | "archive-peek" } | null;
   featuredHoverId?: string | null;
@@ -90,7 +92,7 @@ function placeCard(el: HTMLElement, btn: HTMLElement) {
     }
   }
 }
-function traceElement(t: ArchiveTrace) {
+function traceElement(t: ArchiveTrace, register: (preview: { show: () => void; hide: () => void }) => void) {
   const el = document.createElement("div");
   el.className = "ea-trace";
   const cardId = `ea-trace-${t.id}`;
@@ -188,6 +190,7 @@ function traceElement(t: ArchiveTrace) {
       hide();
     }
   });
+  register({ show, hide });
   return el;
 }
 
@@ -196,6 +199,7 @@ export default function EarthGlobe({
   showMarkers,
   openingMarkerReveal = null,
   autoPreviewNonce = 0,
+  archivePreviewRequestId = null,
   focus,
   defaultViewId = 0,
   selectedId,
@@ -394,6 +398,82 @@ export default function EarthGlobe({
     };
   }, [autoPreviewNonce, globeReady, showMarkers]);
 
+  // Archive Peek uses the same preview closures, only after the existing POV
+  // flight actually reaches its target. Dismissal consumes this request; no
+  // timer, resize, or marker visibility change can reopen it.
+  useEffect(() => {
+    if (archivePreviewRequestId === null || !globeReady || !showMarkers) return;
+    const request = liveFocus.current;
+    if (request?.source !== "archive-peek" || request.id !== archivePreviewRequestId) return;
+    let frame = 0;
+    let cancelled = false;
+    let shown = false;
+    const started = Date.now();
+    const id = request.species.id;
+    const dismiss = () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      if (hoverFlight.current && appliedFocusId.current === request.id) {
+        const g = ref.current;
+        if (g) g.pointOfView(g.pointOfView(), 0);
+        hoverFlight.current = false;
+      }
+      if (shown) {
+        markerPreview.current.get(id)?.hide();
+        const el = markerElements.current.get(id);
+        if (el === pinnedTrace) closePinned();
+        el?.removeAttribute("data-archive-preview");
+      }
+    };
+    const down = (event: Event) => {
+      const el = markerElements.current.get(id);
+      if (shown && event.target instanceof Node && el?.contains(event.target)) return;
+      dismiss();
+    };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") dismiss(); };
+    const controls = ref.current?.controls();
+    const check = () => {
+      if (cancelled || shown || cancelledHoverId.current === request.id) return;
+      const g = ref.current;
+      const el = markerElements.current.get(id);
+      const pov = g?.pointOfView();
+      const lngDelta = pov ? Math.abs(((pov.lng - request.species.anchor.lng + 540) % 360) - 180) : Infinity;
+      const rect = el?.querySelector("button")?.getBoundingClientRect();
+      if (appliedFocusId.current === request.id && pov && Math.abs(pov.lat - (request.species.anchor.lat - 4)) < 0.05 && lngDelta < 0.05 && el && el.style.opacity !== "0" && rect && rect.width > 0) {
+        shown = true;
+        hoverFlight.current = false;
+        clearPendingHides();
+        markerPreview.current.forEach((preview) => preview.hide());
+        closePinned();
+        el.dataset["archivePreview"] = "on";
+        markerPreview.current.get(id)?.show();
+        const card = el.querySelector<HTMLElement>(".ea-preview, .ea-trace-card");
+        if (card && el.classList.contains("ea-trace")) {
+          card.style.setProperty("--ea-preview-shift-x", "0px");
+          card.style.setProperty("--ea-preview-shift-y", "0px");
+          frame = window.requestAnimationFrame(() => {
+            if (cancelled) return;
+            const b = card.getBoundingClientRect();
+            card.style.setProperty("--ea-preview-shift-x", `${edgeClampShift(b.left, b.right, window.innerWidth)}px`);
+            card.style.setProperty("--ea-preview-shift-y", `${edgeClampShift(b.top, b.bottom, window.innerHeight)}px`);
+          });
+        }
+        return;
+      }
+      if (Date.now() - started < 6000) frame = window.requestAnimationFrame(check);
+    };
+    document.addEventListener("pointerdown", down, true);
+    document.addEventListener("keydown", key, true);
+    controls?.addEventListener("start", dismiss);
+    frame = window.requestAnimationFrame(check);
+    return () => {
+      dismiss();
+      document.removeEventListener("pointerdown", down, true);
+      document.removeEventListener("keydown", key, true);
+      controls?.removeEventListener("start", dismiss);
+    };
+  }, [archivePreviewRequestId, globeReady, showMarkers]);
+
   // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
     const g = ref.current;
@@ -465,7 +545,7 @@ export default function EarthGlobe({
               markerElements.current.set(id, el);
               return el;
             };
-            if ((d as ArchiveTrace).kind === "archive-record") return decorate(traceElement(d as ArchiveTrace));
+            if ((d as ArchiveTrace).kind === "archive-record") return decorate(traceElement(d as ArchiveTrace, (preview) => markerPreview.current.set((d as ArchiveTrace).id, preview)));
             const s = d as Species;
             const el = document.createElement("div");
             el.className = "ea-marker";
