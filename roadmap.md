@@ -1,6 +1,6 @@
 # Earth · natural illumination refinement
-- [ ] Replace the stronger-blue presentation with surface light wrap, a clearer soft atmospheric rim and refined relief; preserve background/layout and globe lifecycle.
-- [ ] Browser-check desktop/mobile rendering and run regression tests.
+- [x] Replaced stronger-blue CSS grading with view-dependent surface light wrap, a thin softly fading optical shell and lower bump relief; background/layout, NASA texture and globe lifecycle preserved. No unverified cloud asset added.
+- [x] Browser-verified desktop/mobile Landing/Exploring and rotation with one renderer and all 15 markers; no page errors. All 107 tests passed, final material/lifecycle tests passed after rim polish, automatic production build OK.
 - [x] Lift existing ambient fill only (1.08π→1.55π); preserve background, halo, texture, directional highlights and all camera/marker behavior.
 - [x] Browser-verified desktop/mobile Exploring and rotation with one canvas, all 15 markers and no page errors; matched ocean sample lifted from RGB (0,33,78) to (1,42,94). All 105 tests pass and automatic production build reports OK.
 
