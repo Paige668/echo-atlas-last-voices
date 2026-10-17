@@ -4,7 +4,7 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight, Home, Move } from "lucide-react";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -298,6 +298,7 @@ export function AtlasHome() {
             </button>
           </aside>
           <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
+            <Move className="ea-globe-hint-icon" aria-hidden="true" />
             Drag to rotate · Scroll or pinch to zoom
           </p>
         </>
