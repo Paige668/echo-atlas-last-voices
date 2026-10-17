@@ -1,3 +1,7 @@
+# Opening · Final targeted refinements
+- [ ] Reuse the approved homepage logo at the existing Opening footprint; update the two requested narrative lines.
+- [ ] Add the two-second flight slogan without changing journey timings; verify Opening, preview, Skip, Replay, relevant tests and automatic production build.
+
 # Archive · exhibition cards
 - [x] Refined and installed the horizontal bird-letter homepage logo and matching favicon; verified clear desktop/tablet/mobile headers, Exploring/return navigation, 20 regression tests and clean automatic build.
 - [x] Reduced the homepage header logo ~29% (desktop 210→150px, phone 156→112px) so it no longer competes with the headline; bird, lettering, colours and gold sound marks untouched; measured at 1280/1191/834/390, 73 tests pass, build OK.
