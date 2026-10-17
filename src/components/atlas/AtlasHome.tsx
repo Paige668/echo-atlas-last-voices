@@ -128,9 +128,10 @@ export function AtlasHome() {
     if (!el) return;
     const measure = () => {
       const mobile = window.innerWidth < 768;
+      const stackedTablet = !exploring && opening === "closed" && window.innerWidth >= 768 && window.innerWidth < 900;
       const top = !exploring && mobile ? message.current?.getBoundingClientRect().bottom : header.current?.getBoundingClientRect().bottom;
       const bottom = exploring ? helpers.current?.getBoundingClientRect().top : mobile ? cta.current?.getBoundingClientRect().top : undefined;
-      el.style.setProperty("--globe-top", `${exploring || mobile ? (top ?? 64) + 8 : 0}px`);
+      el.style.setProperty("--globe-top", `${stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : exploring || mobile ? (top ?? 64) + 8 : 0}px`);
       el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : Math.max(0, window.innerHeight - bottom + 12)}px`);
     };
     const observer = new ResizeObserver(measure);
@@ -138,11 +139,11 @@ export function AtlasHome() {
     window.addEventListener("resize", measure);
     measure();
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
-  }, [exploring]);
+  }, [exploring, opening]);
 
   return (
     <>
-    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-exploring={exploring || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
+    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`ea-globe-stage absolute inset-x-0 ${

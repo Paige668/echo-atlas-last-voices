@@ -1,4 +1,7 @@
 # Build 05A.2
+# B04 follow-up · Tablet Landing only
+- [x] Separate tablet Landing text and Earth: measured stacked area at 768–899px, disjoint right canvas at 900–1199px; desktop/mobile and shared camera unchanged, Opening explicitly excluded.
+- [x] Screenshot and projected-sphere clearance verified at 768×800, 820×820, 834×640, 900×800, 1024×768 and 1100×800; live resize through mobile/tablet/desktop remains clear. Fresh-entry desktop/mobile bounds match baseline; Exploring 15 markers and Opening/Skip verified without page errors. All 51 tests and automatic build pass; physical tablet acceptance remains manual.
 # B03 / B04 / B05 · Targeted camera and mobile usability
 - [x] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus. Camera requests retain monotonic identities across return and replay; live orbit and relative zoom survive resize.
 - [x] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly independently of media readiness; existing desktop composition and Featured navigation retained.
