@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
-import { hasSeenOpening, markOpeningSeen, OPENING_SEEN_KEY } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY, OPENING_VOICE_MS } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
