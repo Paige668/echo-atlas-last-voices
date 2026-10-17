@@ -1,4 +1,7 @@
 # Build 05A.2
+# B04 follow-up · Tablet Landing only
+- [ ] Separate tablet Landing text and Earth; preserve desktop/mobile, Exploring and Opening.
+- [ ] Verify requested tablet widths with sphere/text measurements, screenshots, resize and regression tests.
 # B03 / B04 / B05 · Targeted camera and mobile usability
 - [x] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus. Camera requests retain monotonic identities across return and replay; live orbit and relative zoom survive resize.
 - [x] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly independently of media readiness; existing desktop composition and Featured navigation retained.

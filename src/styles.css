@@ -156,6 +156,15 @@
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
 .ea-home-helpers { width: calc(100% - 2rem); }
 .ea-globe-wrap canvas { touch-action: none; }
+/* Landing only: the desktop 30% inset includes the text column on tablets.
+   Give the existing camera a disjoint canvas, without changing its fitting. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ea-home[data-tablet-landing] > .ea-globe-stage { left: 520px; right: 24px; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .ea-home[data-tablet-landing] > .ea-home-message { top: 116px; left: 48px; right: 48px; max-width: none; transform: none; }
+  .ea-home[data-tablet-landing] > .ea-globe-stage { left: 24px; right: 24px; bottom: 24px; }
+}
 @media (max-width: 767px) {
   .ea-home > header { gap: 12px; }
   .ea-home > header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; font-size: 10px; }
