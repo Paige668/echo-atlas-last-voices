@@ -1,3 +1,7 @@
+# Earth · unexpected gray-out repair
+- [x] Remove preview-triggered gray veil/desaturation and localize preview ownership; dismiss on mode/selection changes and unmount without rebuilding Earth.
+- [x] 109 tests pass; browser verified hover→Home→Exploring, natural Opening preview/Escape, Archive Peek/return, and mobile reduced motion with neutral canvas color/opacity and no page errors; automatic build OK.
+
 # Landing/Exploring · chrome label colors
 - [x] Applied the approved chrome palette: THE LAST VOICES #DBE5EC at weight 500 (letter-spacing kept), Replay Opening #C3D3DF at weight 400 with a matching quiet circled play border, Featured Stories #F5F3EF (600, gold rule unchanged), Browse Archive #F5F3EF bold 700 on a deepened dark navy pill with luminous gold icon and chevron.
 - [x] Recolored only the "Atlas" lettering pixels of the header/Opening logo to the headline gold #e2b65c (new asset echo-atlas-logo-light-v2.png), protecting the warm sound-line pixels so the bird emblem and its lines are untouched; verified by pixel diff and vision read.

@@ -9,8 +9,8 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep Encounter and its tokens/fonts isolated from Earth, with on-demand reading views.
-- Homepage and Opening reuse the same approved transparent logo asset, with independently scoped dimensions; its bird is the favicon and chapter branding stays isolated.
+- Isolate Encounter tokens/fonts from Earth; load reading views on demand.
+- Homepage/Opening share the approved logo with scoped sizes; its bird is the favicon; chapter branding stays isolated.
 - Keep reading-view return controls unobstructed; Back to exhibit restores species context; Encounter and selected species stay mounted.
 - Encounter closes only via round X or top-layer Escape; timeline drags use window-level pointer listeners; parallax uses local translations with reduced-motion opt-out.
 - Archival player integration needs official embed HTML plus reuse eligibility; otherwise show the original source link with approved evidence, never a guessed iframe URL.
@@ -34,5 +34,7 @@
 - Floating preview cards clamp into the viewport via --ea-preview-shift-x/y (edgeClampShift, 8px margin) applied after the side/vert transform.
 - Browse All 15 is an Exploring-only ArchiveReader overlay from SPECIES + ARCHIVE_TRACES, preserving index across Enter Story; featured highlights are reader-scoped, from existing region/image metadata — no shared-record or globe edits.
 - Archive Peek reuses the sequenced camera flight and marker preview registry for all records; one-shot preview waits for the live target pose and visibility, cancels on dismissal/manual input/return, and keeps an independent return control to preserve the reader index.
-- Archive Peek layout is scoped by the home peek attribute and measured stage reserves; let the existing globe resize handling fit the expanded canvas without adding a camera controller or remounting WebGL.
+- Scope Archive Peek layout by its home attribute and measured reserves; reuse globe resize fitting, never a new camera controller or WebGL remount.
 - Stale-module recovery (reload once per 10s window) lives in the root route head().scripts early guard, before the entry bundle; never move it inside the bundle, which can't see entry-import failures.
+
+- Scope previews to the retained globe; clear on mode/selection/unmount; decorate markers only to prevent stale gray-out.

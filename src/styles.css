@@ -785,15 +785,8 @@
 .ea-preview img { transition: filter .15s ease; }
 .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9) blur(3px); }
 .ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
-/* Stage 6A · Unified soft scene fade. Tune via these variables. */
+/* Preview focus decorates markers only; preserve the approved Earth grade. */
 .ea-globe-wrap {
-  --focus-tone: oklch(0.78 0.025 240);      /* pale muted blue-gray */
-  --focus-veil: .42;                        /* page-background veil strength */
-  --focus-earth-saturate: .4;
-  --focus-earth-contrast: .7;
-  --focus-earth-brightness: 1.12;
-  --focus-earth-opacity: .78;
-  --focus-marker-opacity: .3;
   --focus-in: .38s; --focus-out: .28s;
   /* Reversible presentation grade shared by Landing and Exploring
      (set all three to 1 to return to the neutral texture). */
@@ -801,12 +794,8 @@
   --earth-contrast: 1;
   --earth-brightness: 1;
 }
-.ea-globe-wrap::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 50%, var(--focus-tone), color-mix(in oklab, var(--focus-tone) 70%, transparent)); opacity: 0; transition: opacity var(--focus-out) ease; }
 .ea-globe-wrap > div { position: relative; z-index: 1; }
 .ea-globe-wrap canvas { filter: saturate(var(--earth-saturate)) contrast(var(--earth-contrast)) brightness(var(--earth-brightness)); transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
-.ea-globe-wrap[data-focus="on"]::before { opacity: var(--focus-veil); transition: opacity var(--focus-in) ease; }
-.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(calc(var(--focus-earth-saturate) * var(--earth-saturate))) contrast(calc(var(--focus-earth-contrast) * var(--earth-contrast))) brightness(calc(var(--focus-earth-brightness) * var(--earth-brightness))); opacity: var(--focus-earth-opacity); transition: filter var(--focus-in) ease, opacity var(--focus-in) ease; }
-.ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: var(--focus-marker-opacity) !important; }
 .ea-marker[data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="below"] .ea-preview { transform: translate(30px, 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="below"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
@@ -843,7 +832,6 @@
 .ea-trace-sci { font-size: 10.5px; font-style: italic; color: var(--muted-foreground); }
 .ea-trace-region { font-size: 10.5px; color: var(--muted-foreground); }
 .ea-trace-line { font-size: 10.5px; color: color-mix(in oklab, var(--gold) 70%, var(--muted-foreground)); }
-.ea-globe-wrap[data-focus="on"] .ea-trace { opacity: var(--focus-marker-opacity) !important; }
 @media (prefers-reduced-motion: reduce) { .ea-trace-card, .ea-trace[data-preview="on"] .ea-trace-card, .ea-trace[data-pinned="on"] .ea-trace-card { transition: none; } }
 
 /* Stage 6B.2 · trace awakening + image reveal (no scene fade) */
