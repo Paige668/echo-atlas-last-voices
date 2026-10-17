@@ -267,7 +267,7 @@ export function AtlasHome() {
         <section ref={message} className="ea-home-message relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
           <div className="animate-fade-up">
           <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
-            Where lost voices still echo.
+            Where lost voices still <span className="ea-home-echo">echo</span>.
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
             An interactive memorial atlas of extinct species, tracing lost lives
