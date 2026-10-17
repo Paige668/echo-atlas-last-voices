@@ -21,3 +21,4 @@
 - During Opening's journey, expose only the existing museum underlay background and globe beneath its fading veil, keeping homepage chrome inert and hidden until completion; this prevents a hard background switch without changing Stage 6 styling.
 - Decorate existing globe HTML markers through an optional Opening reveal count and inert/visibility gating, leaving hemisphere visibility and normal marker handlers owned by the globe; this isolates the cinematic sequence without extra objects or WebGL rebuilds.
 - Coordinate the Opening journey overlay with the existing explicit camera focus and marker DOM bounds, with an approximate CSS endpoint and timer-based completion; this keeps the lightweight bird handoff recoverable when animation events fail.
+- Derive Opening bird, marker handoff and completion timing from the phase constants and pass total animation durations to scoped CSS variables; this prevents CSS playback and marker timers drifting apart.
