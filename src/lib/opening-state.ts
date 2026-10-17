@@ -1,9 +1,13 @@
 export const OPENING_SEEN_KEY = "ea_opening_seen";
 // Silence scene: 1.6s text rise + ~1.5s fully readable hold before the fade.
 export const OPENING_SILENCE_MS = 3100;
-// Revelation scene: 1.6s text rise + ~1.8s readable hold — it carries more
-// information and must not flash by.
-export const OPENING_REVELATION_MS = 3400;
+// Revelation scene: the heading rises over 1.6s, but the credits block
+// (.ea-opening-beat-late) rises 0.85s later over 1.6s — so the last line and
+// every credit is fully visible only at 2450ms after the scene begins.
+export const OPENING_REVELATION_VISIBLE_MS = 2450;
+// The revelation carries more information and must not flash by: it holds for
+// 2.5s of fully readable time measured from that moment, then exits.
+export const OPENING_REVELATION_MS = OPENING_REVELATION_VISIBLE_MS + 2500;
 // Preserve the former user-controlled Voice title's rise + readable hold.
 export const OPENING_VOICE_MS = 3100;
 export const OPENING_BIRD_MS = 2400;
