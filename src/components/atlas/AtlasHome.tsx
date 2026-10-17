@@ -25,7 +25,8 @@ export function AtlasHome() {
   const home = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
   const message = useRef<HTMLElement>(null);
-  const helpers = useRef<HTMLDivElement>(null);
+  const helpers = useRef<HTMLElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
   const cta = useRef<HTMLDivElement>(null);
   const journeyStarted = useRef(false);
   const [defaultViewId, setDefaultViewId] = useState(0);
@@ -142,7 +143,11 @@ export function AtlasHome() {
       const stackedTablet = tabletLanding && (w < 900 || h >= w);
       el.toggleAttribute("data-tablet-stack", stackedTablet);
       const top = !exploring && mobile ? message.current?.getBoundingClientRect().bottom : header.current?.getBoundingClientRect().bottom;
-      const bottom = exploring ? helpers.current?.getBoundingClientRect().top : mobile ? cta.current?.getBoundingClientRect().top : undefined;
+      // Exploring: wide layouts reserve only the bottom hint (the stories
+      // list sits on the left); narrow layouts stack the list at the bottom.
+      const bottom = exploring
+        ? (w < 900 ? helpers.current?.getBoundingClientRect().top : hint.current?.getBoundingClientRect().top)
+        : mobile ? cta.current?.getBoundingClientRect().top : undefined;
       el.style.setProperty("--globe-top", `${stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : exploring || mobile ? (top ?? 64) + 8 : 0}px`);
       el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : Math.max(0, h - bottom + 12)}px`);
       const msgRight = message.current?.getBoundingClientRect().right;
