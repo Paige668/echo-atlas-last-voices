@@ -14,8 +14,10 @@ export function OpeningExperience({
   onExitToLanding,
   onMarkerReveal,
 }: {
-  /** Completes the handoff after the final crossfade, or on skip. */
-  onComplete: () => void;
+  /** Completes the handoff after the final crossfade, or on skip.
+   * `natural` is true only for uninterrupted journey completion — never for
+   * Skip, Escape, or recovery — so only natural endings may auto-preview. */
+  onComplete: (natural: boolean) => void;
   /** Fires when the overlay should start fading out. */
   onFading: () => void;
   /** "Explore without sound": leave the Opening immediately for the normal landing homepage. */
@@ -29,7 +31,7 @@ export function OpeningExperience({
   function finish() {
     if (completed.current) return;
     completed.current = true;
-    onComplete();
+    onComplete(false);
   }
 
   useEffect(() => {
@@ -87,7 +89,7 @@ export function OpeningExperience({
       if (completed.current || (!reduced && Date.now() - start < OPENING_JOURNEY_MS)) return;
       reveal();
       completed.current = true;
-      onComplete();
+      onComplete(true);
     };
     const timer = window.setTimeout(complete, reduced ? 0 : OPENING_JOURNEY_MS);
     const removeResume = onOpeningResume(complete);
