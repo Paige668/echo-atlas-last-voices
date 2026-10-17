@@ -4,7 +4,7 @@ import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
 import { hasSeenOpening, markOpeningSeen, OPENING_SEEN_KEY } from "@/lib/opening-state";
 
-afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 function renderOpening() {
   const complete = vi.fn();
@@ -37,6 +37,21 @@ describe("Opening visit rules", () => {
 });
 
 describe("Opening progression rules", () => {
+  it("reduced motion preserves narrative beats but reveals all markers immediately at handoff", () => {
+    vi.useFakeTimers();
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+    const complete = vi.fn();
+    const reveal = vi.fn();
+    render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3100));
+    expect(complete).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(3400));
+    expect(reveal).toHaveBeenCalledWith(15);
+    act(() => vi.advanceTimersByTime(1));
+    expect(complete).toHaveBeenCalledTimes(1);
+  });
   it("invitation waits indefinitely for a user choice", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();

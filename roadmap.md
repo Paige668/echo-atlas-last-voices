@@ -1,8 +1,8 @@
 # Build 05A.2
 # Stage 7C · Final Opening
-- [ ] Finalize automatic silent story while preserving approved title motion and timings.
-- [ ] Add isolated bird-to-Kauaʻi crossfade and canonical existing-marker reveal with skip/replay/failure cleanup.
-- [ ] Verify navigation, marker gating, mobile and reduced motion; run focused tests and inspect automatic production-build results.
+- [x] Finalize automatic silent story while preserving approved title motion and silence/revelation timings; Begin the Story replaces Listen and the Voice title holds for 3100ms without a simulated player or Continue.
+- [x] Add original SVG bird-to-Kauaʻi crossfade and canonical existing-marker reveal (2400ms bird, 500ms Kauaʻi pause, 200ms subsequent markers; 5900ms handoff). Existing marker elements use optional inert/visibility gating, stable factory and preserved hemisphere rules; skip/replay/unmount clean up.
+- [x] Verify desktop 1058×640, touch-emulated 390×844, reduced-motion completion, Skip/Replay/direct landing and encounter return with no page errors; focused tests and automatic production build pass. Software WebGL/screenshot stalls can delay or batch animation frames; physical-device pacing and exact visual handoff still need user review. Existing mobile Earth framing retained, not redesigned.
 # Opening Visual Refinement · Version A
 - [x] Rajdhani Light (300) on cinematic Opening statements only; Dark Ocean Horizon background replaces the concentric ripple motif; Voice scene keeps a single glowing wave line (rings removed); scene order, first-visit, Replay/Skip, Earth crossfade unchanged. 18 tests pass, build OK, browser-verified invitation/voice/earth handoff with no page errors.
 - [x] Typography hierarchy: Rajdhani Light kept for the large cinematic statements only; all smaller Opening UI text (Skip, Listen, Explore without sound, Continue, Voice note, source credits) back to readable Manrope; serif wordmark unchanged. "No other voice answered." hold shortened to 1.6s rise + ~2.0s readable (OPENING_SILENCE_MS 3600). Horizon strengthened to five visible misty bands with darker near-water silhouettes; glow now secondary. 18 tests pass, build OK, browser-verified with no page errors.
