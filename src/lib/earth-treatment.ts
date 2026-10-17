@@ -14,7 +14,7 @@ const shared = {
   eaShadowFill: { value: 0 }, eaLimbAmount: { value: 0.32 }, eaShellGain: { value: 1 }, eaDawn: { value: new Vector3(1, 1, 1) },
   eaDawnAmount: { value: 0 }, eaDesat: { value: 0 },
 };
-let current: EarthStyleId = "luminous";
+let current: EarthStyleId = "indigo";
 const listeners = new Set<(s: EarthStyle) => void>();
 export function getEarthStyle(): EarthStyle { return EARTH_STYLES.find((s) => s.id === current)!; }
 export function setEarthStyle(id: EarthStyleId): void {
@@ -26,7 +26,7 @@ export function setEarthStyle(id: EarthStyleId): void {
   listeners.forEach((l) => l(s));
 }
 export function onEarthStyle(l: (s: EarthStyle) => void): () => void { listeners.add(l); return () => { listeners.delete(l); }; }
-setEarthStyle("luminous");
+setEarthStyle("indigo");
 
 /** Refine the library-owned material in place; never replace its texture or mesh. */
 export function applyEarthMaterial(material: unknown, rimColor: string): () => void {
