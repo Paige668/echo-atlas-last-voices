@@ -6,6 +6,8 @@ import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } 
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader } from "./ArchiveReader";
+import { ChapterSwitcher } from "./ChapterSwitcher";
+import { LivingVoices } from "./LivingVoices";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -39,6 +41,8 @@ export function AtlasHome() {
   const openingRef = useRef(opening);
   openingRef.current = opening;
   const [selected, setSelected] = useState<Species | null>(null);
+  const [living, setLiving] = useState(false);
+  const closeLiving = useCallback(() => setLiving(false), []);
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [texError, setTexError] = useState(false);
@@ -192,7 +196,7 @@ export function AtlasHome() {
 
   return (
     <>
-    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
+    <main ref={home} inert={openingVisible || living} aria-hidden={openingVisible || living ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`ea-globe-stage absolute inset-x-0 ${
@@ -241,7 +245,7 @@ export function AtlasHome() {
       <header ref={header} className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
         <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
         <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          <span>The Last Voices</span>
+          <ChapterSwitcher onLivingVoices={() => setLiving(true)} />
           <span className="ea-header-divider" aria-hidden="true" />
           <button
             onClick={replayOpening}
@@ -352,6 +356,7 @@ export function AtlasHome() {
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>
+    {living && <LivingVoices onReturn={closeLiving} />}
     {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={handleMarkerReveal} />}
     </>
   );
