@@ -8,8 +8,9 @@ import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
-import { globeAtmosphereAltitude, globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
+import { globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
+import { addEarthRim, applyEarthMaterial, refineEarthAtmosphere } from "@/lib/earth-treatment";
 import type { PerspectiveCamera } from "three";
 
 type Props = {
@@ -232,7 +233,7 @@ export default function EarthGlobe({
   // Exploring carries a fuller, more luminous Earth; the approved landing and
   // Opening framing stay exactly as tuned.
   const fitMode: GlobeFitMode = showMarkers ? "exploring" : "landing";
-  const atmosphereColor = "#c9e6ff";
+  const [atmosphereColor, setAtmosphereColor] = useState("#c9e6ff");
   useEffect(() => {
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
@@ -263,16 +264,32 @@ export default function EarthGlobe({
     return () => controls.removeEventListener("start", interrupt);
   }, [globeReady]);
 
-  // More even natural fill reveals deep ocean and shaded land detail while
-  // retaining the existing directional highlights, material and atmosphere.
-  // Original accepted fill: Math.PI * 1.08; no light or renderer is recreated.
+  // Refine the existing surface and shell, not the texture's blue channel.
   useEffect(() => {
     const g = ref.current;
     if (!globeReady || !g) return;
+    const color = getComputedStyle(wrap.current ?? document.documentElement).getPropertyValue('--earth-rim-light').trim() || atmosphereColor;
+    setAtmosphereColor(color);
     for (const light of g.lights()) {
       if (light.type === "AmbientLight") light.intensity = Math.PI * 1.55;
     }
+    const restorers: (() => void)[] = [];
+    g.scene?.().traverse((object) => {
+      if ('material' in object) restorers.push(applyEarthMaterial(object.material, color));
+    });
+    const scene = g.scene?.();
+    if (scene) restorers.push(addEarthRim(scene, color));
+    return () => restorers.forEach((restore) => restore());
   }, [globeReady]);
+
+  useEffect(() => {
+    if (!globeReady) return;
+    const frame = requestAnimationFrame(() => {
+      const scene = ref.current?.scene?.();
+      if (scene) refineEarthAtmosphere(scene);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [globeReady, atmosphereColor]);
 
   useEffect(() => {
     const img = new Image();
@@ -690,7 +707,7 @@ export default function EarthGlobe({
           bumpImageUrl={texOk ? BUMP : null}
           showAtmosphere
           atmosphereColor={atmosphereColor}
-          atmosphereAltitude={globeAtmosphereAltitude(fitMode)}
+          atmosphereAltitude={0.075}
           showGraticules={false}
           onGlobeReady={() => {
             setGlobeReady(true);
