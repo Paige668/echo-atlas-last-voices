@@ -855,41 +855,48 @@
 
 /* Chapter switcher (header) */
 .ea-chapter { position: relative; }
-.ea-chapter-trigger { display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: inherit; color: inherit; }
+.ea-chapter-trigger { display: flex; align-items: center; gap: 7px; text-transform: uppercase; letter-spacing: inherit; color: inherit; position: relative; padding-bottom: 3px; }
 .ea-chapter-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
-.ea-chapter-chevron { width: 13px; height: 13px; transition: transform .25s ease; }
+/* Expandable affordance: fine underline + soft hover glow beneath the label. */
+.ea-chapter-trigger::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: color-mix(in oklab, var(--homepage-ink) 30%, transparent); opacity: .45; transition: opacity .22s ease; }
+.ea-chapter:hover .ea-chapter-trigger::after, .ea-chapter[data-open] .ea-chapter-trigger::after { opacity: 1; }
+.ea-chapter-trigger:hover, .ea-chapter[data-open] .ea-chapter-trigger { text-shadow: 0 0 12px color-mix(in oklab, var(--homepage-accent-gold) 45%, transparent); }
+.ea-chapter-chevron-chip { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 999px; background: color-mix(in oklab, var(--homepage-ink) 9%, transparent); transition: background .25s ease, box-shadow .25s ease; }
+.ea-chapter:hover .ea-chapter-chevron-chip, .ea-chapter[data-open] .ea-chapter-chevron-chip { background: color-mix(in oklab, var(--homepage-ink) 16%, transparent); box-shadow: 0 0 10px color-mix(in oklab, var(--homepage-accent-gold) 40%, transparent); }
+.ea-chapter-chevron { width: 12px; height: 12px; transition: transform .25s ease; }
 .ea-chapter[data-open] .ea-chapter-chevron { transform: rotate(180deg); }
-.ea-chapter-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; width: 270px; padding: 6px; border-radius: 14px;
-  background: color-mix(in oklab, var(--homepage-card, oklch(0.97 0.01 240)) 92%, transparent); backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in oklab, var(--homepage-ink) 14%, transparent); box-shadow: 0 18px 36px -22px oklch(0.25 0.05 248 / .55);
+.ea-chapter-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: 270px; padding: 6px; border-radius: 14px;
+  background: color-mix(in oklab, var(--living-sage-frost) 80%, transparent); backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid color-mix(in oklab, var(--living-green) 22%, transparent); box-shadow: 0 18px 36px -20px oklch(0.32 0.04 155 / .45);
   text-transform: none; letter-spacing: 0; opacity: 0; transform: translateY(-8px); clip-path: inset(0 0 100% 0 round 14px); pointer-events: none;
   transition: opacity .26s ease, transform .26s ease, clip-path .26s ease; }
 .ea-chapter[data-open] .ea-chapter-menu { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 14px); pointer-events: auto; }
-.ea-chapter-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; text-align: left; color: var(--homepage-ink); }
+.ea-chapter-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; text-align: left; color: var(--homepage-ink); }
 .ea-chapter-item + .ea-chapter-item { margin-top: 2px; }
-.ea-chapter-item:hover, .ea-chapter-item:focus-visible { background: color-mix(in oklab, var(--homepage-ink) 7%, transparent); outline: none; }
-.ea-chapter-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--homepage-gold-deep); }
+.ea-chapter-item:hover, .ea-chapter-item:focus-visible { background: color-mix(in oklab, var(--living-green) 10%, transparent); outline: none; }
+.ea-chapter-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--living-green); }
 .ea-chapter-text { display: flex; flex-direction: column; flex: 1; }
 .ea-chapter-name { font-size: 14px; font-weight: 600; }
 .ea-chapter-sub { font-size: 12px; color: var(--homepage-muted-ink); }
-.ea-chapter-badge { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: var(--homepage-gold-deep); border: 1px solid color-mix(in oklab, var(--homepage-gold-deep) 45%, transparent); }
+.ea-chapter-badge { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: var(--living-green); border: 1px solid color-mix(in oklab, var(--living-green) 45%, transparent); }
 @media (max-width: 767px) { .ea-chapter-menu { width: min(270px, calc(100vw - 32px)); } }
 @media (prefers-reduced-motion: reduce) { .ea-chapter-menu, .ea-chapter-chevron { transition: none; } }
 
-/* Living Voices preview */
+/* Living Voices preview — soft misty sage gradient, hopeful and calm. */
 .ea-living { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
-  background: radial-gradient(ellipse at 50% 30%, oklch(0.30 0.06 250), oklch(0.17 0.045 255) 70%); color: oklch(0.95 0.015 85);
+  background: radial-gradient(ellipse 90% 70% at 50% 26%, oklch(0.91 0.045 140), oklch(0.80 0.055 148) 62%, oklch(0.72 0.06 150) 100%);
+  color: oklch(0.30 0.03 150);
   animation: ea-living-in .5s ease both; }
 @keyframes ea-living-in { from { opacity: 0; } to { opacity: 1; } }
 .ea-living-inner { max-width: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.ea-living-kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--homepage-accent-gold); }
-.ea-living-leaf { width: 30px; height: 30px; margin-top: 36px; color: var(--homepage-accent-gold); stroke-width: 1.25; }
-.ea-living-title { margin-top: 18px; font-family: var(--font-display, "Cormorant Garamond", serif); font-size: clamp(44px, 7vw, 76px); line-height: 1.05; }
-.ea-living-subtitle { margin-top: 14px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--homepage-accent-gold); }
-.ea-living-body { margin-top: 18px; max-width: 420px; font-size: 15px; line-height: 1.6; color: oklch(0.85 0.02 240); }
-.ea-living-inner::after { content: ""; order: 5; width: 48px; height: 1px; margin-top: 32px; background: var(--homepage-accent-gold); opacity: .6; }
+.ea-living-kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--living-green); }
+.ea-living-leaf { width: 30px; height: 30px; margin-top: 36px; color: var(--living-green); stroke-width: 1.25; filter: drop-shadow(0 0 10px color-mix(in oklab, var(--living-green) 35%, transparent)); }
+.ea-living-title { margin-top: 18px; font-family: var(--font-display, "Cormorant Garamond", serif); font-size: clamp(44px, 7vw, 76px); line-height: 1.05; color: oklch(0.26 0.035 150); }
+.ea-living-subtitle { margin-top: 14px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--living-green); }
+.ea-living-body { margin-top: 18px; max-width: 420px; font-size: 15px; line-height: 1.6; color: oklch(0.35 0.035 152); }
+.ea-living-inner::after { content: ""; order: 5; width: 48px; height: 1px; margin-top: 32px; background: var(--living-green); opacity: .7; }
 .ea-living-return { order: 6; margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 999px; font-size: 14px;
-  border: 1px solid oklch(0.95 0.015 85 / .3); transition: border-color .2s ease, color .2s ease; }
-.ea-living-return:hover, .ea-living-return:focus-visible { border-color: var(--homepage-accent-gold); color: var(--homepage-accent-gold); outline: none; }
+  border: 1px solid color-mix(in oklab, var(--living-green) 40%, transparent); color: oklch(0.32 0.04 150); transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.ea-living-return:hover, .ea-living-return:focus-visible { border-color: var(--living-green); color: oklch(0.30 0.07 150); background: color-mix(in oklab, var(--living-green) 10%, transparent); outline: none; }
 .ea-living-return-icon { width: 15px; height: 15px; }
 @media (prefers-reduced-motion: reduce) { .ea-living { animation: none; } }
