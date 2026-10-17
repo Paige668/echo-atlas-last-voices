@@ -246,8 +246,7 @@ export default function EarthGlobe({
     const renderer = globe.renderer();
     const canvas = renderer.domElement;
     // Acquire while healthy: getExtension can return null after context loss.
-    // Three caches this same extension for forceContextRestore.
-    renderer.getContext().getExtension("WEBGL_lose_context");
+    const recoveryExtension = renderer.getContext().getExtension("WEBGL_lose_context");
     let restoreTimer: ReturnType<typeof setTimeout> | undefined;
     const lost = (event: Event) => {
       event.preventDefault();
@@ -255,7 +254,7 @@ export default function EarthGlobe({
       onContextLostChange?.(true);
       // One recovery request per loss, never a renderer remount/retry loop.
       clearTimeout(restoreTimer);
-      restoreTimer = setTimeout(() => renderer.forceContextRestore(), 1000);
+      restoreTimer = setTimeout(() => recoveryExtension?.restoreContext(), 1000);
     };
     const restored = () => {
       clearTimeout(restoreTimer);
