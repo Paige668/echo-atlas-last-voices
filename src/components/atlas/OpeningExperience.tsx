@@ -5,8 +5,9 @@ import { OPENING_REVELATION_MS, OPENING_SILENCE_MS } from "@/lib/opening-state";
 import "./opening.css";
 
 // Voice playback is gated: no directly playable, rights-cleared asset exists.
-// This disclosure is not a silent Voice scene or a simulated player.
-type Stage = "invitation" | "audio-unavailable" | "silence" | "revelation";
+// The Voice scene is a visual interlude only — it never simulates playback,
+// never synthesizes sound, and never auto-advances on an estimated duration.
+type Stage = "invitation" | "voice" | "silence" | "revelation";
 const ARCHIVE_URL = "https://macaulaylibrary.org/asset/228099";
 
 export function OpeningExperience({
@@ -105,31 +106,46 @@ export function OpeningExperience({
         if (fading && e.target === root.current) finish();
       }}
     >
+      {/* Living atmosphere: layered currents, echo rings, central glow. Purely
+          decorative and continuous across every scene — it never resets. */}
+      <div className="ea-opening-atmosphere" aria-hidden="true">
+        <div className="ea-opening-currents" />
+        <div className="ea-opening-halo" />
+      </div>
+
       <div className="ea-opening-top">
         <span className="ea-opening-brand">Echo Atlas</span>
         <Button variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
       </div>
-      <section key={stage} className="ea-opening-content ea-opening-beat">
-        <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus>
+      <section key={stage} className="ea-opening-content">
+        <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus className="ea-opening-beat">
           {stage === "invitation" && "Some voices are never heard again."}
-          {stage === "audio-unavailable" && "Audio is not available here yet."}
+          {stage === "voice" && "A single voice, calling into the dark."}
           {stage === "silence" && "No other voice answered."}
           {stage === "revelation" && (silent ? "An archival song of the Kauaʻi ʻōʻō is preserved." : "This was the song of the Kauaʻi ʻōʻō.")}
         </h1>
         {stage === "invitation" && (
-          <div className="ea-opening-actions">
-            <Button className="ea-opening-primary" onClick={() => setStage("audio-unavailable")}><Headphones aria-hidden="true" />Listen</Button>
+          <div className="ea-opening-actions ea-opening-beat-late">
+            <Button className="ea-opening-primary" onClick={() => setStage("voice")}><Headphones aria-hidden="true" />Listen</Button>
             <Button variant="ghost" className="ea-opening-quiet" onClick={() => { setSilent(true); setStage("silence"); }}>Explore without sound</Button>
           </div>
         )}
-        {stage === "audio-unavailable" && (
-          <>
-            <p className="ea-opening-description">A directly playable archival recording with confirmed website playback rights is not yet available. No audio is playing.</p>
-            <Button variant="ghost" className="ea-opening-quiet" onClick={() => { setSilent(true); setStage("silence"); }}>Explore without sound</Button>
-          </>
+        {stage === "voice" && (
+          <div className="ea-opening-voice ea-opening-beat-late">
+            <div className="ea-opening-soundscape" aria-hidden="true">
+              <span className="ea-opening-ring" />
+              <span className="ea-opening-ring" />
+              <span className="ea-opening-ring" />
+              <span className="ea-opening-wave" />
+            </div>
+            <p className="ea-opening-description">
+              No authorized recording can play within this page yet — the song rests in the archive.
+            </p>
+            <Button className="ea-opening-primary" onClick={() => setStage("silence")}>Continue</Button>
+          </div>
         )}
         {stage === "revelation" && (
-          <>
+          <div className="ea-opening-beat-late ea-opening-revelation">
             <p className="ea-opening-extinct">The species is now extinct.</p>
             <div className="ea-opening-context">
               <p>Kauaʻi ʻōʻō <i>(Moho braccatus)</i></p>
@@ -140,7 +156,7 @@ export function OpeningExperience({
                 </a>
               </Button>
             </div>
-          </>
+          </div>
         )}
       </section>
     </div>
