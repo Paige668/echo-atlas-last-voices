@@ -122,10 +122,10 @@
     radial-gradient(ellipse 120% 90% at 20% 110%, oklch(0.42 0.06 242) 0%, transparent 60%),
     linear-gradient(180deg, oklch(0.36 0.06 244) 0%, oklch(0.31 0.058 246) 100%);
   --gradient-atmosphere: var(--gradient-atmosphere-dark);
-  --homepage-air: oklch(0.83 0.018 240 / 0.65);
-  --homepage-lower: oklch(0.70 0.025 242);
-  --homepage-top: oklch(0.76 0.022 244);
-  --homepage-bottom: oklch(0.72 0.024 246);
+  --homepage-air: oklch(0.91 0.032 233 / 0.88);
+  --homepage-lower: oklch(0.60 0.055 248);
+  --homepage-top: oklch(0.74 0.042 242);
+  --homepage-bottom: oklch(0.66 0.052 248);
   --homepage-ink: oklch(0.30 0.035 245);
   --homepage-muted-ink: oklch(0.40 0.035 245);
   /* Featured Stories contrast steps: dedicated, so the panel can be sharpened
@@ -147,8 +147,11 @@
   --homepage-card-shadow: 0 10px 26px -18px oklch(0.25 0.05 248 / 0.5);
   --homepage-card-shadow-hover: 0 16px 34px -20px oklch(0.25 0.05 248 / 0.62);
   --gradient-atmosphere-museum:
-    radial-gradient(ellipse 70% 60% at 62% 48%, var(--homepage-air) 0%, transparent 65%),
-    radial-gradient(ellipse 120% 90% at 20% 110%, var(--homepage-lower) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 50% at 62% 46%, var(--homepage-air) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 55% at -4% 108%, oklch(0.58 0.062 248) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 75% at 106% 110%, oklch(0.59 0.062 248) 0%, transparent 58%),
+    radial-gradient(ellipse 20% 95% at -12% 48%, oklch(0.60 0.060 248) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 108% -10%, oklch(0.62 0.050 245) 0%, transparent 60%),
     linear-gradient(180deg, var(--homepage-top) 0%, var(--homepage-bottom) 100%);
   --shadow-gold: 0 0 0 4px oklch(0.78 0.1 82 / 0.22), 0 0 18px oklch(0.78 0.1 82 / 0.55);
   --shadow-panel: 0 30px 80px -30px oklch(0.2 0.05 248 / 0.7);
@@ -176,6 +179,29 @@
    encounter and cinematic-focus tokens intentionally stay untouched. */
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
+/* Soft atmospheric bloom hugging the Earth: a pale blue-white light that
+   peaks just outside the sphere rim and diffuses outward. Purely decorative,
+   painted behind the canvas, no pointer interaction, no WebGL changes. The
+   square keeps the glow circular across every globe placement. */
+.ea-globe-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170%;
+  height: 170%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle closest-side at 50% 50%,
+    oklch(0.93 0.035 232 / 0) 34%,
+    oklch(0.93 0.035 232 / 0.28) 44%,
+    oklch(0.91 0.045 234 / 0.46) 52%,
+    oklch(0.86 0.055 237 / 0.24) 62%,
+    oklch(0.86 0.055 237 / 0) 78%
+  );
+}
 /* Exploring chrome: left-side vertical Featured Stories cards (wide layouts),
    archive entry control, and a centered inline Globe hint. */
 .ea-stories { left: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; width: 300px; }
