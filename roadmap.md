@@ -107,3 +107,7 @@
 # U05 · Remember page heading alignment
 - [x] Nudged only the small gold "Remember" heading 16px right by adding `padding-left: 16px` to the existing `.ea-encounter.view-remember .ea-reading-header h3` rule in `src/styles.css` (line 330); the grid cell, the Back to exhibit button, the flower artwork and the poetic text keep their exact positions, and font family/size/weight/color/letter-spacing and vertical position are unchanged.
 - [x] Measured +16.0px text shift with zero vertical and zero button/reading-space movement for Kauaʻi ʻōʻō, Thylacine and Lonesome George at 1440×900, 834×1112 and 390×844; header crops confirm no clipping, overlap or misalignment. All 66 tests pass, build OK. Pre-existing (untouched): the Discover/Remember navigation row stays visible at the left edge of the tablet/desktop reading view.
+
+# Living Voices chapter dropdown polish
+- [x] Removed the underline rule under THE LAST VOICES, dropped the leaf icon and the "A future chapter" line (panel now shows only Living Voices + COMING NEXT), shrank the panel to 183×39px anchored left-aligned under the 167px label area, and switched its fill to a semi-transparent pale blue-grey glass (blur 12px, thin ink border, soft shadow).
+- [x] Hover/click/keyboard reveal, Escape/outside close, Living Voices entry and return unchanged; verified desktop 1280×800 (left edges aligned at x=890), tablet 834×1112 and phone 390×844 (right-anchored under 768px so it cannot overflow); 73 tests pass, build OK.
