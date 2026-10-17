@@ -52,7 +52,7 @@ export function ChapterSwitcher({ onLivingVoices }: { onLivingVoices: () => void
       <div className="ea-chapter-menu" role="menu" aria-label="Chapters" inert={!open} onKeyDown={onMenuKey}>
         <button ref={(b) => { items.current[0] = b; }} role="menuitem" className="ea-chapter-item" onClick={() => { setOpen(false); onLivingVoices(); }}>
           <Leaf className="ea-chapter-icon" aria-hidden="true" />
-          <span className="ea-chapter-text"><span className="ea-chapter-name">Living Voices</span><span className="ea-chapter-sub">A future chapter</span></span>
+          <span className="ea-chapter-text"><span className="ea-chapter-name">Living Voices</span></span>
           <span className="ea-chapter-badge">Coming Next</span>
         </button>
       </div>
