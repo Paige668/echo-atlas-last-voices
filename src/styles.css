@@ -124,8 +124,8 @@
   --gradient-atmosphere: var(--gradient-atmosphere-dark);
   --homepage-air: oklch(0.91 0.032 233 / 0.88);
   --homepage-lower: oklch(0.60 0.055 248);
-  --homepage-top: oklch(0.72 0.045 242);
-  --homepage-bottom: oklch(0.63 0.055 248);
+  --homepage-top: oklch(0.70 0.048 243);
+  --homepage-bottom: oklch(0.62 0.058 248);
   --homepage-ink: oklch(0.30 0.035 245);
   --homepage-muted-ink: oklch(0.40 0.035 245);
   /* Featured Stories contrast steps: dedicated, so the panel can be sharpened
@@ -149,8 +149,8 @@
   --gradient-atmosphere-museum:
     radial-gradient(ellipse 56% 50% at 62% 46%, var(--homepage-air) 0%, transparent 66%),
     radial-gradient(ellipse 100% 90% at -4% 106%, oklch(0.58 0.060 248) 0%, transparent 64%),
-    radial-gradient(ellipse 95% 80% at 106% 108%, oklch(0.60 0.060 248) 0%, transparent 62%),
-    radial-gradient(ellipse 40% 90% at -8% 40%, oklch(0.62 0.055 247) 0%, transparent 70%),
+    radial-gradient(ellipse 95% 80% at 106% 108%, oklch(0.59 0.062 248) 0%, transparent 62%),
+    radial-gradient(ellipse 34% 100% at -10% 45%, oklch(0.59 0.060 248) 0%, transparent 72%),
     radial-gradient(ellipse 70% 55% at 108% -10%, oklch(0.62 0.050 245) 0%, transparent 60%),
     linear-gradient(180deg, var(--homepage-top) 0%, var(--homepage-bottom) 100%);
   --shadow-gold: 0 0 0 4px oklch(0.78 0.1 82 / 0.22), 0 0 18px oklch(0.78 0.1 82 / 0.55);
