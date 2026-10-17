@@ -9,6 +9,7 @@ import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.ass
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
 import { globeFitDistance, resizedGlobeDistance } from "@/lib/globe-camera";
+import { edgeClampShift } from "@/lib/card-clamp";
 import type { PerspectiveCamera } from "three";
 
 type Props = {
@@ -16,6 +17,8 @@ type Props = {
   showMarkers: boolean;
   /** Temporary Opening gate; null restores the unmodified visibility rules. */
   openingMarkerReveal?: number | null;
+  /** >0 requests a one-shot automatic Kauaʻi preview after a natural Opening. */
+  autoPreviewNonce?: number;
   /** Explicit camera request; `id` changes on every user selection. */
   focus: { species: Species; id: number } | null;
   defaultViewId?: number;
@@ -191,6 +194,7 @@ export default function EarthGlobe({
   species,
   showMarkers,
   openingMarkerReveal = null,
+  autoPreviewNonce = 0,
   focus,
   defaultViewId = 0,
   selectedId,
@@ -211,6 +215,8 @@ export default function EarthGlobe({
   const openingCount = useRef<number | null>(openingMarkerReveal);
   openingCount.current = openingMarkerReveal;
   const markerElements = useRef(new Map<string, HTMLElement>());
+  /** Programmatic access to each species marker's existing preview show/hide. */
+  const markerPreview = useRef(new Map<string, { show: () => void; hide: () => void }>());
   useEffect(() => {
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
