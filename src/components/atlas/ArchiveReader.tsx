@@ -192,9 +192,9 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
               </Button>
             )}
             {onViewOnGlobe && (
-              <button type="button" className="ea-reader-globe" onClick={() => onViewOnGlobe(r)}>
+              <Button variant="ghost" className="ea-reader-globe" onClick={() => onViewOnGlobe(r)}>
                 <MapPin aria-hidden="true" /> View on Globe
-              </button>
+              </Button>
             )}
             </div>
           </div>
