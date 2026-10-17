@@ -147,13 +147,17 @@
   --homepage-card-edge: oklch(0.30 0.035 245 / 0.24);
   --homepage-card-shadow: 0 10px 26px -18px oklch(0.25 0.05 248 / 0.5);
   --homepage-card-shadow-hover: 0 16px 34px -20px oklch(0.25 0.05 248 / 0.62);
+  /* Accepted "softened cinematic ocean" background (lighter Option C). */
   --gradient-atmosphere-museum:
-    radial-gradient(ellipse 56% 50% at 62% 46%, var(--homepage-air) 0%, transparent 66%),
-    radial-gradient(ellipse 60% 55% at -4% 108%, oklch(0.58 0.062 248) 0%, transparent 58%),
-    radial-gradient(ellipse 55% 75% at 106% 110%, oklch(0.59 0.062 248) 0%, transparent 58%),
-    radial-gradient(ellipse 20% 95% at -12% 48%, oklch(0.60 0.060 248) 0%, transparent 70%),
-    radial-gradient(ellipse 70% 55% at 108% -10%, oklch(0.62 0.050 245) 0%, transparent 60%),
-    linear-gradient(180deg, var(--homepage-top) 0%, var(--homepage-bottom) 100%);
+    radial-gradient(ellipse 56% 50% at 62% 46%, oklch(0.84 0.048 232 / 0.78) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 55% at -4% 108%, oklch(0.41 0.07 252) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 75% at 106% 110%, oklch(0.44 0.07 252) 0%, transparent 58%),
+    radial-gradient(ellipse 20% 95% at -12% 48%, oklch(0.39 0.07 252) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 108% -10%, oklch(0.53 0.064 246) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.58 0.066 244) 0%, oklch(0.47 0.07 250) 100%);
+  /* Light chrome ink for text sitting directly on the deeper background. */
+  --homepage-chrome-ink: oklch(0.97 0.008 235);
+  --homepage-chrome-muted: oklch(0.90 0.02 235);
   --shadow-gold: 0 0 0 4px oklch(0.78 0.1 82 / 0.22), 0 0 18px oklch(0.78 0.1 82 / 0.55);
   --shadow-panel: 0 30px 80px -30px oklch(0.2 0.05 248 / 0.7);
 }
@@ -241,7 +245,7 @@
 .ea-browse-archive:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-gold-deep); }
 .ea-browse-archive { position: relative; }
-.ea-browse-archive-tip { position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--homepage-muted-ink); }
+.ea-browse-archive-tip { color: var(--homepage-chrome-muted) !important; position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--homepage-muted-ink); }
 .ea-browse-archive:hover .ea-browse-archive-tip, .ea-browse-archive:focus-visible .ea-browse-archive-tip { opacity: 1; transform: none; }
 @media (hover: none) { .ea-browse-archive-tip { display: none; } }
 .ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-gold-deep); }
@@ -302,6 +306,11 @@
 .ea-stories .text-muted-foreground,
 .ea-globe-hint,
 .ea-home > p { color: var(--homepage-muted-ink); }
+/* Chrome placed directly on the background reads light; cards keep dark ink. */
+.ea-home > header, .ea-home > header .text-muted-foreground, .ea-home-message, .ea-stories-heading, .ea-back-home-link, .ea-back-home-link:hover { color: var(--homepage-chrome-ink); }
+.ea-home-message .text-muted-foreground, .ea-home > p { color: var(--homepage-chrome-muted); }
+.ea-home > header { --homepage-ink: var(--homepage-chrome-ink); }
+.ea-chapter-menu { color: var(--homepage-ink-strong); }
 /* Homepage headline: approved font 03 (DM Serif Display). Scoped to the
    homepage h1 only — Encounter/reader titles keep their own fonts. */
 .ea-home h1 { font-family: "DM Serif Display", Georgia, serif; }

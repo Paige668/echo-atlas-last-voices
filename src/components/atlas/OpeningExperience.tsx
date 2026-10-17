@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_SLOGAN_ENTER_MS, OPENING_SLOGAN_EXIT_START_MS, OPENING_SLOGAN_FADE_MS, openingMarkerCount, onOpeningResume } from "@/lib/opening-state";
-import echoAtlasLogo from "@/assets/echo-atlas-logo-refined-v3.png";
+import echoAtlasLogo from "@/assets/echo-atlas-logo-light.png";
 import "./opening.css";
 
 // External listening is optional; timed narrative beats never represent playback.
