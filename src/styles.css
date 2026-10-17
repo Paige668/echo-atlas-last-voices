@@ -341,7 +341,7 @@
 
 /* Figma encounter tokens are local: the Earth palette remains unchanged. */
 .ea-encounter {
-  --background: oklch(0.273 0.049 244);
+  --background: oklch(0.33 0.052 248);
   --foreground: oklch(0.943 0.008 237);
   --gold: oklch(0.785 0.103 82);
   --muted-foreground: oklch(0.82 0.018 235);
@@ -352,7 +352,16 @@
   --encounter-surface: oklch(0.438 0.022 229 / 94%);
   --encounter-surface-active: oklch(0.486 0.022 221 / 98%);
   --encounter-shadow: 0 24px 54px oklch(0.17 0.03 240 / 28%);
-  --encounter-stage: linear-gradient(132deg, var(--background), oklch(0.328 0.056 243));
+  /* Encounter stage: the approved Landing atmosphere, one step deeper and more
+     grounded. Same layered structure, hue family and organic falloff — a softer
+     mist behind the media, deeper ocean at the edges — never a flat navy band. */
+  --encounter-stage:
+    radial-gradient(ellipse 58% 52% at 50% 44%, oklch(0.68 0.052 232 / 0.6) 0%, transparent 68%),
+    radial-gradient(ellipse 62% 58% at -4% 108%, oklch(0.26 0.062 252) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 75% at 106% 112%, oklch(0.29 0.062 252) 0%, transparent 60%),
+    radial-gradient(ellipse 24% 95% at -12% 48%, oklch(0.25 0.06 252) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 55% at 108% -10%, oklch(0.41 0.058 246) 0%, transparent 62%),
+    linear-gradient(180deg, oklch(0.44 0.06 245) 0%, oklch(0.315 0.058 250) 100%);
   position: fixed; inset: 0; z-index: 30; isolation: isolate; overflow: hidden;
   background: var(--encounter-stage); color: var(--foreground);
   font-family: "DM Sans", sans-serif; letter-spacing: 0;
