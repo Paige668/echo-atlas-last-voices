@@ -173,7 +173,7 @@
 .ea-back-home:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-back-home-icon { width: 15px; height: 15px; }
 .ea-back-home-chevron { width: 14px; height: 14px; color: var(--gold); }
-.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: 48px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
+.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: 55px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
 .ea-globe-hint-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--homepage-ink); }
 /* Header nav: thin divider and circled play control before Replay Opening. */
 .ea-header-divider { width: 1px; height: 18px; flex-shrink: 0; background: color-mix(in oklab, var(--homepage-ink) 32%, transparent); }
