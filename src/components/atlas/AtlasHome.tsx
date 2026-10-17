@@ -3,6 +3,7 @@ import { SPECIES, type Species } from "@/data/species";
 import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
+import { placeBackControl } from "@/lib/peek-placement";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader, READER_RECORDS } from "./ArchiveReader";
