@@ -308,7 +308,7 @@ export function AtlasHome() {
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>
-    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={setOpeningMarkerReveal} />}
+    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={handleMarkerReveal} />}
     </>
   );
 }
