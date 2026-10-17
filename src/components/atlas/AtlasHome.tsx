@@ -154,7 +154,7 @@ export function AtlasHome() {
       el.style.setProperty("--globe-left", `${tabletLanding && !stackedTablet && msgRight ? msgRight + 24 : 520}px`);
     };
     const observer = new ResizeObserver(measure);
-    [el, header.current, message.current, helpers.current, cta.current].forEach(node => { if (node) observer.observe(node); });
+    [el, header.current, message.current, helpers.current, hint.current, cta.current].forEach(node => { if (node) observer.observe(node); });
     window.addEventListener("resize", measure);
     measure();
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
@@ -276,7 +276,7 @@ export function AtlasHome() {
               Back to Home
             </button>
           </aside>
-          <p className={`ea-globe-hint absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
+          <p ref={hint} className={`ea-globe-hint absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
             Drag to rotate · Scroll or pinch to zoom
           </p>
         </>
