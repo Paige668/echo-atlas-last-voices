@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SPECIES, type Species } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
@@ -90,16 +90,45 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pad = (n: number) => String(n).padStart(2, "0");
 
+  const [tocOpen, setTocOpen] = useState(false);
+  const tocBtn = useRef<HTMLButtonElement>(null);
+  const tocList = useRef<HTMLOListElement>(null);
+  const tocWrap = useRef<HTMLDivElement>(null);
+
   useEffect(() => { closeBtn.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
+    if (!tocOpen) return;
+    const cur = tocList.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+    cur?.scrollIntoView?.({ block: "nearest" });
+    cur?.focus({ preventScroll: true });
+    const onDown = (e: PointerEvent) => { if (!tocWrap.current?.contains(e.target as Node)) setTocOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [tocOpen]);
+  const pick = (i: number) => { onIndex(i); setTocOpen(false); tocBtn.current?.focus({ preventScroll: true }); };
+  const onTocKey = (e: React.KeyboardEvent) => {
+    const items = Array.from(tocList.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    let next = -1;
+    if (e.key === "ArrowDown") next = Math.min(at + 1, items.length - 1);
+    else if (e.key === "ArrowUp") next = Math.max(at - 1, 0);
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = items.length - 1;
+    if (next >= 0) { e.preventDefault(); items[next]?.focus(); }
+  };
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (tocOpen) {
+        if (e.key === "Escape") { e.preventDefault(); setTocOpen(false); tocBtn.current?.focus({ preventScroll: true }); }
+        return;
+      }
       if (e.key === "Escape") { e.preventDefault(); onClose(); }
       else if (e.key === "ArrowRight" && index < total - 1) onIndex(index + 1);
       else if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, total, onIndex, onClose]);
+  }, [index, total, onIndex, onClose, tocOpen]);
 
   if (!r) return null;
 
@@ -107,7 +136,24 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
     <div className="ea-reader" role="dialog" aria-modal="true" aria-labelledby="ea-reader-title">
       <div className="ea-reader-book">
         <header className="ea-reader-top">
-          <span className="ea-reader-kicker">Archive · All 15 records</span>
+          <div className="ea-reader-toc" ref={tocWrap}>
+            <button type="button" ref={tocBtn} className="ea-reader-kicker ea-reader-toc-trigger" aria-expanded={tocOpen} aria-controls="ea-reader-toc-list" onClick={() => setTocOpen((o) => !o)}>
+              Archive · All 15 records <ChevronDown aria-hidden="true" className="ea-reader-toc-chev" />
+            </button>
+            {tocOpen && (
+              <ol id="ea-reader-toc-list" ref={tocList} className="ea-reader-toc-list" aria-label="All archive records" onKeyDown={onTocKey}>
+                {READER_RECORDS.map((rec, i) => (
+                  <li key={rec.id}>
+                    <button type="button" className="ea-reader-toc-item" aria-current={i === index ? "true" : undefined} onClick={() => pick(i)}>
+                      <span className="ea-reader-toc-num">{pad(i + 1)}</span>
+                      <span className="ea-reader-toc-name">{rec.commonName}</span>
+                      {i === index && <Check aria-hidden="true" className="ea-reader-toc-check" />}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
           <span className="ea-reader-progress" aria-live="polite">{pad(index + 1)} / {pad(total)}</span>
           <Button variant="ghost" size="icon" ref={closeBtn} onClick={onClose} className="ea-reader-close" aria-label="Close archive reader"><X aria-hidden="true" /></Button>
         </header>

@@ -79,3 +79,26 @@ describe("Browse All 15 reader", () => {
     expect(onClose).toHaveBeenCalled();
   });
 });
+
+describe("Archive quick index", () => {
+  it("opens the list of 15, jumps to a record, updates progress and closes", () => {
+    render(<Harness />);
+    const trigger = screen.getByRole("button", { name: /Archive · All 15 records/ });
+    fireEvent.click(trigger);
+    const items = screen.getByRole("list", { name: "All archive records" }).querySelectorAll("button");
+    expect(items).toHaveLength(15);
+    expect(items[0]?.getAttribute("aria-current")).toBe("true");
+    fireEvent.click(items[4]!);
+    expect(screen.getByText("05 / 15")).toBeTruthy();
+    expect(screen.queryByRole("list", { name: "All archive records" })).toBeNull();
+  });
+
+  it("Escape closes the index first, not the reader", () => {
+    const onClose = vi.fn();
+    render(<Harness onClose={onClose} />);
+    fireEvent.click(screen.getByRole("button", { name: /Archive · All 15 records/ }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("list", { name: "All archive records" })).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});
