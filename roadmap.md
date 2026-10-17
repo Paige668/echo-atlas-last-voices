@@ -1,4 +1,8 @@
 # Build 05A.2
+# B01 · Targeted homepage resilience
+- [x] Synchronize Opening initialization and recover interrupted automatic transitions without advancing user-choice scenes.
+- [x] Preserve positive globe dimensions; real WEBGL_lose_context loss/restoration verified on the same canvas, with textured Earth visible afterward and navigation accessible throughout.
+- [x] All 41 tests and automatic production build pass; browser-verified first/returning visits, silent exit, replay/skip, frozen journey recovery, Encounter return, fullscreen, zero-size retention, portrait/landscape resize and reduced-motion completion. Physical-device acceptance and browser-specific GPU recovery remain unverified; the original intermittent failure is not proven fully resolved.
 # Stage 8.5 · Remember header and return
 - [x] Refine only the top Remember label to 20px medium DM Sans in existing gold; remove decorative topbar click interception and restore the species panel on same-species return without closing the Encounter.
 - [x] All three species verified at 1058×640 and 390×844: same-species media/navigation restored, saved flowers preserved, Discover/credits, layered Escape and X work with no page errors. All 33 tests pass; automatic production build OK. Opening, globe, media sources, timelines and RemembranceBlock untouched.

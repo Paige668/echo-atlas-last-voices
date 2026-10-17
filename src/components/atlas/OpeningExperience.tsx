@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, openingMarkerCount } from "@/lib/opening-state";
+import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, openingMarkerCount, onOpeningResume } from "@/lib/opening-state";
 import "./opening.css";
 
 // External listening is optional; timed narrative beats never represent playback.
@@ -39,21 +39,28 @@ export function OpeningExperience({
 
   useEffect(() => {
     if (stage === "invitation" || stage === "voice" || stage === "journey") return;
-    const timer = window.setTimeout(() => {
+    const duration = stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS;
+    const deadline = Date.now() + duration;
+    let advanced = false;
+    const advance = () => {
+      if (advanced || completed.current || Date.now() < deadline) return;
+      advanced = true;
       if (stage === "silence") {
         setStage("revelation");
       } else {
         setStage("journey");
         onFading();
       }
-    }, stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS);
-    return () => window.clearTimeout(timer);
+    };
+    const timer = window.setTimeout(advance, duration);
+    const removeResume = onOpeningResume(advance);
+    return () => { window.clearTimeout(timer); removeResume(); };
   }, [stage, onFading]);
 
   useEffect(() => {
     if (stage !== "journey") return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const start = performance.now();
+    const start = Date.now();
     // The existing marker DOM gives a lightweight screen-space handoff. CSS
     // has an approximate endpoint if the globe/marker is not available yet.
     let frame = 0;
@@ -64,23 +71,27 @@ export function OpeningExperience({
         root.current.style.setProperty("--journey-target-x", `${bounds.left + bounds.width / 2}px`);
         root.current.style.setProperty("--journey-target-y", `${bounds.top + bounds.height / 2}px`);
       }
-      if (performance.now() - start < OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS) frame = window.requestAnimationFrame(align);
+      if (Date.now() - start < OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS) frame = window.requestAnimationFrame(align);
     };
     if (!reduced) frame = window.requestAnimationFrame(align);
     let lastCount = -1;
     const reveal = () => {
-      const count = reduced ? 15 : openingMarkerCount(performance.now() - start, 15);
+      if (completed.current) return;
+      const count = reduced ? 15 : openingMarkerCount(Date.now() - start, 15);
       if (count !== lastCount) { lastCount = count; onMarkerReveal?.(count); }
     };
     reveal();
     const interval = window.setInterval(reveal, 40);
     // Timer-driven completion also recovers from missing CSS animation events.
-    const timer = window.setTimeout(() => {
-      if (completed.current) return;
+    const complete = () => {
+      if (completed.current || (!reduced && Date.now() - start < OPENING_JOURNEY_MS)) return;
+      reveal();
       completed.current = true;
       onComplete();
-    }, reduced ? 0 : OPENING_JOURNEY_MS);
-    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.cancelAnimationFrame(frame); };
+    };
+    const timer = window.setTimeout(complete, reduced ? 0 : OPENING_JOURNEY_MS);
+    const removeResume = onOpeningResume(complete);
+    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.cancelAnimationFrame(frame); removeResume(); };
   }, [stage, onComplete, onMarkerReveal]);
 
   useEffect(() => {
