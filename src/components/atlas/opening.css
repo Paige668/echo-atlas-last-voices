@@ -29,7 +29,7 @@
 .ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve var(--opening-bird-duration) linear both; }
 .ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace var(--opening-bird-duration) linear both; }
 .ea-opening-slogan {
-  position: fixed; top: calc(52dvh + 48px); left: clamp(24px, calc(44vw - 280px), calc(100vw - 584px)); width: min(560px, calc(100vw - 48px));
+  position: fixed; top: calc(52dvh + 48px); left: clamp(24px, calc(35vw - 170px), calc(100vw - 364px)); width: min(340px, calc(100vw - 48px));
   margin: 0; text-align: center; pointer-events: none;
   font-family: "Rajdhani", var(--font-sans); font-size: 38px; line-height: 1.35; font-weight: 400;
   color: var(--opening-ink); opacity: 0;
@@ -189,7 +189,7 @@
 @media (max-width: 600px) {
   .ea-opening-top { padding: 16px; gap: 8px; }
   .ea-opening-brand { width: 92px; height: 33px; }
-  .ea-opening-slogan { left: 24px; font-size: 30px; }
+  .ea-opening-slogan { left: 24px; width: calc(100vw - 48px); font-size: 30px; }
   .ea-opening-content { padding: 100px 24px 40px; gap: 32px; }
   .ea-opening h1 { font-size: 30px; }
   .ea-opening-extinct { font-size: 22px; }
