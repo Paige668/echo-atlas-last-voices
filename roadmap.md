@@ -1,5 +1,5 @@
 # Exploring · Featured Stories globe link
-- [ ] Archive Peek refinement: readable ink button, existing one-shot preview after focus, independent bottom-left return; verify Featured/Trace desktop/mobile, dismissal and index preservation, regression tests and automatic build.
+- [x] Archive Peek refinement: readable ink button, existing one-shot preview after focus, independent bottom-left return; all 15 Featured/Trace records verified on desktop/mobile, dismissal and exact-index return, manual-flight interruption and rapid return/retarget passed; 103 tests and automatic production build passed. Opening unchanged.
 - [x] Implement mouse-only accordion and existing-camera hover focus with marker halo, preserved zoom/orientation and manual interruption.
 - [x] Browser-verified all three focused markers near globe center, 112px/40px accordion rows without overlap, rapid hover switching, retained orientation after leave, interrupted flight/manual drag and zoom, all three desktop clicks and mobile touch entries; 82 tests and automatic production build pass. Opening files untouched and existing Opening regression tests pass.
 
