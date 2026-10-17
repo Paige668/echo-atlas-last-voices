@@ -1,4 +1,7 @@
 # Build 05A.2
+# Stage 7 · Opening corrections
+- [ ] Simplify invitation, isolate sans-serif titles and distinguish unavailable Listen from the silent narrative.
+- [ ] Inspect authentic audio/rights, keep Voice disabled if unavailable, and verify replay, skip, reduced motion and Earth handoff.
 # Stage 7B · The Unanswered Call
 - [x] Add isolated first-visit invitation, listening-source fallback, silent narrative and safe exploring handoff.
 - [x] Verify storage, consent, cleanup, keyboard/mobile flows and existing exploration; 12 tests passed, build OK, desktop 1058×637 and touch-emulated 390×844 checked. Cornell Opening-context permission unconfirmed, so link only. Report delivered; physical-device audio/screen-reader and exhaustive existing-flow checks remain manual. No Stage 7C.
