@@ -173,7 +173,12 @@
 .ea-back-home:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-back-home-icon { width: 15px; height: 15px; }
 .ea-back-home-chevron { width: 14px; height: 14px; color: var(--gold); }
-.ea-globe-hint { background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
+.ea-globe-hint { bottom: 12px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
+/* Wide exploring: center the hint under the globe stage (stage starts at the
+   380px stories column on md+), so it sits directly below the Earth. */
+@media (min-width: 768px) {
+  .ea-globe-hint { left: calc(50% + 190px); }
+}
 @media (max-width: 899px) {
   /* Narrow layouts: stack the cards at the bottom instead of forcing the
      desktop side column; Back stays a separate centered control. */
