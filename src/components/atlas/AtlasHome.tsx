@@ -289,13 +289,7 @@ export function AtlasHome() {
             aria-hidden={selected ? true : undefined}
             className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
           >
-            <div className="ea-stories-headrow">
-              <h2 className="ea-stories-heading">Featured Stories</h2>
-              <button onClick={() => setReaderIndex(readerIndex ?? 0)} className="ea-browse-all" aria-haspopup="dialog">
-                <BookOpen aria-hidden="true" />
-                Browse All 15 <span aria-hidden="true">→</span>
-              </button>
-            </div>
+            <h2 className="ea-stories-heading">Featured Stories</h2>
             <nav aria-label="Featured Stories" className="ea-stories-list">
               {SPECIES.map((s) => (
                 <button
@@ -314,12 +308,17 @@ export function AtlasHome() {
               ))}
             </nav>
             <button
-              onClick={() => setMode("landing")}
-              className="ea-back-home"
+              onClick={() => setReaderIndex(readerIndex ?? 0)}
+              className="ea-browse-archive"
+              aria-haspopup="dialog"
             >
-              <Home className="ea-back-home-icon" aria-hidden="true" />
+              <BookOpen className="ea-browse-archive-icon" aria-hidden="true" />
+              <span>Browse Archive</span>
+              <ChevronRight className="ea-browse-archive-chevron" aria-hidden="true" />
+            </button>
+            <button onClick={() => setMode("landing")} className="ea-back-home-link">
+              <Home className="ea-back-home-link-icon" aria-hidden="true" />
               <span>Back to Home</span>
-              <ChevronRight className="ea-back-home-chevron" aria-hidden="true" />
             </button>
           </aside>
           <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
