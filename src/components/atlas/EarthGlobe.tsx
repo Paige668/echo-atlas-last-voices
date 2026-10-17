@@ -8,7 +8,7 @@ import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
-import { globeAtmosphereAltitude, globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
+import { globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
 import { applyEarthMaterial, refineEarthAtmosphere } from "@/lib/earth-treatment";
 import type { PerspectiveCamera } from "three";
@@ -273,7 +273,11 @@ export default function EarthGlobe({
     for (const light of g.lights()) {
       if (light.type === "AmbientLight") light.intensity = Math.PI * 1.55;
     }
-    return applyEarthMaterial(g.globeMaterial?.(), color);
+    const restorers: (() => void)[] = [];
+    g.scene?.().traverse((object) => {
+      if ('material' in object) restorers.push(applyEarthMaterial(object.material, color));
+    });
+    return () => restorers.forEach((restore) => restore());
   }, [globeReady]);
 
   useEffect(() => {
