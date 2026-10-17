@@ -110,7 +110,7 @@ export function OpeningExperience({
           decorative and continuous across every scene — it never resets. */}
       <div className="ea-opening-atmosphere" aria-hidden="true">
         <div className="ea-opening-currents" />
-        <div className="ea-opening-halo" />
+        <div className="ea-opening-horizon" />
       </div>
 
       <div className="ea-opening-top">
