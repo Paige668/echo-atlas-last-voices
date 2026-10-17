@@ -297,7 +297,7 @@ export function AtlasHome() {
               <ChevronRight className="ea-back-home-chevron" aria-hidden="true" />
             </button>
           </aside>
-          <p ref={hint} className={`ea-globe-hint absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
+          <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
             Drag to rotate · Scroll or pinch to zoom
           </p>
         </>
