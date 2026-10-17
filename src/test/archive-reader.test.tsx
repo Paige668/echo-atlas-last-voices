@@ -101,4 +101,20 @@ describe("Archive quick index", () => {
     expect(screen.queryByRole("list", { name: "All archive records" })).toBeNull();
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it("hides the scroll hint only once the index reaches its last record", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: /Archive · All 15 records/ }));
+    const list = screen.getByRole("list", { name: "All archive records" });
+    const hint = document.querySelector(".ea-reader-toc-more") as HTMLElement;
+    expect(hint.textContent).toContain("Scroll for more species");
+    Object.defineProperty(list, "scrollHeight", { configurable: true, value: 600 });
+    Object.defineProperty(list, "clientHeight", { configurable: true, value: 300 });
+    Object.defineProperty(list, "scrollTop", { configurable: true, writable: true, value: 0 });
+    fireEvent.scroll(list);
+    expect(hint.getAttribute("data-at-end")).toBeNull();
+    Object.defineProperty(list, "scrollTop", { configurable: true, writable: true, value: 300 });
+    fireEvent.scroll(list);
+    expect(hint.getAttribute("data-at-end")).toBe("true");
+  });
 });

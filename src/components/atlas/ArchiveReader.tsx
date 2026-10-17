@@ -95,9 +95,16 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
   const pad = (n: number) => String(n).padStart(2, "0");
 
   const [tocOpen, setTocOpen] = useState(false);
+  const [tocAtEnd, setTocAtEnd] = useState(false);
   const tocBtn = useRef<HTMLButtonElement>(null);
   const tocList = useRef<HTMLOListElement>(null);
   const tocWrap = useRef<HTMLDivElement>(null);
+
+  const syncTocEnd = () => {
+    const el = tocList.current;
+    if (!el) return;
+    setTocAtEnd(el.scrollTop + el.clientHeight >= el.scrollHeight - 2);
+  };
 
   useEffect(() => { closeBtn.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
@@ -105,6 +112,7 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
     const cur = tocList.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
     cur?.scrollIntoView?.({ block: "nearest" });
     cur?.focus({ preventScroll: true });
+    syncTocEnd();
     const onDown = (e: PointerEvent) => { if (!tocWrap.current?.contains(e.target as Node)) setTocOpen(false); };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
@@ -145,17 +153,23 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
               Archive · All 15 records <ChevronDown aria-hidden="true" className="ea-reader-toc-chev" />
             </button>
             {tocOpen && (
-              <ol id="ea-reader-toc-list" ref={tocList} className="ea-reader-toc-list" aria-label="All archive records" onKeyDown={onTocKey}>
-                {READER_RECORDS.map((rec, i) => (
-                  <li key={rec.id}>
-                    <button type="button" className="ea-reader-toc-item" aria-current={i === index ? "true" : undefined} onClick={() => pick(i)}>
-                      <span className="ea-reader-toc-num">{pad(i + 1)}</span>
-                      <span className="ea-reader-toc-name">{rec.commonName}</span>
-                      {i === index && <Check aria-hidden="true" className="ea-reader-toc-check" />}
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <div className="ea-reader-toc-panel">
+                <ol id="ea-reader-toc-list" ref={tocList} className="ea-reader-toc-list" aria-label="All archive records" onKeyDown={onTocKey} onScroll={syncTocEnd}>
+                  {READER_RECORDS.map((rec, i) => (
+                    <li key={rec.id}>
+                      <button type="button" className="ea-reader-toc-item" aria-current={i === index ? "true" : undefined} onClick={() => pick(i)}>
+                        <span className="ea-reader-toc-num">{pad(i + 1)}</span>
+                        <span className="ea-reader-toc-name">{rec.commonName}</span>
+                        {i === index && <Check aria-hidden="true" className="ea-reader-toc-check" />}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <p className="ea-reader-toc-more" data-at-end={tocAtEnd ? "true" : undefined} aria-hidden={tocAtEnd || undefined}>
+                  <ChevronDown aria-hidden="true" className="ea-reader-toc-more-chev" />
+                  Scroll for more species
+                </p>
+              </div>
             )}
           </div>
           <span className="ea-reader-progress" aria-live="polite">{pad(index + 1)} / {pad(total)}</span>
