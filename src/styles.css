@@ -778,7 +778,10 @@
 .ea-globe-wrap[data-earth="exploring"] .ea-marker-dot { transition: transform .36s ease, background .36s ease, box-shadow .36s ease; }
 .ea-globe-wrap[data-earth="exploring"] .ea-marker[data-featured-hover="on"] .ea-marker-dot { transform: scale(1.4); background: var(--featured-marker-light); box-shadow: var(--featured-marker-halo); }
 .ea-marker-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ea-preview { position: absolute; left: 0; top: 0; width: auto; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); color: var(--foreground); z-index: 5; transform: translate(30px, -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
+.ea-preview { /* Option B · Blue-Gray Museum card (approved 2026-10-18) */
+  --ea-card-bg: oklch(0.90 0.016 238 / 92%); --ea-card-edge: rgba(168, 180, 190, 0.55);
+  --ea-card-ink: #18222a; --ea-card-ink-soft: #505d66; --ea-card-gold: #947026; --ea-card-mount: rgba(148, 112, 38, 0.28);
+  position: absolute; left: 0; top: 0; width: auto; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); color: var(--foreground); z-index: 5; transform: translate(30px, -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-preview="on"] .ea-preview { opacity: 1; visibility: visible; transition: opacity .42s ease-out, visibility 0s; }
 /* Automatic Opening preview only: a quicker fade so the card connects to the bird's arrival. */
 .ea-marker[data-auto-preview="on"] .ea-preview { transition: opacity .2s ease-out, visibility 0s; }
@@ -802,14 +805,14 @@
 .ea-marker[data-vert="below"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="above"] .ea-preview { top: auto; bottom: 0; transform: translate(30px, -10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="above"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
-.ea-preview img { display: block; width: 280px; max-width: 34vw; height: auto; max-height: 42vh; object-fit: contain; border-radius: 4px; border: 1px solid color-mix(in oklab, var(--gold) 28%, transparent); box-shadow: 0 18px 48px -12px color-mix(in oklab, var(--deep) 85%, transparent), 0 0 32px -8px color-mix(in oklab, var(--gold) 25%, transparent); filter: sepia(.12) saturate(.9); }
-.ea-preview-name { font-size: 12px; letter-spacing: .04em; white-space: nowrap; text-shadow: 0 1px 6px var(--deep); }
-.ea-preview-place, .ea-preview-date { font-size: 10.5px; letter-spacing: .03em; color: var(--muted-foreground); white-space: nowrap; text-shadow: 0 1px 6px var(--deep); margin-top: -4px; }
-.ea-preview-date { color: color-mix(in oklab, var(--gold) 70%, var(--muted-foreground)); }
+.ea-preview img { display: block; width: 280px; max-width: 34vw; height: auto; max-height: 42vh; object-fit: contain; border-radius: 4px; border: 1px solid var(--ea-card-mount); box-shadow: 0 16px 40px -14px oklch(0.25 0.035 245 / .45); filter: sepia(.12) saturate(.9); }
+.ea-preview-name { font-size: 12px; letter-spacing: .04em; white-space: nowrap; color: var(--ea-card-ink); }
+.ea-preview-place, .ea-preview-date { font-size: 10.5px; letter-spacing: .03em; color: var(--ea-card-ink-soft); white-space: nowrap; margin-top: -4px; }
+.ea-preview-date { color: var(--ea-card-gold); }
 .ea-preview-credit:empty { display: none; }
 .ea-preview-name { font-size: 13px; margin-top: 2px; }
-.ea-preview-credit { opacity: .7; font-size: 8.5px; color: var(--muted-foreground); white-space: nowrap; text-shadow: 0 1px 6px var(--deep); margin-top: -4px; }
-.ea-marker:not([data-photo="true"]) .ea-preview { padding: 5px 10px; border-radius: 10px; background: color-mix(in oklab, var(--deep) 75%, transparent); }
+.ea-preview-credit { opacity: .8; font-size: 8.5px; color: var(--ea-card-ink-soft); white-space: nowrap; margin-top: -4px; }
+.ea-marker:not([data-photo="true"]) .ea-preview { padding: 5px 10px; border-radius: 10px; background: var(--ea-card-bg); border: 1px solid var(--ea-card-edge); backdrop-filter: blur(10px); box-shadow: 0 10px 28px -14px oklch(0.25 0.035 245 / .38); }
 @media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas, .ea-globe-wrap::before, .ea-globe-wrap[data-focus="on"]::before { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
 
 /* Stage 6B · lightweight archive traces (text only, no cinematic focus) */
@@ -855,11 +858,12 @@
 @media (prefers-reduced-motion: reduce) { .ea-trace-glow { animation: none; } .ea-trace-dot, .ea-trace-glow, .ea-trace-halo, .ea-trace-card img { transition: none; } }
 
 /* Featured previews · same archival card language as the trace cards (larger image) */
-.ea-marker[data-photo="true"] .ea-preview { width: min-content; gap: 3px; padding: 8px 8px 9px; border-radius: 8px; background: color-mix(in oklab, var(--deep) 86%, transparent); border: 1px solid color-mix(in oklab, var(--gold) 32%, transparent); box-shadow: 0 18px 48px -14px color-mix(in oklab, var(--deep) 85%, transparent); }
-.ea-marker[data-photo="true"] .ea-preview img { margin-bottom: 5px; border-radius: 4px; border-color: color-mix(in oklab, var(--gold) 20%, transparent); box-shadow: none; }
-.ea-marker[data-photo="true"] .ea-preview-name { font-size: 14px; margin: 0 2px; text-shadow: none; }
-.ea-marker[data-photo="true"] .ea-preview-place, .ea-marker[data-photo="true"] .ea-preview-date { font-size: 11px; margin: 0 2px; text-shadow: none; }
-.ea-marker[data-photo="true"] .ea-preview-credit { font-size: 9px; opacity: .75; margin: 3px 2px 0; white-space: normal; line-height: 1.35; text-shadow: none; }
+.ea-marker[data-photo="true"] .ea-preview { width: min-content; gap: 3px; padding: 8px 8px 9px; border-radius: 8px; background: var(--ea-card-bg); backdrop-filter: blur(10px); border: 1px solid var(--ea-card-edge); box-shadow: 0 14px 36px -14px oklch(0.25 0.035 245 / .38); }
+.ea-marker[data-photo="true"] .ea-preview img { margin-bottom: 5px; border-radius: 4px; border-color: var(--ea-card-mount); box-shadow: none; }
+.ea-marker[data-photo="true"] .ea-preview-name { font-size: 14px; margin: 0 2px; text-shadow: none; color: var(--ea-card-ink); }
+.ea-marker[data-photo="true"] .ea-preview-place, .ea-marker[data-photo="true"] .ea-preview-date { font-size: 11px; margin: 0 2px; text-shadow: none; color: var(--ea-card-ink-soft); }
+.ea-marker[data-photo="true"] .ea-preview-date { color: var(--ea-card-gold); }
+.ea-marker[data-photo="true"] .ea-preview-credit { font-size: 9px; opacity: .8; margin: 3px 2px 0; white-space: normal; line-height: 1.35; text-shadow: none; color: var(--ea-card-ink-soft); }
 
 /* Hover-to-hold: only a visible card takes the pointer */
 .ea-marker[data-preview="on"] .ea-preview { pointer-events: auto; cursor: pointer; }
