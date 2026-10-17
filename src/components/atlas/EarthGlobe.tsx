@@ -320,7 +320,11 @@ export default function EarthGlobe({
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("keydown", onKey, true);
     };
-    const hideAuto = () => { markerPreview.current.get("kauai-oo")?.hide(); removeDismissal(); };
+    const hideAuto = () => {
+      markerPreview.current.get("kauai-oo")?.hide();
+      markerElements.current.get("kauai-oo")?.removeAttribute("data-auto-preview");
+      removeDismissal();
+    };
     const onPointerDown = (e: Event) => {
       const el = markerElements.current.get("kauai-oo");
       if (el && e.target instanceof Node && el.contains(e.target)) return;
@@ -333,6 +337,9 @@ export default function EarthGlobe({
       const rect = el?.querySelector("button")?.getBoundingClientRect();
       if (el && el.style.opacity !== "0" && rect && rect.width > 0) {
         shown = true;
+        // Faster fade for the automatic preview only; manual hover cards keep
+        // their existing timing through the shared show() closure.
+        el.dataset["autoPreview"] = "on";
         markerPreview.current.get("kauai-oo")?.show();
         document.addEventListener("pointerdown", onPointerDown, true);
         document.addEventListener("keydown", onKey, true);

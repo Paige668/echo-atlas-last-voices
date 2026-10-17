@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
-import { hasSeenOpening, markOpeningSeen, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, OPENING_JOURNEY_MS, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
@@ -88,7 +88,7 @@ describe("Opening progression rules", () => {
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
-    act(() => vi.advanceTimersByTime(9449));
+    act(() => vi.advanceTimersByTime(OPENING_JOURNEY_MS - 1));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
