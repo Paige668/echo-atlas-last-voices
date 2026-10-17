@@ -1,4 +1,8 @@
 # Build 05A.2
+# Stage 7C · Final Opening
+- [ ] Finalize automatic silent story while preserving approved title motion and timings.
+- [ ] Add isolated bird-to-Kauaʻi crossfade and canonical existing-marker reveal with skip/replay/failure cleanup.
+- [ ] Verify navigation, marker gating, mobile and reduced motion; run focused tests and inspect automatic production-build results.
 # Opening Visual Refinement · Version A
 - [x] Rajdhani Light (300) on cinematic Opening statements only; Dark Ocean Horizon background replaces the concentric ripple motif; Voice scene keeps a single glowing wave line (rings removed); scene order, first-visit, Replay/Skip, Earth crossfade unchanged. 18 tests pass, build OK, browser-verified invitation/voice/earth handoff with no page errors.
 - [x] Typography hierarchy: Rajdhani Light kept for the large cinematic statements only; all smaller Opening UI text (Skip, Listen, Explore without sound, Continue, Voice note, source credits) back to readable Manrope; serif wordmark unchanged. "No other voice answered." hold shortened to 1.6s rise + ~2.0s readable (OPENING_SILENCE_MS 3600). Horizon strengthened to five visible misty bands with darker near-water silhouettes; glow now secondary. 18 tests pass, build OK, browser-verified with no page errors.
@@ -6,7 +10,7 @@
 # Stage 7 · Opening corrections
 - [x] Simplified invitation; Manrope narrative titles scoped to Opening, wordmark/dark atmosphere unchanged; credits and archive link only in Revelation.
 - [x] Inspected audio/rights: no direct audio asset or direct-playback/editing authorization. Listen shows an honest unavailable-audio disclosure, waits for the silent choice, and never plays a waveform or auto-advances. 17 tests pass; desktop 1056×640 and mobile 390×844 verified, including repeated replay, Skip/Escape, returning visits and reduced-motion handoff; no page errors, build OK. Stage 6 code unchanged.
-- [ ] Authentic Voice scene and one-click playback — blocked on a directly playable authentic recording plus website playback authorization; a 5–6 second edit also needs editing permission. No audio-completion claim.
+- [x] Direct Opening audio deferred by user for competition build; automatic silent story approved for Stage 7C.
 # Stage 7B · The Unanswered Call
 - [x] Add isolated first-visit invitation, listening-source fallback, silent narrative and safe exploring handoff.
 - [x] Verify storage, consent, cleanup, keyboard/mobile flows and existing exploration; 12 tests passed, build OK, desktop 1058×637 and touch-emulated 390×844 checked. Cornell Opening-context permission unconfirmed, so link only. Report delivered; physical-device audio/screen-reader and exhaustive existing-flow checks remain manual. No Stage 7C.
@@ -56,7 +60,7 @@
 - [x] Removed the intermediate "An archival voice" page; Cornell ML228099 is now a small secondary link only (no rights-cleared controllable audio; no iframe, no fake waveform).
 - [x] Continuous scene: final text fades while the mounted Earth crossfades in beneath (1.4s opacity fade, onFading → exploring + globe-ready guard; no blank flash, no second Globe).
 - [x] 13 tests pass; browser-verified at 1058×637: invitation, beats, crossfade, 15 markers, returning-visitor landing, no page errors. Manual: real-device feel, screen reader, mobile.
-- [ ] Stage 7C (bird silhouette, Kauaʻi-first arrival, staggered marker reveal) — reserved, not started.
+- [x] Stage 7C authorized by user; tracked in Final Opening tasks above.
 
 # Stage 7B · Replay Opening fix
 - [x] Added a quiet "Replay Opening" control in the homepage header: restarts the invitation instantly, works repeatedly without refresh or storage clearing; first-visit behavior unchanged.
