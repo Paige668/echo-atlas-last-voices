@@ -38,6 +38,22 @@ const FEATURED_FACTS: Record<string, string> = {
   "lonesome-george": "Died: 24 June 2012",
 };
 
+// Species-level highlights for records 04–15 (sources: IUCN Red List, BirdLife International, Smithsonian, Natural History Museum London, Wikipedia species articles).
+const TRACE_HIGHLIGHTS: Record<string, string[]> = {
+  "chinese-paddlefish": ["Lived in the Yangtze River basin and its estuary, migrating upstream to spawn.", "A large predatory fish with a long, sword-like snout, among the largest freshwater fish in the world.", "Dams cut off its spawning routes; the IUCN declared it extinct in 2022."],
+  "schomburgks-deer": ["Lived in swampy grassland plains of central Thailand's Chao Phraya valley.", "Males carried large, many-branched, basket-shaped antlers.", "Its wetlands were turned into rice fields, and the deer were hunted during floods."],
+  "stellers-sea-cow": ["Grazed in shallow, kelp-rich coastal waters around the Commander Islands.", "A giant relative of dugongs and manatees, reaching around 8–9 m long and feeding on kelp.", "Described by naturalist Georg Steller in 1741; hunted to extinction within about 27 years."],
+  "great-auk": ["Bred on rocky islands across the North Atlantic, from Canada to Norway.", "A flightless seabird, about 75–85 cm tall, that swam powerfully underwater to catch fish.", "The last confirmed pair was killed on the island of Eldey, off Iceland."],
+  "aurochs": ["Once ranged across Europe, Asia and North Africa.", "The large wild ancestor of all domestic cattle.", "Its last herd survived in the royal Jaktorów Forest in Poland."],
+  "dodo": ["Found only on the island of Mauritius in the Indian Ocean.", "A flightless bird, about 1 m tall, closely related to pigeons.", "Hunting and introduced animals wiped it out within a century of first contact."],
+  "quagga": ["Grazed the plains of South Africa's Karoo and Free State.", "A plains zebra subspecies striped mainly on the front of its body, with a brown hindquarter.", "Hunted out in the wild; the last known individual died at Amsterdam's Artis Zoo."],
+  "bubal-hartebeest": ["Lived across North Africa, from Morocco to Egypt.", "A grazing antelope of open grassland and semi-desert.", "Disappeared mainly through hunting."],
+  "passenger-pigeon": ["Lived in the forests of eastern North America.", "Once flew in flocks of billions, feeding on acorns, beechnuts and chestnuts.", "Its last member, Martha, died at the Cincinnati Zoo."],
+  "caribbean-monk-seal": ["Lived across the Caribbean Sea, Gulf of Mexico and Bahamas.", "The only seal native to the Caribbean.", "Hunted for its oil; the IUCN declared it extinct in 2008."],
+  "falkland-islands-wolf": ["The only native land mammal of the Falkland Islands.", "Recorded as unusually tame, often approaching people.", "Killed by settlers protecting sheep; Charles Darwin predicted its extinction in 1834."],
+  "alagoas-foliage-gleaner": ["Lived in humid Atlantic Forest in Alagoas and Pernambuco, northeastern Brazil.", "An insect-eater that searched bromeliads and dead leaves, often in mixed flocks.", "Forest clearance destroyed its habitat; BirdLife declared it extinct in 2019."],
+};
+
 export const READER_RECORDS: ReaderRecord[] = [
   ...SPECIES.map((s): ReaderRecord => ({
     id: s.id,
@@ -56,7 +72,7 @@ export const READER_RECORDS: ReaderRecord[] = [
     scientificName: t.scientificName,
     region: t.region,
     line: t.line,
-    highlights: [`Region: ${t.region}.`, ...(t.image ? [`${t.image.kind}: ${t.image.caption}.`] : [])],
+    highlights: TRACE_HIGHLIGHTS[t.id] ?? [`Region: ${t.region}.`],
     image: t.image && { src: t.image.src, alt: `${t.commonName}, ${t.image.kind.toLowerCase()}`, caption: `${t.image.kind} · ${t.image.caption}`, credit: t.image.credit, source: t.image.commons },
     photographSource: t.photographSource,
     sources: [],
