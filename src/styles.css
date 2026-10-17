@@ -325,7 +325,9 @@
 .ea-reading-header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
 .ea-reading-header h3 { min-width: 0; }
 .ea-encounter.is-reading .ea-topbar { pointer-events: none; }
-.ea-encounter.view-remember .ea-reading-header h3 { font-family: inherit; font-size: 20px; font-weight: 500; color: var(--gold); }
+/* U05: nudge only the Remember heading right; padding keeps the grid cell (and
+   the Back to exhibit button) exactly where it was. */
+.ea-encounter.view-remember .ea-reading-header h3 { font-family: inherit; font-size: 20px; font-weight: 500; color: var(--gold); padding-left: 16px; }
 .ea-reading-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .ea-reading-body > * { max-width: 680px; margin-left: auto; margin-right: auto; }
 .ea-chapters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; border-bottom: 1px solid var(--border); }
