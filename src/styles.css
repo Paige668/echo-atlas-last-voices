@@ -828,3 +828,30 @@
   .ea-reader-progress { margin-left: 0; }
   .ea-reader-close { margin-left: auto; }
 }
+/* Browse All 15 · compact polish */
+.ea-browse-all, .ea-reader-enter { --ea-cream: oklch(0.97 0.015 85); color: var(--ea-cream); }
+.ea-browse-all:hover, .ea-browse-all:focus-visible, .ea-reader-enter:hover, .ea-reader-enter:focus-visible { color: var(--ea-cream); background: oklch(0.3 0.05 245); }
+.ea-browse-all svg, .ea-reader-enter svg { color: var(--ea-cream); }
+.ea-reader-book { width: min(1140px, 100%); height: min(84vh, 760px); }
+.ea-reader-top { padding: 10px 16px 8px 24px; }
+.ea-reader-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 20px 24px; align-items: start; }
+.ea-reader-figure { height: 100%; min-height: 0; }
+.ea-reader-img { flex: 1; min-height: 0; max-height: none; height: 100%; }
+.ea-reader-name { font-size: clamp(26px, 2.6vw, 34px); margin-top: 4px; }
+.ea-reader-line { margin-top: 12px; font-size: 14.5px; }
+.ea-reader-desc { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.ea-reader-desc.is-clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ea-reader-more { align-self: flex-start; margin-top: 4px; font-size: 12.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; color: var(--homepage-ink-strong); }
+.ea-reader-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ea-reader-sources { margin-top: 12px; gap: 4px; }
+.ea-reader-enter { margin-top: 16px; }
+.ea-reader-nav { padding: 8px 16px 10px; }
+.ea-reader-step { min-height: 40px; }
+@media (min-width: 768px) { .ea-reader-page { height: 100%; } .ea-reader-text { max-height: 100%; overflow: auto; } }
+@media (max-width: 767px) {
+  .ea-reader-book { height: auto; max-height: 100%; }
+  .ea-reader-page { grid-template-columns: 1fr; padding: 16px; }
+  .ea-reader-figure { height: auto; }
+  .ea-reader-img { height: auto; max-height: 32vh; }
+}
+@media (max-width: 899px) { .ea-stories-headrow { flex-wrap: wrap; } }
