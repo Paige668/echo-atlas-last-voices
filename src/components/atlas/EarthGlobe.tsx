@@ -10,7 +10,7 @@ import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
 import { globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
-import { applyEarthMaterial, refineEarthAtmosphere } from "@/lib/earth-treatment";
+import { addEarthRim, applyEarthMaterial, refineEarthAtmosphere } from "@/lib/earth-treatment";
 import type { PerspectiveCamera } from "three";
 
 type Props = {
@@ -277,6 +277,8 @@ export default function EarthGlobe({
     g.scene?.().traverse((object) => {
       if ('material' in object) restorers.push(applyEarthMaterial(object.material, color));
     });
+    const scene = g.scene?.();
+    if (scene) restorers.push(addEarthRim(scene, color));
     return () => restorers.forEach((restore) => restore());
   }, [globeReady]);
 
