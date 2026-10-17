@@ -194,11 +194,11 @@
   pointer-events: none;
   background: radial-gradient(
     circle closest-side at 50% 50%,
-    oklch(0.93 0.035 232 / 0) 62%,
-    oklch(0.93 0.035 232 / 0.30) 76%,
-    oklch(0.91 0.045 234 / 0.46) 85%,
-    oklch(0.84 0.055 238 / 0.20) 97%,
-    oklch(0.84 0.055 238 / 0) 112%
+    oklch(0.93 0.035 232 / 0) 34%,
+    oklch(0.93 0.035 232 / 0.28) 44%,
+    oklch(0.91 0.045 234 / 0.46) 52%,
+    oklch(0.86 0.055 237 / 0.24) 62%,
+    oklch(0.86 0.055 237 / 0) 78%
   );
 }
 /* Exploring chrome: left-side vertical Featured Stories cards (wide layouts),
