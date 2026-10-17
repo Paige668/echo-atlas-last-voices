@@ -21,7 +21,7 @@ export type ReaderRecord = {
 // (globe preview card, Discover timelines). Not new information.
 const FEATURED_CREDIT: Record<string, { credit: string; source?: string }> = {
   "kauai-oo": { credit: "Robert Shallenberger / USFWS · Public domain" },
-  thylacine: { credit: "Ben Sheppard · Tasmanian Archives NS4371-1-1063 · Public domain", source: "https://commons.wikimedia.org/wiki/File:Thylacine_at_Beaumaris_Zoo_in_Hobart,_Tasmania_in_1936.jpg" },
+  thylacine: { credit: "Ben Sheppard · Tasmanian Archives NS4371-1-1063 · Public domain", source: "https://commons.wikimedia.org/wiki/File:Thylacine_at_Beaumaris_Zoo,_1936_(NS4371-1-1063).jpg" },
   "lonesome-george": { credit: "Mike Weston · 2006 · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Lonesome_George_in_profile.png" },
 };
 
