@@ -823,10 +823,11 @@
 .ea-reader-highlights { display: grid; gap: 10px; margin-top: 24px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.55; }
 .ea-reader-highlights li::marker { color: var(--homepage-gold-deep); }
 .ea-reader-line { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--homepage-card-edge); font-size: 14px; line-height: 1.5; font-weight: 600; }
-.ea-reader-source-heading { margin-top: 18px; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--homepage-ink); }
-.ea-reader-link { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; text-decoration: underline; }
-.ea-reader-link svg { width: 13px; height: 13px; flex-shrink: 0; }
-.ea-reader-sources { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.45; color: var(--homepage-ink); overflow-wrap: anywhere; }
+.ea-reader-source-heading { margin-top: 16px; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--homepage-muted-ink); }
+.ea-reader-link { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.45; color: var(--homepage-muted-ink); text-decoration: underline; text-underline-offset: 2px; }
+.ea-reader-link svg { width: 11px; height: 11px; flex-shrink: 0; }
+.ea-reader-sources { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 11px; line-height: 1.45; color: var(--homepage-muted-ink); overflow-wrap: anywhere; }
+.ea-reader-sources a, .ea-reader-link { text-decoration-color: color-mix(in oklab, var(--homepage-muted-ink) 50%, transparent); }
 .ea-reader-enter { margin-top: 20px; align-self: flex-start; gap: 6px; height: auto; min-height: 44px; padding: 10px 22px; border-radius: 9999px; background: var(--homepage-ink-strong); color: var(--reader-cream); font-weight: 600; font-size: 14px; border: 1px solid var(--gold); }
 .ea-reader-enter:hover { color: var(--reader-cream); background: var(--reader-action-hover); }
 .ea-reader-step { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; padding: 0; border-radius: 50%; border: 1px solid var(--homepage-gold-deep); background: var(--reader-nav-fill); color: var(--homepage-ink-strong); box-shadow: var(--homepage-card-shadow); transition: border-color .25s ease, background .25s ease; }
