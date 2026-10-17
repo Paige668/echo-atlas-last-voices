@@ -73,11 +73,13 @@ describe("Opening completion signaling", () => {
 });
 
 describe("automatic Kauaʻi preview requests", () => {
-  it("natural completion requests the preview exactly once", () => {
+  it("natural completion requests the preview exactly once", async () => {
     vi.useFakeTimers();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);
     render(<AtlasHome />);
+    await act(async () => { await Promise.resolve(); });
     completeJourneyNaturally();
+    await act(async () => { await Promise.resolve(); });
     expect(captured.props["autoPreviewNonce"]).toBe(1);
   });
   it("Skip Opening never requests the preview", () => {
@@ -92,15 +94,17 @@ describe("automatic Kauaʻi preview requests", () => {
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
     expect(captured.props["autoPreviewNonce"]).toBe(0);
   });
-  it("Replay followed by natural completion requests it again", () => {
+  it("Replay followed by natural completion requests it again", async () => {
     vi.useFakeTimers();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);
     render(<AtlasHome />);
+    await act(async () => { await Promise.resolve(); });
     fireEvent.click(screen.getByRole("button", { name: "Skip Opening" }));
     expect(captured.props["autoPreviewNonce"]).toBe(0);
     fireEvent.click(screen.getByRole("button", { name: "Replay Opening" }));
     expect(captured.props["autoPreviewNonce"]).toBe(0);
     completeJourneyNaturally();
+    await act(async () => { await Promise.resolve(); });
     expect(captured.props["autoPreviewNonce"]).toBe(1);
   });
 });
