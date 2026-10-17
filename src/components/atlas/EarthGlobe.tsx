@@ -10,7 +10,7 @@ import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
 import { globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
-import { addEarthRim, applyEarthMaterial, refineEarthAtmosphere } from "@/lib/earth-treatment";
+import { addEarthRim, applyEarthMaterial, getEarthStyle, onEarthStyle, refineEarthAtmosphere } from "@/lib/earth-treatment";
 import type { PerspectiveCamera } from "three";
 
 type Props = {
@@ -270,10 +270,13 @@ export default function EarthGlobe({
     if (!globeReady || !g) return;
     const color = getComputedStyle(wrap.current ?? document.documentElement).getPropertyValue('--earth-rim-light').trim() || atmosphereColor;
     setAtmosphereColor(color);
-    for (const light of g.lights()) {
-      if (light.type === "AmbientLight") light.intensity = Math.PI * 1.55;
-    }
-    const restorers: (() => void)[] = [];
+    const applyAmbient = () => {
+      for (const light of g.lights()) {
+        if (light.type === "AmbientLight") light.intensity = Math.PI * getEarthStyle().ambient;
+      }
+    };
+    applyAmbient();
+    const restorers: (() => void)[] = [onEarthStyle(applyAmbient)];
     g.scene?.().traverse((object) => {
       if ('material' in object) restorers.push(applyEarthMaterial(object.material, color));
     });
