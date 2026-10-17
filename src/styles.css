@@ -178,6 +178,29 @@
    encounter and cinematic-focus tokens intentionally stay untouched. */
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
+/* Soft atmospheric bloom hugging the Earth: a pale blue-white light that
+   peaks just outside the sphere rim and diffuses outward. Purely decorative,
+   painted behind the canvas, no pointer interaction, no WebGL changes. The
+   square keeps the glow circular across every globe placement. */
+.ea-globe-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170%;
+  height: 170%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle closest-side at 50% 50%,
+    oklch(0.93 0.035 232 / 0) 62%,
+    oklch(0.93 0.035 232 / 0.30) 76%,
+    oklch(0.91 0.045 234 / 0.46) 85%,
+    oklch(0.84 0.055 238 / 0.20) 97%,
+    oklch(0.84 0.055 238 / 0) 112%
+  );
+}
 /* Exploring chrome: left-side vertical Featured Stories cards (wide layouts),
    archive entry control, and a centered inline Globe hint. */
 .ea-stories { left: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; width: 300px; }
