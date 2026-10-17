@@ -20,6 +20,7 @@ function hasWebGL() {
 export function AtlasHome() {
   const [mode, setMode] = useState<Mode>("landing");
   const [opening, setOpening] = useState<"checking" | "active" | "fading" | "closed">("checking");
+  const [openingMarkerReveal, setOpeningMarkerReveal] = useState<number | null>(0);
   const home = useRef<HTMLElement>(null);
   const openingVisible = opening !== "closed";
   const [selected, setSelected] = useState<Species | null>(null);
@@ -52,11 +53,14 @@ export function AtlasHome() {
   const replayOpening = useCallback(() => {
     setSelected(null);
     setMode("landing");
+    setOpeningMarkerReveal(0);
     setOpening("active");
   }, []);
   useEffect(() => {
     try {
-      setOpening(hasSeenOpening(window.localStorage) ? "closed" : "active");
+      const seen = hasSeenOpening(window.localStorage);
+      setOpeningMarkerReveal(seen ? null : 0);
+      setOpening(seen ? "closed" : "active");
     } catch {
       setOpening("active");
     }
@@ -64,6 +68,7 @@ export function AtlasHome() {
   const completeOpening = useCallback(() => {
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
     setMode("exploring");
+    setOpeningMarkerReveal(null);
     setOpening("closed");
   }, []);
   // "Explore without sound": skip the narrative entirely and land on the
@@ -71,21 +76,25 @@ export function AtlasHome() {
   const exitOpeningToLanding = useCallback(() => {
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
     setMode("landing");
+    setOpeningMarkerReveal(null);
     setOpening("closed");
   }, []);
   // Final beat: reveal the already-mounted Earth beneath the fading overlay.
   const beginOpeningFade = useCallback(() => {
+    requestFocus(SPECIES[0]);
+    setOpeningMarkerReveal(0);
     setMode("exploring");
     setOpening((prev) => {
       if (prev === "closed") return prev;
       if (!globeReady.current) {
         // Globe still loading: skip the crossfade rather than flash a blank screen.
         try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
+        setOpeningMarkerReveal(null);
         return "closed";
       }
       return "fading";
     });
-  }, []);
+  }, [requestFocus]);
   const openingFinished = useRef(false);
   useEffect(() => {
     if (opening === "active") openingFinished.current = true;
@@ -108,6 +117,7 @@ export function AtlasHome() {
             <EarthGlobe
               species={SPECIES}
               showMarkers={exploring}
+              openingMarkerReveal={openingMarkerReveal}
               focus={exploring ? focusReq : null}
               selectedId={selected?.id ?? null}
               onSelect={choose}
@@ -210,7 +220,7 @@ export function AtlasHome() {
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>
-    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} />}
+    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={setOpeningMarkerReveal} />}
     </>
   );
 }

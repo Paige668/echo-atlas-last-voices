@@ -109,6 +109,9 @@
   --atmos: oklch(0.55 0.07 240);
   --slate: oklch(0.67 0.05 232);
   --gold: oklch(0.78 0.1 82);
+  --opening-memory-light: oklch(0.90 0.055 88);
+  --opening-memory-glow: oklch(0.83 0.075 85 / 0.45);
+  --opening-memory-shadow: 0 0 12px var(--opening-memory-glow);
   /* Accepted dark palette retained verbatim for the reversible homepage trial. */
   --gradient-atmosphere-dark:
     radial-gradient(ellipse 70% 60% at 62% 48%, oklch(0.55 0.07 240 / 0.85) 0%, transparent 65%),
