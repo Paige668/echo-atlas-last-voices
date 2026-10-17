@@ -8,7 +8,7 @@ import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
-import { globeFitDistance, resizedGlobeDistance } from "@/lib/globe-camera";
+import { globeAtmosphereAltitude, globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
 import type { PerspectiveCamera } from "three";
 
@@ -217,6 +217,10 @@ export default function EarthGlobe({
   const markerElements = useRef(new Map<string, HTMLElement>());
   /** Programmatic access to each species marker's existing preview show/hide. */
   const markerPreview = useRef(new Map<string, { show: () => void; hide: () => void }>());
+  // Exploring carries a fuller, more luminous Earth; the approved landing and
+  // Opening framing stay exactly as tuned.
+  const fitMode: GlobeFitMode = showMarkers ? "exploring" : "landing";
+  const atmosphereColor = fitMode === "exploring" ? "#c9e6ff" : "#a9c8dd";
   useEffect(() => {
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
@@ -297,14 +301,14 @@ export default function EarthGlobe({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Globe radius is 100. Keep the full sphere recognisable at both extremes;
     // narrow screens need more distance to fit the whole Earth.
-    const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov);
+    const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov, fitMode);
     c.minDistance = Math.max(150, fit * 0.65);
     c.maxDistance = fit * 2;
     c.enableDamping = true;
     c.autoRotate = !showMarkers && !reduced;
     c.autoRotateSpeed = 0.35;
     c.enabled = openingMarkerReveal === null;
-  }, [showMarkers, size.w, size.h, globeReady, openingMarkerReveal]);
+  }, [showMarkers, fitMode, size.w, size.h, globeReady, openingMarkerReveal]);
 
   // One-shot automatic Kauaʻi preview after a naturally completed Opening.
   // Waits only for the Kauaʻi marker itself to be visible — the remaining
@@ -364,7 +368,7 @@ export default function EarthGlobe({
     // No container tween competes with this flight. Debounce resize bursts,
     // preserving the live orientation and relative zoom rather than refocusing.
     const timer = window.setTimeout(() => {
-      const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov);
+      const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov, fitMode);
       const previous = cameraState.current;
       const newFocus = focus && appliedFocusId.current !== focus.id;
       const reset = !previous || previous.defaultId !== defaultViewId;
@@ -382,7 +386,7 @@ export default function EarthGlobe({
       cameraState.current = { fit, defaultId: defaultViewId };
     }, 120);
     return () => window.clearTimeout(timer);
-  }, [focus, defaultViewId, globeReady, size.w, size.h]);
+  }, [focus, defaultViewId, fitMode, globeReady, size.w, size.h]);
 
   const markers = useMemo<(Species | ArchiveTrace)[]>(
     () => (showMarkers ? [...species, ...ARCHIVE_TRACES] : []),
@@ -555,7 +559,7 @@ export default function EarthGlobe({
   }, [species, selectedId]);
 
   return (
-    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
+    <div ref={wrap} data-earth={fitMode} className="ea-globe-wrap absolute inset-0">
       {size.w > 0 && (
         <Globe
           ref={ref}
@@ -565,8 +569,8 @@ export default function EarthGlobe({
           globeImageUrl={texOk ? TEXTURE : null}
           bumpImageUrl={texOk ? BUMP : null}
           showAtmosphere
-          atmosphereColor="#a9c8dd"
-          atmosphereAltitude={0.16}
+          atmosphereColor={atmosphereColor}
+          atmosphereAltitude={globeAtmosphereAltitude(fitMode)}
           showGraticules={false}
           onGlobeReady={() => {
             setGlobeReady(true);
