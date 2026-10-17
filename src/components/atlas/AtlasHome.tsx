@@ -34,6 +34,8 @@ export function AtlasHome() {
   // completed Opening journey increments it (never Skip/Escape/recovery).
   const [autoPreview, setAutoPreview] = useState(0);
   const openingVisible = opening === "active" || opening === "fading";
+  const openingRef = useRef(opening);
+  openingRef.current = opening;
   const [selected, setSelected] = useState<Species | null>(null);
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
