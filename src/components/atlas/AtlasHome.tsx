@@ -241,30 +241,40 @@ export function AtlasHome() {
         </section>
       )}
 
-      {/* Exploring helpers */}
+      {/* Exploring helpers: vertical Featured Stories list + separate Back + hint */}
       {exploring && (
-        <div ref={helpers} inert={!!selected} aria-hidden={selected ? true : undefined} className={`ea-home-helpers absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center${selected ? " invisible" : ""}`}>
-          <p className="text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
-          <div className="flex max-w-[calc(100vw-2rem)] flex-wrap justify-center gap-2">
-            {SPECIES.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => choose(s)}
-                aria-label={`Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}`}
-                className="flex min-h-11 flex-col items-center justify-center whitespace-nowrap rounded-full border border-gold/50 px-5 py-1 text-sm leading-tight text-foreground transition-colors hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                <span>{s.commonName}</span>
-                <span className="text-[10px] text-muted-foreground">{s.preview.region}</span>
-              </button>
-            ))}
+        <>
+          <aside
+            ref={helpers}
+            inert={!!selected}
+            aria-hidden={selected ? true : undefined}
+            className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
+          >
+            <h2 className="ea-stories-heading">Featured Stories</h2>
+            <nav aria-label="Featured Stories" className="ea-stories-list">
+              {SPECIES.map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => choose(s)}
+                  aria-label={`Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}`}
+                  className="ea-stories-item flex min-h-11 flex-col items-start justify-center rounded-md border-l-2 border-gold/40 py-1 pl-4 pr-3 text-left leading-tight text-foreground transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <span className="text-sm">{s.commonName}</span>
+                  <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{s.preview.region}</span>
+                </button>
+              ))}
+            </nav>
             <button
               onClick={() => setMode("landing")}
-              className="min-h-11 rounded-full border border-border px-5 text-sm text-muted-foreground hover:text-foreground"
+              className="ea-back-home mt-4 min-h-11 self-start rounded-full border border-border px-5 text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              Back
+              Back to Home
             </button>
-          </div>
-        </div>
+          </aside>
+          <p className={`ea-globe-hint absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected ? " invisible" : ""}`}>
+            Drag to rotate · Scroll or pinch to zoom
+          </p>
+        </>
       )}
 
       {texError && (
