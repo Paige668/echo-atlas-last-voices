@@ -137,7 +137,7 @@
   /* Deeper, richer warm gold: card strips, chevrons and the archive icon. */
   --homepage-gold-deep: oklch(0.70 0.14 78);
   /* Headline accent: the approved museum gold for the word "echo". */
-  --homepage-headline-gold: #b18a42;
+  --homepage-headline-gold: #e2b65c;
   /* Living Voices: light fresh green for the future-chapter icon and accents. */
   --living-green: oklch(0.60 0.10 150);
   /* Frosted sage panel used by the chapter dropdown. */
