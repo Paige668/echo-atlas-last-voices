@@ -935,11 +935,11 @@
 .ea-reader-toc-panel { --toc-active: oklch(0.90 0.022 240); --toc-hover: oklch(0.945 0.012 240); position: absolute; z-index: 5; top: calc(100% + 6px); left: -8px; width: min(300px, calc(100vw - 48px)); border-radius: 16px; overflow: hidden; background: var(--reader-surface); border: 1px solid color-mix(in oklab, var(--homepage-ink) 12%, transparent); box-shadow: 0 22px 46px -28px color-mix(in oklab, var(--homepage-ink-strong) 46%, transparent); animation: ea-toc-in 160ms ease-out; }
 @keyframes ea-toc-in { from { opacity: 0; transform: translateY(-4px); } }
 .ea-reader-toc-list { max-height: min(288px, 44vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: oklch(0.30 0.035 245 / 0.28) transparent; list-style: none; margin: 0; padding: 5px; }
-.ea-reader-toc-panel:hover .ea-reader-toc-list, .ea-reader-toc-panel:focus-within .ea-reader-toc-list { scrollbar-color: oklch(0.30 0.035 245 / 0.62) transparent; }
+.ea-reader-toc-panel:hover .ea-reader-toc-list, .ea-reader-toc-panel:has(:focus-visible) .ea-reader-toc-list { scrollbar-color: oklch(0.30 0.035 245 / 0.62) transparent; }
 .ea-reader-toc-list::-webkit-scrollbar { width: 6px; }
 .ea-reader-toc-list::-webkit-scrollbar-track { background: transparent; }
 .ea-reader-toc-list::-webkit-scrollbar-thumb { border-radius: 9999px; background: oklch(0.30 0.035 245 / 0.28); }
-.ea-reader-toc-panel:hover .ea-reader-toc-list::-webkit-scrollbar-thumb, .ea-reader-toc-panel:focus-within .ea-reader-toc-list::-webkit-scrollbar-thumb { background: oklch(0.30 0.035 245 / 0.62); }
+.ea-reader-toc-panel:hover .ea-reader-toc-list::-webkit-scrollbar-thumb, .ea-reader-toc-panel:has(:focus-visible) .ea-reader-toc-list::-webkit-scrollbar-thumb { background: oklch(0.30 0.035 245 / 0.62); }
 .ea-reader-toc-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: left; font: inherit; font-size: 13px; color: var(--homepage-ink-strong); cursor: pointer; transition: background 160ms ease; }
 .ea-reader-toc-item:hover { background: var(--toc-hover); }
 .ea-reader-toc-item[aria-current="true"] { background: var(--toc-active); font-weight: 500; }
