@@ -687,13 +687,12 @@
   --focus-earth-opacity: .78;
   --focus-marker-opacity: .3;
   --focus-in: .38s; --focus-out: .28s;
-  /* Reversible presentation grade. Landing stays neutral (1 = no change);
-     Exploring lifts ocean saturation and sphere contrast. */
-  --earth-saturate: 1;
-  --earth-contrast: 1;
-  --earth-brightness: 1;
+  /* Reversible presentation grade shared by Landing and Exploring
+     (set all three to 1 to return to the neutral texture). */
+  --earth-saturate: 1.22;
+  --earth-contrast: 1.07;
+  --earth-brightness: 1.03;
 }
-.ea-globe-wrap[data-earth="exploring"] { --earth-saturate: 1.22; --earth-contrast: 1.07; --earth-brightness: 1.03; }
 .ea-globe-wrap::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 50%, var(--focus-tone), color-mix(in oklab, var(--focus-tone) 70%, transparent)); opacity: 0; transition: opacity var(--focus-out) ease; }
 .ea-globe-wrap > div { position: relative; z-index: 1; }
 .ea-globe-wrap canvas { filter: saturate(var(--earth-saturate)) contrast(var(--earth-contrast)) brightness(var(--earth-brightness)); transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
