@@ -54,7 +54,7 @@ describe("Opening progression rules", () => {
     expect(document.querySelector("iframe, audio, video")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByText("No other voice answered.")).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     act(() => vi.advanceTimersByTime(2000));
     expect(fading).toHaveBeenCalledTimes(1);
   });
@@ -68,7 +68,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
     expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
     expect(document.querySelector("iframe, audio, video")).toBeNull();
@@ -77,7 +77,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1999));
     expect(fading).not.toHaveBeenCalled();
@@ -90,7 +90,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { complete } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     act(() => vi.advanceTimersByTime(2000));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("data-fading", "true");
@@ -101,7 +101,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { complete } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     act(() => vi.advanceTimersByTime(2000));
     act(() => vi.advanceTimersByTime(1600));
     expect(complete).toHaveBeenCalledTimes(1);
@@ -112,7 +112,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(5100));
+    act(() => vi.advanceTimersByTime(3600));
     expect(screen.getByText("An archival song of the Kauaʻi ʻōʻō is preserved.")).toBeInTheDocument();
     expect(screen.queryByText("This was the song of the Kauaʻi ʻōʻō.")).toBeNull();
   });
