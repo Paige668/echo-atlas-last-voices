@@ -124,7 +124,7 @@ export function AtlasHome() {
     if (opening === "active") openingFinished.current = true;
     if (opening !== "closed" || !openingFinished.current) return;
     openingFinished.current = false;
-    home.current?.querySelector<HTMLElement>(".ea-home-helpers button")?.focus({ preventScroll: true });
+    home.current?.querySelector<HTMLElement>(".ea-stories button")?.focus({ preventScroll: true });
   }, [opening]);
 
   // Reserve the actual chrome height, including wrapped touch controls. Keep
@@ -166,7 +166,7 @@ export function AtlasHome() {
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`ea-globe-stage absolute inset-x-0 ${
-          exploring ? "md:left-[18%]" : "md:left-[30%]"
+          exploring ? "md:left-[300px]" : "md:left-[30%]"
         }`}
       >
         {webgl && (
