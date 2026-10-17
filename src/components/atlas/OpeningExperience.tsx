@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowRight, ExternalLink, Headphones } from "lucide-react";
+import { ExternalLink, Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OPENING_REVELATION_MS, OPENING_SILENCE_MS } from "@/lib/opening-state";
 import "./opening.css";
 
-type Stage = "invitation" | "silence" | "revelation";
+// Voice playback is gated: no directly playable, rights-cleared asset exists.
+// This disclosure is not a silent Voice scene or a simulated player.
+type Stage = "invitation" | "audio-unavailable" | "silence" | "revelation";
 const ARCHIVE_URL = "https://macaulaylibrary.org/asset/228099";
 
 export function OpeningExperience({
   onComplete,
   onFading,
 }: {
-  /** Fires when the final crossfade begins (globe revealed beneath). */
+  /** Completes the handoff after the final crossfade, or on skip. */
   onComplete: () => void;
   /** Fires when the overlay should start fading out. */
   onFading: () => void;
@@ -20,6 +22,13 @@ export function OpeningExperience({
   const [silent, setSilent] = useState(false);
   const [fading, setFading] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const completed = useRef(false);
+
+  function finish() {
+    if (completed.current) return;
+    completed.current = true;
+    onComplete();
+  }
 
   useEffect(() => {
     const heading = root.current?.querySelector<HTMLElement>("[data-opening-focus]");
@@ -41,6 +50,19 @@ export function OpeningExperience({
   }, [stage, onFading]);
 
   useEffect(() => {
+    if (!fading) return;
+    // No transition event is emitted when reduced motion removes the fade.
+    // A fallback also keeps exploration reachable if a browser drops the event.
+    const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : 1600;
+    const timer = window.setTimeout(() => {
+      if (completed.current) return;
+      completed.current = true;
+      onComplete();
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [fading, onComplete]);
+
+  useEffect(() => {
     const containFocus = (event: FocusEvent) => {
       if (event.target instanceof Node && !root.current?.contains(event.target)) {
         root.current?.querySelector<HTMLElement>("[data-opening-focus]")?.focus({ preventScroll: true });
@@ -54,7 +76,7 @@ export function OpeningExperience({
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      onComplete();
+      finish();
     }
     if (event.key !== "Tab") return;
     const controls = Array.from(root.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []);
@@ -80,31 +102,31 @@ export function OpeningExperience({
       data-fading={fading || undefined}
       onKeyDown={handleKeys}
       onTransitionEnd={(e) => {
-        if (fading && e.target === root.current) onComplete();
+        if (fading && e.target === root.current) finish();
       }}
     >
       <div className="ea-opening-top">
         <span className="ea-opening-brand">Echo Atlas</span>
-        <Button variant="ghost" className="ea-opening-quiet" onClick={onComplete}>Skip Opening</Button>
+        <Button variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
       </div>
       <section key={stage} className="ea-opening-content ea-opening-beat">
         <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus>
           {stage === "invitation" && "Some voices are never heard again."}
+          {stage === "audio-unavailable" && "Audio is not available here yet."}
           {stage === "silence" && "No other voice answered."}
           {stage === "revelation" && (silent ? "An archival song of the Kauaʻi ʻōʻō is preserved." : "This was the song of the Kauaʻi ʻōʻō.")}
         </h1>
         {stage === "invitation" && (
           <div className="ea-opening-actions">
-            <Button className="ea-opening-primary" onClick={() => setStage("silence")}><Headphones aria-hidden="true" />Listen</Button>
+            <Button className="ea-opening-primary" onClick={() => setStage("audio-unavailable")}><Headphones aria-hidden="true" />Listen</Button>
             <Button variant="ghost" className="ea-opening-quiet" onClick={() => { setSilent(true); setStage("silence"); }}>Explore without sound</Button>
-            {/* No rights-cleared, directly controllable recording is available, so the
-                Cornell archive is a small secondary link — never the main experience. */}
-            <Button asChild variant="link" className="ea-opening-source">
-              <a href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer">
-                Archival recording at Cornell Macaulay Library <ExternalLink aria-hidden="true" />
-              </a>
-            </Button>
           </div>
+        )}
+        {stage === "audio-unavailable" && (
+          <>
+            <p className="ea-opening-description">A directly playable archival recording with confirmed website playback rights is not yet available. No audio is playing.</p>
+            <Button variant="ghost" className="ea-opening-quiet" onClick={() => { setSilent(true); setStage("silence"); }}>Explore without sound</Button>
+          </>
         )}
         {stage === "revelation" && (
           <>

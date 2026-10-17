@@ -26,7 +26,7 @@
 .ea-opening .ea-opening-quiet { color: var(--opening-muted); background: transparent; border-radius: 4px; min-height: 44px; height: auto; white-space: normal; }
 .ea-opening .ea-opening-quiet:hover { color: var(--opening-ink); background: color-mix(in oklab, var(--opening-ink) 6%, transparent); }
 .ea-opening-content { width: min(100%, 720px); min-height: 100dvh; margin: auto; padding: 112px 32px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 32px; }
-.ea-opening h1 { font-family: var(--font-display); font-size: 52px; line-height: 1.12; font-weight: 400; max-width: 620px; outline: none; text-shadow: 0 0 32px oklch(0.60 0.04 240 / 0.35); }
+.ea-opening h1 { font-family: var(--font-sans); font-size: 46px; line-height: 1.25; font-weight: 400; letter-spacing: 0; max-width: 620px; overflow-wrap: break-word; outline: none; text-shadow: 0 0 32px oklch(0.60 0.04 240 / 0.35); }
 .ea-opening h1:focus-visible { outline: 1px solid color-mix(in oklab, var(--opening-ink) 25%, transparent); outline-offset: 12px; }
 .ea-opening-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 12px; }
 .ea-opening .ea-opening-primary { border-radius: 999px; min-height: 48px; height: auto; padding: 12px 32px; box-shadow: none; white-space: normal; }
@@ -34,14 +34,14 @@
 .ea-opening .ea-opening-source { color: var(--opening-accent); text-decoration: underline; text-underline-offset: 4px; height: auto; min-height: 44px; white-space: normal; background: transparent; font-size: 12px; }
 .ea-opening .ea-opening-source:hover { color: var(--opening-ink); }
 .ea-opening-context { display: grid; gap: 6px; font-size: 12px; line-height: 1.6; color: var(--opening-muted); }
-.ea-opening-extinct { font-family: var(--font-display); font-size: 28px; }
+.ea-opening-extinct { font-family: var(--font-sans); font-size: 26px; line-height: 1.35; font-weight: 400; }
 .ea-opening-beat { animation: ea-opening-enter 1.1s ease both; }
 @keyframes ea-opening-enter { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 600px) {
   .ea-opening-top { padding: 16px; gap: 8px; }
   .ea-opening-brand { font-size: 22px; }
   .ea-opening-content { padding: 100px 24px 40px; gap: 24px; }
-  .ea-opening h1 { font-size: 38px; }
+  .ea-opening h1 { font-size: 32px; }
   .ea-opening-extinct { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {

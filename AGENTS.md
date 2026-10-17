@@ -17,3 +17,4 @@
 - Produce Earth texture calibrations offline with a geographic land guard and deterministic pixel math, serve a separately named CDN asset, and retain an explicit original-texture switch; this preserves recoverability and avoids runtime effects or generated geography.
 - Keep external photograph fallback metadata on archive records and render source links without fetching the media; scope link focus handling and edge guards to those records so other markers and previews remain unchanged.
 - Keep first-visit Opening in an isolated overlay with safe storage helpers and a single completion handoff to AtlasHome exploring mode; keep the existing globe mounted and inert beneath it to avoid rebuilding WebGL or altering existing navigation.
+- Gate Opening Voice playback on an authorized direct audio asset; keep unavailable-audio disclosure distinct from the silent narrative so Listen never simulates playback or silently advances.
