@@ -37,8 +37,9 @@ export function AtlasHome() {
   const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
   const [focusReq, setFocusReq] = useState<{ species: Species; id: number } | null>(null);
+  const focusSequence = useRef(0);
   const requestFocus = useCallback((s: Species | undefined) => {
-    if (s) setFocusReq((prev) => ({ species: s, id: (prev?.id ?? 0) + 1 }));
+    if (s) setFocusReq({ species: s, id: ++focusSequence.current });
   }, []);
   const choose = useCallback(
     (s: Species) => {

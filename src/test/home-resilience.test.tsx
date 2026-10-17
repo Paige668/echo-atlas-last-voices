@@ -25,6 +25,13 @@ describe("B01 homepage access", () => {
     expect(camera.props.defaultViewId).toBe(2);
     expect(camera.props.focus).toBeNull();
     expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Open story: Kaua/ }));
+    expect(camera.props.focus?.id).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
+    fireEvent.click(screen.getByRole("button", { name: "Replay Opening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip Opening" }));
+    fireEvent.click(screen.getByRole("button", { name: /Open story: Kaua/ }));
+    expect(camera.props.focus?.id).toBe(3);
   });
   it("returning visitor never mounts Opening and can explore while Earth is still initializing", async () => {
     localStorage.setItem("ea_opening_seen", "true");
