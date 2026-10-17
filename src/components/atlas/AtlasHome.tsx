@@ -313,9 +313,9 @@ export function AtlasHome() {
         <>
           <aside
             ref={helpers}
-            inert={!!selected}
-            aria-hidden={selected ? true : undefined}
-            className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
+            inert={!!selected || peek}
+            aria-hidden={selected || peek ? true : undefined}
+            className={`ea-stories absolute z-20${selected || peek ? " invisible" : ""}`}
           >
             <h2 className="ea-stories-heading">Featured Stories</h2>
             <nav aria-label="Featured Stories" className="ea-stories-list" data-active-story={hoveredStory ?? undefined} onPointerLeave={() => setHoveredStory(null)}>
@@ -325,7 +325,7 @@ export function AtlasHome() {
                   key={s.id}
                   data-expanded={hoveredStory === s.id || undefined}
                   onPointerEnter={(event) => {
-                    if (event.pointerType !== "mouse" || openingVisible || selected || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
+                    if (event.pointerType !== "mouse" || openingVisible || selected || peek || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
                     setHoveredStory(s.id);
                     setFocusReq({ species: s, id: ++focusSequence.current, source: "featured-hover" });
                   }}
@@ -358,7 +358,7 @@ export function AtlasHome() {
           </p>
           <button
             onClick={() => { setHoveredStory(null); setMode("landing"); }}
-            className={`ea-back-home-link${selected ? " invisible" : ""}`}
+            className={`ea-back-home-link${selected || peek ? " invisible" : ""}`}
           >
             <ArrowLeft className="ea-back-home-link-icon" aria-hidden="true" />
             <span>Back to Home</span>
