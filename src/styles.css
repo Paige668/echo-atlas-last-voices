@@ -1016,3 +1016,11 @@
 .ea-trace[data-archive-preview="on"] .ea-trace-name,
 .ea-trace[data-archive-preview="on"] .ea-trace-region,
 .ea-trace[data-archive-preview="on"] .ea-trace-line { white-space: normal; }
+
+/* Temporary Earth style comparison picker */
+.ea-earth-style-picker { position: fixed; right: 24px; top: 64px; z-index: 40; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: color-mix(in oklab, var(--background) 62%, transparent); border: 1px solid color-mix(in oklab, var(--border) 80%, transparent); backdrop-filter: blur(12px); box-shadow: 0 6px 20px -10px rgb(15 30 50 / 0.35); }
+.ea-earth-style-picker button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted-foreground); transition: background .2s, color .2s; white-space: nowrap; }
+.ea-earth-style-picker button span { font-size: 10px; opacity: .7; }
+.ea-earth-style-picker button:hover { color: var(--foreground); }
+.ea-earth-style-picker button[data-active] { background: var(--foreground); color: var(--background); }
+@media (max-width: 640px) { .ea-earth-style-picker { left: 8px; right: 8px; top: auto; bottom: 8px; justify-content: space-between; } .ea-earth-style-picker button { padding: 6px 8px; font-size: 11px; } }
