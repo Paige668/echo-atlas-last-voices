@@ -1,6 +1,7 @@
 # Build 05A.2
 # Opening Visual Refinement · Version A
 - [x] Rajdhani Light (300) on cinematic Opening statements only; Dark Ocean Horizon background replaces the concentric ripple motif; Voice scene keeps a single glowing wave line (rings removed); scene order, first-visit, Replay/Skip, Earth crossfade unchanged. 18 tests pass, build OK, browser-verified invitation/voice/earth handoff with no page errors.
+- [x] Locked Rajdhani across all Opening text except the serif wordmark; extended "No other voice answered." to 1.6s rise + ~3.5s readable hold (OPENING_SILENCE_MS 5100); strengthened the horizon to four visible misty bands with a soft glow. 18 tests pass, build OK, browser-verified with no page errors.
 # Stage 7 · Opening corrections
 - [x] Simplified invitation; Manrope narrative titles scoped to Opening, wordmark/dark atmosphere unchanged; credits and archive link only in Revelation.
 - [x] Inspected audio/rights: no direct audio asset or direct-playback/editing authorization. Listen shows an honest unavailable-audio disclosure, waits for the silent choice, and never plays a waveform or auto-advances. 17 tests pass; desktop 1056×640 and mobile 390×844 verified, including repeated replay, Skip/Escape, returning visits and reduced-motion handoff; no page errors, build OK. Stage 6 code unchanged.

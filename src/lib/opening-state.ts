@@ -1,5 +1,6 @@
 export const OPENING_SEEN_KEY = "ea_opening_seen";
-export const OPENING_SILENCE_MS = 1250;
+// Silence scene: 1.6s text rise + ~3.5s fully readable hold before the fade.
+export const OPENING_SILENCE_MS = 5100;
 export const OPENING_REVELATION_MS = 2000;
 
 type OpeningStorage = Pick<Storage, "getItem" | "setItem">;
