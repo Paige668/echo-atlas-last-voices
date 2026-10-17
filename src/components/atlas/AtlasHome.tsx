@@ -181,7 +181,7 @@ export function AtlasHome() {
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`ea-globe-stage absolute inset-x-0 ${
-          exploring ? "md:left-[300px]" : "md:left-[30%]"
+          exploring ? "md:left-[380px]" : "md:left-[30%]"
         }`}
       >
         {webgl && (

@@ -375,7 +375,9 @@ export default function EarthGlobe({
         g.pointOfView({ lat: focus.species.anchor.lat - 4, lng: focus.species.anchor.lng, altitude: fit / 100 - 1 }, reduced ? 0 : 1800);
       } else if (reset || previous.fit !== fit) {
         const distance = reset ? fit : resizedGlobeDistance((pov.altitude + 1) * 100, previous.fit, fit);
-        g.pointOfView({ ...pov, altitude: distance / 100 - 1 }, 0);
+        // Explicit default requests restore the reference composition
+        // (Africa / Europe / Asia facing); resize keeps the live orientation.
+        g.pointOfView(reset ? { lat: 14, lng: 20, altitude: distance / 100 - 1 } : { ...pov, altitude: distance / 100 - 1 }, 0);
       }
       cameraState.current = { fit, defaultId: defaultViewId };
     }, 120);
