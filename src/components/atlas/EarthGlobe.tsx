@@ -306,6 +306,48 @@ export default function EarthGlobe({
     c.enabled = openingMarkerReveal === null;
   }, [showMarkers, size.w, size.h, globeReady, openingMarkerReveal]);
 
+  // One-shot automatic Kauaʻi preview after a naturally completed Opening.
+  // Waits only for the Kauaʻi marker itself to be visible — the remaining
+  // markers keep their existing background reveal. Never re-fires from
+  // rerenders: the nonce changes only on a new natural completion.
+  useEffect(() => {
+    if (!autoPreviewNonce || !globeReady || !showMarkers || openingMarkerReveal !== null) return;
+    let frame = 0;
+    let active = true;
+    let shown = false;
+    const start = Date.now();
+    const removeDismissal = () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKey, true);
+    };
+    const hideAuto = () => { markerPreview.current.get("kauai-oo")?.hide(); removeDismissal(); };
+    const onPointerDown = (e: Event) => {
+      const el = markerElements.current.get("kauai-oo");
+      if (el && e.target instanceof Node && el.contains(e.target)) return;
+      hideAuto();
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") hideAuto(); };
+    const tryShow = () => {
+      if (!active || shown) return;
+      const el = markerElements.current.get("kauai-oo");
+      const rect = el?.querySelector("button")?.getBoundingClientRect();
+      if (el && el.style.opacity !== "0" && rect && rect.width > 0) {
+        shown = true;
+        markerPreview.current.get("kauai-oo")?.show();
+        document.addEventListener("pointerdown", onPointerDown, true);
+        document.addEventListener("keydown", onKey, true);
+        return;
+      }
+      if (Date.now() - start < 4000) frame = window.requestAnimationFrame(tryShow);
+    };
+    frame = window.requestAnimationFrame(tryShow);
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(frame);
+      if (shown) hideAuto();
+    };
+  }, [autoPreviewNonce, globeReady, showMarkers, openingMarkerReveal]);
+
   // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
     const g = ref.current;
