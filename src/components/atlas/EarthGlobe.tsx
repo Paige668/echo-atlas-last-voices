@@ -413,6 +413,11 @@ export default function EarthGlobe({
     const dismiss = () => {
       cancelled = true;
       window.cancelAnimationFrame(frame);
+      if (hoverFlight.current && appliedFocusId.current === request.id) {
+        const g = ref.current;
+        if (g) g.pointOfView(g.pointOfView(), 0);
+        hoverFlight.current = false;
+      }
       if (shown) {
         markerPreview.current.get(id)?.hide();
         const el = markerElements.current.get(id);
