@@ -8,6 +8,7 @@ import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader } from "./ArchiveReader";
 import { ChapterSwitcher } from "./ChapterSwitcher";
 import { LivingVoices } from "./LivingVoices";
+import echoAtlasLogo from "@/assets/echo-atlas-logo-refined.png";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -243,7 +244,9 @@ export function AtlasHome() {
 
       {/* Header */}
       <header ref={header} className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
-        <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
+        <span className="shrink-0">
+          <img src={echoAtlasLogo} alt="Echo Atlas" width={1521} height={259} className="block h-auto w-[156px] md:w-[210px]" />
+        </span>
         <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           <ChapterSwitcher onLivingVoices={() => setLiving(true)} />
           <span className="ea-header-divider" aria-hidden="true" />

@@ -1,4 +1,5 @@
 # Archive · exhibition cards
+- [x] Refined and installed the horizontal bird-letter homepage logo and matching favicon; verified clear desktop/tablet/mobile headers, Exploring/return navigation, 20 regression tests and clean automatic build.
 - [x] Replace long summaries with 2–3 existing-information highlights and retain key facts, sources and Featured Story links.
 - [x] Move navigation to circular side arrows; all 15 records verified at 1440×900, 1102×637, 834×1112 and 390×844 with images loaded, source URLs retained, no desktop/tablet overflow or runtime errors. All three Enter Story/return flows preserve index; 72 tests pass and automatic build is clean.
 
