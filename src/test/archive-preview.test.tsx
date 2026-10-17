@@ -1,0 +1,80 @@
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import EarthGlobe from "@/components/atlas/EarthGlobe";
+import { SPECIES } from "@/data/species";
+import { ARCHIVE_TRACES } from "@/data/archiveTraces";
+
+const camera = vi.hoisted(() => ({ pov: { lat: 14, lng: 20, altitude: 3 }, listeners: new Set<() => void>() }));
+vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props: { onGlobeReady: () => void; htmlElementsData: object[]; htmlElement: (d: object) => HTMLElement }, ref) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const markers = useRef<HTMLDivElement>(null);
+  const elements = useMemo(() => props.htmlElementsData.map(props.htmlElement), [props.htmlElementsData, props.htmlElement]);
+  useImperativeHandle(ref, () => ({
+    renderer: () => ({ domElement: canvas.current, getContext: () => ({ getExtension: () => null }) }),
+    lights: () => [], camera: () => ({ fov: 50 }),
+    controls: () => ({ addEventListener: (_: string, fn: () => void) => camera.listeners.add(fn), removeEventListener: (_: string, fn: () => void) => camera.listeners.delete(fn) }),
+    pointOfView: (next?: typeof camera.pov, duration?: number) => {
+      if (!next) return { ...camera.pov };
+      if (duration === 0) camera.pov = { ...next };
+    },
+  }));
+  useEffect(() => { markers.current?.replaceChildren(...elements); }, [elements]);
+  useEffect(() => { props.onGlobeReady(); }, []);
+  return <><canvas ref={canvas} /><div ref={markers} /></>;
+}) }));
+beforeEach(() => {
+  vi.useFakeTimers();
+  camera.pov = { lat: 14, lng: 20, altitude: 3 };
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 300, right: 340, top: 300, bottom: 340, width: 40, height: 40, x: 300, y: 300, toJSON: () => ({}) });
+  vi.stubGlobal("ResizeObserver", class {
+    constructor(private callback: (entries: { contentRect: { width: number; height: number } }[]) => void) {}
+    observe() { this.callback([{ contentRect: { width: 800, height: 600 } }]); }
+    disconnect() {}
+  });
+});
+afterEach(() => { cleanup(); camera.listeners.clear(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+const base = { species: SPECIES, showMarkers: true, selectedId: null, onSelect: vi.fn(), onReady: vi.fn(), onTextureError: vi.fn() };
+const records = [...SPECIES, ...ARCHIVE_TRACES];
+const request = (record: typeof records[number], id: number) => ({ species: record, id, source: "archive-peek" as const });
+const settle = (record: typeof records[number]) => { camera.pov = { ...camera.pov, lat: record.anchor.lat - 4, lng: record.anchor.lng }; act(() => vi.advanceTimersByTime(48)); };
+describe("Archive one-shot existing previews", () => {
+  it.each(records)("waits for $commonName to settle, opens one existing preview, and does not reopen after dismissal", record => {
+    const { rerender } = render(<EarthGlobe {...base} focus={request(record, 1)} archivePreviewRequestId={1} />);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+    settle(record);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(1);
+    expect(document.querySelector(`[data-opening-marker="${record.id}"]`)?.getAttribute("data-preview")).toBe("on");
+    fireEvent.pointerDown(document.body);
+    rerender(<EarthGlobe {...base} focus={request(record, 1)} archivePreviewRequestId={1} featuredHoverId={record.id} />);
+    act(() => vi.advanceTimersByTime(3000));
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+  });
+  it("manual input cancels a pending preview; returning cancels the next request", () => {
+    const record = SPECIES[0];
+    if (!record) throw new Error("Missing Kauaʻi");
+    const { rerender } = render(<EarthGlobe {...base} focus={request(record, 1)} archivePreviewRequestId={1} />);
+    act(() => vi.advanceTimersByTime(150));
+    act(() => camera.listeners.forEach(fn => fn()));
+    settle(record);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+    rerender(<EarthGlobe {...base} focus={request(record, 2)} archivePreviewRequestId={2} />);
+    rerender(<EarthGlobe {...base} focus={null} archivePreviewRequestId={null} />);
+    act(() => vi.advanceTimersByTime(3000));
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+  });
+  it("rapid retarget opens only the latest record and return hides it", () => {
+    const first = records[0], last = records[14];
+    if (!first || !last) throw new Error("Missing records");
+    const { rerender } = render(<EarthGlobe {...base} focus={request(first, 1)} archivePreviewRequestId={1} />);
+    act(() => vi.advanceTimersByTime(150));
+    rerender(<EarthGlobe {...base} focus={request(last, 2)} archivePreviewRequestId={2} />);
+    act(() => vi.advanceTimersByTime(150));
+    settle(last);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(1);
+    expect(document.querySelector(`[data-opening-marker="${last.id}"]`)?.getAttribute("data-preview")).toBe("on");
+    rerender(<EarthGlobe {...base} focus={null} archivePreviewRequestId={null} />);
+    expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
+  });
+});
