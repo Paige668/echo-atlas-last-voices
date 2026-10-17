@@ -3,6 +3,9 @@
 // with Pending/Rejected license status may be referenced as embedded media.
 import ledger from "@/assets/usnm-ledger.jpg.asset.json";
 import ledgerDetail from "@/assets/usnm-ledger-detail.jpg.asset.json";
+import kauaiPhoto from "@/assets/kauai-oo-usfws.jpg.asset.json";
+import thylacinePhoto from "@/assets/thylacine-beaumaris-1936.jpg.asset.json";
+import georgePhoto from "@/assets/lonesome-george-2006.jpg.asset.json";
 
 export type SourceRef = { label: string; url: string };
 
@@ -28,6 +31,8 @@ export type Species = {
   status: string;
   /** Compact globe-marker preview (region label + one short line). */
   preview: { region: string; line: string };
+  /** Circular Featured Stories thumbnail — approved, hosted archival image. */
+  thumbnail: { src: string; alt: string };
   statusNote: string;
   classification: string[];
   classificationNote: string;
@@ -77,6 +82,7 @@ export const SPECIES: Species[] = [
     authority: "Cassin, 1855",
     location: "Kauaʻi, Hawaiʻi",
     preview: { region: "Kauaʻi, Hawaiʻi", line: "A voice preserved in time." },
+    thumbnail: { src: kauaiPhoto.url, alt: "Kauaʻi ʻōʻō, archival photograph" },
     anchor: {
       lat: 22.0770501,
       lng: -159.5468903,
@@ -179,6 +185,7 @@ export const SPECIES: Species[] = [
     authority: "Temminck, 1824",
     location: "Tasmania, Australia",
     preview: { region: "Tasmania, Australia", line: "Its image survives in rare historical film." },
+    thumbnail: { src: thylacinePhoto.url, alt: "Thylacine, archival photograph" },
     anchor: {
       lat: -42.8821,
       lng: 147.3272,
@@ -209,6 +216,7 @@ export const SPECIES: Species[] = [
     authority: "Günther, 1877",
     location: "Pinta Island, Galápagos, Ecuador",
     preview: { region: "Pinta Island, Galápagos", line: "The last known pure Pinta tortoise." },
+    thumbnail: { src: georgePhoto.url, alt: "Lonesome George, archival photograph" },
     anchor: {
       lat: 0.5858,
       lng: -90.7553,
