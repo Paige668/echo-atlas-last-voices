@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, openingMarkerCount, onOpeningResume } from "@/lib/opening-state";
+import echoAtlasLogo from "@/assets/echo-atlas-logo-refined-v3.png";
 import "./opening.css";
 
 // External listening is optional; timed narrative beats never represent playback.
@@ -130,7 +131,7 @@ export function OpeningExperience({
     <div
       ref={root}
       className="ea-opening"
-      style={{ "--opening-bird-duration": `${OPENING_BIRD_MS}ms`, "--opening-earth-fade-duration": `${OPENING_BIRD_MS + OPENING_BIRD_APPEAR_MS}ms` } as CSSProperties}
+      style={{ "--opening-bird-duration": `${OPENING_BIRD_MS}ms`, "--opening-earth-fade-duration": `${OPENING_BIRD_MS + OPENING_BIRD_APPEAR_MS}ms`, "--opening-slogan-delay": `${OPENING_BIRD_APPEAR_MS}ms`, "--opening-slogan-duration": `${OPENING_BIRD_FLIGHT_MS}ms` } as CSSProperties}
       role="dialog"
       aria-modal="true"
       aria-labelledby="ea-opening-title"
@@ -149,17 +150,18 @@ export function OpeningExperience({
         </svg>
         <span className="ea-opening-light-trace" />
       </div>}
+      {stage === "journey" && <p className="ea-opening-slogan">Every life leaves an echo.</p>}
 
       <div className="ea-opening-top">
-        <span className="ea-opening-brand">Echo Atlas</span>
+        <span className="ea-opening-brand"><img src={echoAtlasLogo} alt="Echo Atlas" width={1521} height={259} /></span>
         <Button variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
       </div>
       <section key={stage === "journey" ? "revelation" : stage} className="ea-opening-content">
         <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus className="ea-opening-beat">
           {stage === "invitation" && "Some voices are never heard again."}
           {stage === "voice" && "A single voice, calling into the dark."}
-          {stage === "silence" && "No other voice answered."}
-          {(stage === "revelation" || stage === "journey") && "This was the song of the Kauaʻi ʻōʻō."}
+          {stage === "silence" && "No other bird of its kind answered."}
+          {(stage === "revelation" || stage === "journey") && "This was the song of the Kauaʻi ʻōʻō, a forest bird."}
         </h1>
         {stage === "invitation" && (
           <div className="ea-opening-actions ea-opening-beat-late">

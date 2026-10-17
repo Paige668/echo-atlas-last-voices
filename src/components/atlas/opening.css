@@ -28,6 +28,18 @@
 }
 .ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve var(--opening-bird-duration) linear both; }
 .ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace var(--opening-bird-duration) linear both; }
+.ea-opening-slogan {
+  position: fixed; top: max(104px, 18dvh); left: 24px; right: 24px;
+  margin: 0; text-align: center; pointer-events: none;
+  font-family: "Rajdhani", var(--font-sans); font-size: 30px; line-height: 1.35; font-weight: 300;
+  color: var(--homepage-ink); opacity: 0;
+  animation: ea-opening-slogan var(--opening-slogan-duration) ease-in-out var(--opening-slogan-delay) both;
+}
+/* 250ms entrance, 2000ms readable hold, 250ms exit within the 2500ms flight. */
+@keyframes ea-opening-slogan {
+  0%, 100% { opacity: 0; transform: translateY(4px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+}
 /* 3000ms appearance, 2500ms flight, 500ms dissolve (6000ms total).
    Retain the original start, waypoint and Kauaʻi destination. */
 @keyframes ea-opening-flight {
@@ -112,7 +124,8 @@
 }
 
 .ea-opening-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 40px; }
-.ea-opening-brand { font-family: var(--font-display); font-size: 24px; }
+.ea-opening-brand { display: flex; align-items: center; width: 102px; height: 36px; flex-shrink: 0; }
+.ea-opening-brand img { display: block; width: 100%; height: auto; }
 .ea-opening .ea-opening-quiet { color: var(--opening-muted); background: transparent; border-radius: 4px; min-height: 44px; height: auto; white-space: normal; }
 .ea-opening .ea-opening-quiet:hover { color: var(--opening-ink); background: color-mix(in oklab, var(--opening-ink) 6%, transparent); }
 .ea-opening-content { position: relative; width: min(100%, 720px); min-height: 100dvh; margin: auto; padding: 112px 32px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 40px; }
@@ -165,7 +178,8 @@
 
 @media (max-width: 600px) {
   .ea-opening-top { padding: 16px; gap: 8px; }
-  .ea-opening-brand { font-size: 22px; }
+  .ea-opening-brand { width: 92px; height: 33px; }
+  .ea-opening-slogan { font-size: 24px; }
   .ea-opening-content { padding: 100px 24px 40px; gap: 32px; }
   .ea-opening h1 { font-size: 30px; }
   .ea-opening-extinct { font-size: 22px; }
@@ -174,7 +188,7 @@
   .ea-opening-beat, .ea-opening-beat-late { animation: none; }
   .ea-opening-currents, .ea-opening-horizon, .ea-opening-wave { animation: none; }
   .ea-opening { transition: none; }
-  .ea-opening-flight { display: none; }
+  .ea-opening-flight, .ea-opening-slogan { display: none; }
   .ea-opening-veil, .ea-opening-content { transition: none; }
   [data-opening-reveal="visible"], [data-opening-reveal="kauai"] .ea-marker-dot { animation: none; }
 }

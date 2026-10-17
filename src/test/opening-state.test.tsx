@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
-import { hasSeenOpening, markOpeningSeen, OPENING_JOURNEY_MS, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, OPENING_JOURNEY_MS, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_SLOGAN_HOLD_MS, OPENING_SLOGAN_FADE_MS } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
@@ -37,6 +37,12 @@ describe("Opening visit rules", () => {
 });
 
 describe("Opening progression rules", () => {
+  it("holds the slogan for two seconds within the unchanged bird flight", () => {
+    expect(OPENING_SLOGAN_HOLD_MS).toBe(2000);
+    expect(OPENING_BIRD_APPEAR_MS).toBe(3000);
+    expect(OPENING_BIRD_FLIGHT_MS).toBe(2500);
+    expect(OPENING_SLOGAN_FADE_MS * 2 + OPENING_SLOGAN_HOLD_MS).toBe(OPENING_BIRD_FLIGHT_MS);
+  });
   it("reduced motion preserves narrative beats but reveals all markers immediately at handoff", () => {
     vi.useFakeTimers();
     vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
