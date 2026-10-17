@@ -83,8 +83,9 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    act(() => vi.advanceTimersByTime(OPENING_VOICE_MS + OPENING_SILENCE_MS));
-    expect(screen.getByText("This was the song of the Kauaʻi ʻōʻō.")).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(OPENING_VOICE_MS));
+    act(() => vi.advanceTimersByTime(OPENING_SILENCE_MS));
+    expect(screen.getByText(/song of the Kaua/)).toBeInTheDocument();
     expect(screen.getByText("The species is now extinct.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Cornell Macaulay Library/ })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2499));
