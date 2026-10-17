@@ -15,27 +15,30 @@
   transition: opacity 1.4s ease;
 }
 .ea-opening[data-fading="true"] { opacity: 0; pointer-events: none; }
-.ea-opening-veil { --opening-ocean-dark: #071019; position: fixed; inset: 0; background: var(--opening-ocean-dark); transition: opacity 4.8s cubic-bezier(.4,0,.2,1); }
+.ea-opening-veil { --opening-ocean-dark: #071019; position: fixed; inset: 0; background: var(--opening-ocean-dark); transition: opacity var(--opening-earth-fade-duration) cubic-bezier(.4,0,.2,1); }
 .ea-opening[data-journey="true"] .ea-opening-veil { opacity: 0; }
 .ea-opening[data-journey="true"] .ea-opening-content { opacity: 0; transition: opacity .45s ease; }
-.ea-opening[data-journey="true"] .ea-opening-top { color: var(--homepage-ink); transition: color 4.8s ease; }
-.ea-opening[data-journey="true"] .ea-opening-quiet { color: var(--homepage-ink); transition: color 4.8s ease; }
+.ea-opening[data-journey="true"] .ea-opening-top { color: var(--homepage-ink); transition: color var(--opening-earth-fade-duration) ease; }
+.ea-opening[data-journey="true"] .ea-opening-quiet { color: var(--homepage-ink); transition: color var(--opening-earth-fade-duration) ease; }
 .ea-opening-flight {
   position: fixed; left: 0; top: 0; width: 120px; height: 80px;
   color: var(--opening-memory-light); pointer-events: none;
   filter: drop-shadow(var(--opening-memory-shadow));
-  animation: ea-opening-flight 2.4s cubic-bezier(.3,.1,.3,1) both;
+  animation: ea-opening-flight var(--opening-bird-duration) linear both;
 }
-.ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve 2.4s ease both; }
-.ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace 2.4s ease both; }
+.ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve var(--opening-bird-duration) linear both; }
+.ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace var(--opening-bird-duration) linear both; }
+/* 1300ms appearance, 2500ms flight, 500ms dissolve (4300ms total).
+   Retain the original start, waypoint and Kauaʻi destination. */
 @keyframes ea-opening-flight {
-  0% { opacity: 0; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); }
-  22% { opacity: .85; transform: translate(calc(49vw - 60px), calc(46dvh - 40px)) scale(1) rotate(-5deg); }
-  83% { opacity: .7; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.22) rotate(8deg); }
+  0% { opacity: 0; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); animation-timing-function: ease-in-out; }
+  30.232558% { opacity: .85; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); animation-timing-function: cubic-bezier(.42,0,.7,.65); }
+  50% { opacity: .85; transform: translate(calc(49vw - 60px), calc(46dvh - 40px)) scale(1) rotate(-5deg); animation-timing-function: cubic-bezier(.3,.35,.2,1); }
+  88.372093% { opacity: .7; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.22) rotate(8deg); animation-timing-function: ease-out; }
   100% { opacity: 0; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.12) rotate(8deg); }
 }
-@keyframes ea-opening-bird-dissolve { 0%, 65% { opacity: .72; } 88%, 100% { opacity: 0; } }
-@keyframes ea-opening-trace { 0%, 65% { opacity: 0; } 84% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes ea-opening-bird-dissolve { 0%, 88.372093% { opacity: .72; animation-timing-function: ease-out; } 100% { opacity: 0; } }
+@keyframes ea-opening-trace { 0%, 88.372093% { opacity: 0; } 94% { opacity: .9; } 100% { opacity: 0; } }
 /* Opening-only decoration: hemisphere visibility remains owned by the globe.
    Visibility/inert also gate descendants whose normal buttons use pointer-events:auto. */
 [data-opening-reveal="hidden"] { visibility: hidden !important; pointer-events: none !important; }

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, openingMarkerCount } from "@/lib/opening-state";
+import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, openingMarkerCount } from "@/lib/opening-state";
 import "./opening.css";
 
 // External listening is optional; timed narrative beats never represent playback.
@@ -64,7 +64,7 @@ export function OpeningExperience({
         root.current.style.setProperty("--journey-target-x", `${bounds.left + bounds.width / 2}px`);
         root.current.style.setProperty("--journey-target-y", `${bounds.top + bounds.height / 2}px`);
       }
-      if (performance.now() - start < 2400) frame = window.requestAnimationFrame(align);
+      if (performance.now() - start < OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS) frame = window.requestAnimationFrame(align);
     };
     if (!reduced) frame = window.requestAnimationFrame(align);
     let lastCount = -1;
@@ -117,6 +117,7 @@ export function OpeningExperience({
     <div
       ref={root}
       className="ea-opening"
+      style={{ "--opening-bird-duration": `${OPENING_BIRD_MS}ms`, "--opening-earth-fade-duration": `${OPENING_BIRD_MS + OPENING_BIRD_APPEAR_MS}ms` } as CSSProperties}
       role="dialog"
       aria-modal="true"
       aria-labelledby="ea-opening-title"
@@ -160,7 +161,7 @@ export function OpeningExperience({
                 Play the recording <ExternalLink aria-hidden="true" />
               </a>
             </Button>
-            <Button variant="ghost" className="ea-opening-quiet" onClick={() => setStage("silence")}>Continue without listening</Button>
+            <Button variant="ghost" className="ea-opening-quiet" onClick={() => setStage("silence")}>Continue the Story</Button>
           </div>
         )}
         {(stage === "revelation" || stage === "journey") && (
