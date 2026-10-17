@@ -41,7 +41,7 @@ describe("B01 globe lifecycle", () => {
     const canvas = container.querySelector("canvas");
     expect(canvas).not.toBeNull();
     // Fill is lifted on the existing light; directional illumination is preserved.
-    expect(lighting.ambient.intensity).toBeCloseTo(Math.PI * 1.55);
+    expect(lighting.ambient.intensity).toBeCloseTo(Math.PI * 1.35);
     expect(lighting.directional.intensity).toBe(Math.PI * 0.6);
     act(() => measure?.([{ contentRect: { width: 0, height: 0 } }]));
     expect(container.querySelector("canvas")).toBe(canvas);

@@ -1,4 +1,3 @@
-import { EarthStylePicker } from "./EarthStylePicker";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SPECIES, type Species } from "@/data/species";
 import { SpeciesEncounter } from "./SpeciesEncounter";
@@ -223,7 +222,6 @@ export function AtlasHome() {
   return (
     <>
     <main ref={home} inert={openingVisible || living} aria-hidden={openingVisible || living ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-archive-peek={peekVisible || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
-      {!openingVisible && !selected && <EarthStylePicker />}
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`ea-globe-stage absolute inset-x-0 ${
