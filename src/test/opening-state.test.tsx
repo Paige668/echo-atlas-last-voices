@@ -43,18 +43,26 @@ describe("Opening progression rules", () => {
     expect(complete).not.toHaveBeenCalled();
     expect(fading).not.toHaveBeenCalled();
   });
-  it("unavailable Listen never starts playback or advances the silent narrative", () => {
+  it("the Voice scene is a visual interlude: no playback, no auto-advance, Continue leads on", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    expect(screen.getByText("A single voice, calling into the dark.")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(60000));
     expect(complete).not.toHaveBeenCalled();
     expect(fading).not.toHaveBeenCalled();
     expect(document.querySelector("iframe, audio, video")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByText("No other voice answered.")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1250));
     act(() => vi.advanceTimersByTime(2000));
     expect(fading).toHaveBeenCalledTimes(1);
+  });
+  it("the old unavailable-audio title screen is gone", () => {
+    vi.useFakeTimers();
+    renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    expect(screen.queryByText("Audio is not available here yet.")).toBeNull();
   });
   it("the original archive remains available at revelation without embedded media", () => {
     vi.useFakeTimers();
