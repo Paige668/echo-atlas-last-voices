@@ -1,4 +1,8 @@
 # Build 05A.2
+# Stage 8.5 · Focused Opening polish
+- [ ] Rename the recording continuation to Continue the Story; preserve explicit choice and external-tab behavior.
+- [ ] Extend the existing bird to 1.3s appearance, 2.5s flight and 0.5s dissolve; coordinate veil timing and retain 320ms marker cadence.
+- [ ] Verify focused tests, automatic build, desktop/mobile/reduced-motion, Skip and Replay; protect all Stage 6 content.
 # Opening · Recording choice and journey refinements
 - [x] Move official recording access to a user-controlled Voice choice; retain revelation attribution and approved holds.
 - [x] Slow canonical marker cadence to 320ms and smoothly brighten the isolated Opening veil over 4.8s from flight start; existing museum background paints beneath it without exposing homepage chrome. Last marker fade completes before the 7550ms handoff.
