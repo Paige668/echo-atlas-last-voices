@@ -124,6 +124,12 @@
   --homepage-bottom: oklch(0.72 0.024 246);
   --homepage-ink: oklch(0.30 0.035 245);
   --homepage-muted-ink: oklch(0.40 0.035 245);
+  /* Featured Stories contrast steps: dedicated, so the panel can be sharpened
+     without touching the shared homepage ink used elsewhere. */
+  --homepage-ink-strong: oklch(0.24 0.04 245);
+  --homepage-region-ink: oklch(0.34 0.035 245);
+  --homepage-card-edge: oklch(0.30 0.035 245 / 0.24);
+  --homepage-card-shadow: 0 10px 26px -18px oklch(0.25 0.05 248 / 0.5);
   --gradient-atmosphere-museum:
     radial-gradient(ellipse 70% 60% at 62% 48%, var(--homepage-air) 0%, transparent 65%),
     radial-gradient(ellipse 120% 90% at 20% 110%, var(--homepage-lower) 0%, transparent 60%),
