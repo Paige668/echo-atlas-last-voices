@@ -8,7 +8,7 @@ import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
-import { globeFitDistance, resizedGlobeDistance } from "@/lib/globe-camera";
+import { globeAtmosphereAltitude, globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
 import type { PerspectiveCamera } from "three";
 
@@ -217,6 +217,10 @@ export default function EarthGlobe({
   const markerElements = useRef(new Map<string, HTMLElement>());
   /** Programmatic access to each species marker's existing preview show/hide. */
   const markerPreview = useRef(new Map<string, { show: () => void; hide: () => void }>());
+  // Exploring carries a fuller, more luminous Earth; the approved landing and
+  // Opening framing stay exactly as tuned.
+  const fitMode: GlobeFitMode = showMarkers ? "exploring" : "landing";
+  const atmosphereColor = fitMode === "exploring" ? "#a3d2f0" : "#a9c8dd";
   useEffect(() => {
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
