@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { SPECIES, type Species } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
@@ -17,6 +17,14 @@ export type ReaderRecord = {
   species?: Species;
 };
 
+// Credits already recorded elsewhere in the project for these exact image files
+// (globe preview card, Discover timelines). Not new information.
+const FEATURED_CREDIT: Record<string, { credit: string; source?: string }> = {
+  "kauai-oo": { credit: "Robert Shallenberger / USFWS · Public domain" },
+  thylacine: { credit: "Ben Sheppard · Tasmanian Archives NS4371-1-1063 · Public domain", source: "https://commons.wikimedia.org/wiki/File:Thylacine_at_Beaumaris_Zoo_in_Hobart,_Tasmania_in_1936.jpg" },
+  "lonesome-george": { credit: "Mike Weston · 2006 · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Lonesome_George_in_profile.png" },
+};
+
 export const READER_RECORDS: ReaderRecord[] = [
   ...SPECIES.map((s): ReaderRecord => ({
     id: s.id,
@@ -25,7 +33,7 @@ export const READER_RECORDS: ReaderRecord[] = [
     region: s.location,
     line: s.statusNote,
     description: s.encounterIntro,
-    image: { src: s.thumbnail.src, alt: s.thumbnail.alt },
+    image: { src: s.thumbnail.src, alt: s.thumbnail.alt, caption: "Photograph", credit: FEATURED_CREDIT[s.id]?.credit, source: FEATURED_CREDIT[s.id]?.source },
     sources: s.sources,
     species: s,
   })),
@@ -50,6 +58,8 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
   const total = READER_RECORDS.length;
   const r = READER_RECORDS[Math.min(Math.max(index, 0), total - 1)]!;
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => setMore(false), [index]);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   useEffect(() => { closeBtn.current?.focus({ preventScroll: true }); }, []);
@@ -90,7 +100,14 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory }: {
             <h2 id="ea-reader-title" className="ea-reader-name">{r.commonName}</h2>
             <p className="ea-reader-sci">{r.scientificName}</p>
             <p className="ea-reader-line">{r.line}</p>
-            {r.description && <p className="ea-reader-desc">{r.description}</p>}
+            {r.description && (
+              <>
+                <p id="ea-reader-desc" className={`ea-reader-desc${more ? "" : " is-clamped"}`}>{r.description}</p>
+                <button className="ea-reader-more" aria-expanded={more} aria-controls="ea-reader-desc" onClick={() => setMore(m => !m)}>
+                  {more ? "Show less" : "Read more"}
+                </button>
+              </>
+            )}
             {r.photographSource && (
               <a className="ea-reader-link" href={r.photographSource.url} target="_blank" rel="noreferrer">
                 View photograph ({r.photographSource.date}) · {r.photographSource.credit} <ExternalLink aria-hidden="true" />
