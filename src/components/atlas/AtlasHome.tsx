@@ -4,7 +4,7 @@ import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Home, Move } from "lucide-react";
+import { ChevronRight, Home, Move, Play } from "lucide-react";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -227,11 +227,15 @@ export function AtlasHome() {
         <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
         <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           <span>The Last Voices</span>
+          <span className="ea-header-divider" aria-hidden="true" />
           <button
             onClick={replayOpening}
-            className="min-h-11 normal-case tracking-normal underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="ea-replay min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            Replay Opening
+            <span className="ea-replay-circle" aria-hidden="true">
+              <Play className="ea-replay-play" />
+            </span>
+            <span className="ea-replay-label">Replay Opening</span>
           </button>
         </nav>
       </header>

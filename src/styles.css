@@ -173,8 +173,14 @@
 .ea-back-home:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-back-home-icon { width: 15px; height: 15px; }
 .ea-back-home-chevron { width: 14px; height: 14px; color: var(--gold); }
-.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: 26px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
+.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: 44px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
 .ea-globe-hint-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--homepage-ink); }
+/* Header nav: thin divider and circled play control before Replay Opening. */
+.ea-header-divider { width: 1px; height: 18px; flex-shrink: 0; background: color-mix(in oklab, var(--homepage-ink) 32%, transparent); }
+.ea-replay { display: flex; align-items: center; gap: 10px; color: var(--homepage-ink); font-size: 13px; letter-spacing: 0; text-transform: none; transition: color .2s ease; }
+.ea-replay-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; border: 1.5px solid color-mix(in oklab, var(--homepage-ink) 55%, transparent); transition: border-color .2s ease; }
+.ea-replay-play { width: 12px; height: 12px; margin-left: 1px; }
+.ea-replay:hover .ea-replay-circle, .ea-replay:focus-visible .ea-replay-circle { border-color: var(--gold); }
 /* Wide exploring: center the hint under the globe stage (stage starts at the
    380px stories column on md+), so it sits directly below the Earth. */
 @media (min-width: 768px) {
