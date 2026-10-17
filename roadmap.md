@@ -96,3 +96,6 @@
 # Stage 7B · Replay Opening fix
 - [x] Added a quiet "Replay Opening" control in the homepage header: restarts the invitation instantly, works repeatedly without refresh or storage clearing; first-visit behavior unchanged.
 - [x] 15 tests pass; browser-verified: first visit, skip, replay, silent-path completion, second replay + Escape, encounter close does not reopen, no page errors.
+
+## U02–U04 Explorer navigation polish (done)
+- Featured Stories: left-side vertical list on >=900px, bottom grid on narrow; Back to Home is a separate control; inline Globe hint pill. Verified 1440x900 / 834x640 dpr2 / 390x844; 63 tests + build OK. Physical-device acceptance manual.
