@@ -622,6 +622,9 @@
 .ea-marker-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-preview { position: absolute; left: 0; top: 0; width: auto; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); color: var(--foreground); z-index: 5; transform: translate(30px, -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-preview="on"] .ea-preview { opacity: 1; visibility: visible; transition: opacity .42s ease-out, visibility 0s; }
+/* Automatic Opening preview only: a quicker fade so the card connects to the bird's arrival. */
+.ea-marker[data-auto-preview="on"] .ea-preview { transition: opacity .2s ease-out, visibility 0s; }
+.ea-marker[data-auto-preview="on"] .ea-preview img { transition: filter .2s ease-out; }
 .ea-preview img { transition: filter .15s ease; }
 .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9) blur(3px); }
 .ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
