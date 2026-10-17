@@ -17,6 +17,7 @@ vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props:
     pointOfView: (next?: typeof camera.pov, duration?: number) => {
       if (!next) return { ...camera.pov };
       if (duration === 0) camera.pov = { ...next };
+      return undefined;
     },
   }));
   useEffect(() => { markers.current?.replaceChildren(...elements); }, [elements]);
