@@ -32,30 +32,35 @@
     radial-gradient(90% 30% at 72% 74%, oklch(0.30 0.032 250 / 0.10), transparent 70%);
   animation: ea-opening-drift 46s ease-in-out infinite alternate;
 }
-/* Low horizontal horizon bands: soft, wave-like silhouettes stacked near the
-   lower third, each a wide blurred band with a gently undulating top edge. */
+/* Low ocean horizon: four visible-but-subtle horizontal bands with gently
+   undulating top contours, stacked from the lower third downward — distant
+   dark water, misty depth, a quiet ocean memory space. */
 .ea-opening-horizon {
-  position: absolute; left: -10%; right: -10%; bottom: -4%; height: 58%;
+  position: absolute; left: -10%; right: -10%; bottom: -4%; height: 64%;
   background:
-    /* farthest, faintest band — highest in the stack */
-    radial-gradient(140% 60% at 30% 38%, oklch(0.30 0.03 240 / 0.20), transparent 62%),
-    radial-gradient(150% 55% at 68% 46%, oklch(0.28 0.032 245 / 0.22), transparent 60%),
-    /* mid band */
-    radial-gradient(160% 70% at 45% 62%, oklch(0.24 0.034 248 / 0.42), transparent 66%),
-    radial-gradient(170% 65% at 75% 70%, oklch(0.22 0.036 250 / 0.45), transparent 64%),
-    /* nearest, darkest band */
-    radial-gradient(180% 90% at 35% 88%, oklch(0.16 0.03 252 / 0.85), transparent 72%),
-    radial-gradient(190% 85% at 70% 95%, oklch(0.14 0.028 254 / 0.9), transparent 70%);
-  filter: blur(2px);
+    /* Band 1 — farthest, a faint misty line high in the stack */
+    radial-gradient(150% 34% at 32% 26%, oklch(0.34 0.03 238 / 0.30), transparent 64%),
+    radial-gradient(160% 30% at 70% 32%, oklch(0.32 0.032 242 / 0.32), transparent 62%),
+    /* Band 2 — low rolling contour */
+    radial-gradient(170% 42% at 48% 46%, oklch(0.29 0.034 245 / 0.48), transparent 66%),
+    radial-gradient(180% 38% at 78% 52%, oklch(0.27 0.036 248 / 0.50), transparent 64%),
+    /* Band 3 — nearer, darker swell */
+    radial-gradient(190% 55% at 38% 68%, oklch(0.22 0.034 250 / 0.72), transparent 68%),
+    radial-gradient(200% 50% at 72% 74%, oklch(0.20 0.032 252 / 0.75), transparent 66%),
+    /* Band 4 — nearest, darkest water */
+    radial-gradient(210% 80% at 45% 92%, oklch(0.15 0.03 254 / 0.95), transparent 74%),
+    radial-gradient(220% 75% at 70% 100%, oklch(0.13 0.028 255 / 0.95), transparent 72%);
+  filter: blur(3px);
   animation: ea-opening-horizon-sway 34s ease-in-out infinite alternate;
 }
-/* Faint atmospheric glow resting just above the horizon line. */
+/* Soft glow resting just above the horizon line, plus a faint mist band. */
 .ea-opening-horizon::before {
   content: "";
-  position: absolute; left: 0; right: 0; top: 6%; height: 26%;
+  position: absolute; left: 0; right: 0; top: 2%; height: 34%;
   background: linear-gradient(180deg,
     transparent,
-    oklch(0.55 0.04 235 / 0.07) 55%,
+    oklch(0.58 0.04 232 / 0.12) 48%,
+    oklch(0.50 0.035 238 / 0.06) 72%,
     transparent);
 }
 @keyframes ea-opening-drift {
