@@ -1,3 +1,7 @@
+# Exploring · Featured Stories globe link
+- [ ] Implement mouse-only accordion and existing-camera hover focus with marker halo, preserved zoom/orientation and manual interruption.
+- [ ] Verify fast switching, interrupted flights, all three story clicks, touch access and Opening regressions.
+
 # Opening · Final targeted refinements
 - [x] Refine only the flight slogan: enter with bird appearance, larger beneath its initial position, hold until arrival and fade before the preview; desktop/mobile animation samples verify opacity through arrival and zero at 6000ms, automatic preview and Replay/Skip remain intact, no page errors; all 76 tests and automatic production build pass.
 - [x] Reuse the approved homepage logo at the existing Opening footprint; update the two requested narrative lines.
