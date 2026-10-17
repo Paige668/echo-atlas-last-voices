@@ -1,5 +1,5 @@
 # Opening · Final targeted refinements
-- [ ] Refine only the flight slogan: enter with bird appearance, larger beneath its initial position, hold until arrival and fade before the preview; verify timing and preserved navigation.
+- [x] Refine only the flight slogan: enter with bird appearance, larger beneath its initial position, hold until arrival and fade before the preview; desktop/mobile animation samples verify opacity through arrival and zero at 6000ms, automatic preview and Replay/Skip remain intact, no page errors; all 76 tests and automatic production build pass.
 - [x] Reuse the approved homepage logo at the existing Opening footprint; update the two requested narrative lines.
 - [x] Add the two-second flight slogan within the unchanged 2.5-second flight; desktop/mobile full journey, automatic Kauaʻi preview, Skip, Replay and silent landing exit verified without page errors. All 74 tests and automatic production build pass.
 
