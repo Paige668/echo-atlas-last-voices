@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ExternalLink, Headphones } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OPENING_REVELATION_MS, OPENING_SILENCE_MS } from "@/lib/opening-state";
+import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_VOICE_MS, OPENING_JOURNEY_MS, openingMarkerCount } from "@/lib/opening-state";
 import "./opening.css";
 
-// Voice playback is gated: no directly playable, rights-cleared asset exists.
-// The Voice scene is a visual interlude only — it never simulates playback,
-// never synthesizes sound, and never auto-advances on an estimated duration.
-type Stage = "invitation" | "voice" | "silence" | "revelation";
+// A silent visual story. Timings are narrative beats, never media durations.
+type Stage = "invitation" | "voice" | "silence" | "revelation" | "journey";
 const ARCHIVE_URL = "https://macaulaylibrary.org/asset/228099";
 
 export function OpeningExperience({
   onComplete,
   onFading,
   onExitToLanding,
+  onMarkerReveal,
 }: {
   /** Completes the handoff after the final crossfade, or on skip. */
   onComplete: () => void;
@@ -21,9 +20,9 @@ export function OpeningExperience({
   onFading: () => void;
   /** "Explore without sound": leave the Opening immediately for the normal landing homepage. */
   onExitToLanding: () => void;
+  onMarkerReveal?: (count: number) => void;
 }) {
   const [stage, setStage] = useState<Stage>("invitation");
-  const [fading, setFading] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const completed = useRef(false);
 
@@ -39,31 +38,52 @@ export function OpeningExperience({
   }, [stage]);
 
   useEffect(() => {
-    if (stage !== "silence" && stage !== "revelation") return;
+    if (stage === "invitation" || stage === "journey") return;
     const timer = window.setTimeout(() => {
-      if (stage === "silence") {
+      if (stage === "voice") {
+        setStage("silence");
+      } else if (stage === "silence") {
         setStage("revelation");
       } else {
-        // Final beat: fade the dark atmosphere while the Earth emerges beneath.
-        setFading(true);
+        setStage("journey");
         onFading();
       }
-    }, stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS);
+    }, stage === "voice" ? OPENING_VOICE_MS : stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS);
     return () => window.clearTimeout(timer);
   }, [stage, onFading]);
 
   useEffect(() => {
-    if (!fading) return;
-    // No transition event is emitted when reduced motion removes the fade.
-    // A fallback also keeps exploration reachable if a browser drops the event.
-    const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : 1600;
+    if (stage !== "journey") return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const start = performance.now();
+    // The existing marker DOM gives a lightweight screen-space handoff. CSS
+    // has an approximate endpoint if the globe/marker is not available yet.
+    let frame = 0;
+    const align = () => {
+      const marker = document.querySelector<HTMLElement>('[data-opening-marker="kauai-oo"] button');
+      const bounds = marker?.getBoundingClientRect();
+      if (bounds && bounds.width > 0 && root.current) {
+        root.current.style.setProperty("--journey-target-x", `${bounds.left + bounds.width / 2}px`);
+        root.current.style.setProperty("--journey-target-y", `${bounds.top + bounds.height / 2}px`);
+      }
+      if (performance.now() - start < 2400) frame = window.requestAnimationFrame(align);
+    };
+    if (!reduced) frame = window.requestAnimationFrame(align);
+    let lastCount = -1;
+    const reveal = () => {
+      const count = reduced ? 15 : openingMarkerCount(performance.now() - start, 15);
+      if (count !== lastCount) { lastCount = count; onMarkerReveal?.(count); }
+    };
+    reveal();
+    const interval = window.setInterval(reveal, 40);
+    // Timer-driven completion also recovers from missing CSS animation events.
     const timer = window.setTimeout(() => {
       if (completed.current) return;
       completed.current = true;
       onComplete();
-    }, delay);
-    return () => window.clearTimeout(timer);
-  }, [fading, onComplete]);
+    }, reduced ? 0 : OPENING_JOURNEY_MS);
+    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.cancelAnimationFrame(frame); };
+  }, [stage, onComplete, onMarkerReveal]);
 
   useEffect(() => {
     const containFocus = (event: FocusEvent) => {
@@ -102,48 +122,40 @@ export function OpeningExperience({
       role="dialog"
       aria-modal="true"
       aria-labelledby="ea-opening-title"
-      data-fading={fading || undefined}
+      data-journey={stage === "journey" || undefined}
       onKeyDown={handleKeys}
-      onTransitionEnd={(e) => {
-        if (fading && e.target === root.current) finish();
-      }}
     >
       {/* Living atmosphere: layered currents, echo rings, central glow. Purely
           decorative and continuous across every scene — it never resets. */}
-      <div className="ea-opening-atmosphere" aria-hidden="true">
+      <div className="ea-opening-veil" aria-hidden="true"><div className="ea-opening-atmosphere">
         <div className="ea-opening-currents" />
         <div className="ea-opening-horizon" />
-      </div>
+      </div></div>
+      {stage === "journey" && <div className="ea-opening-flight" aria-hidden="true">
+        <svg className="ea-opening-bird" viewBox="0 0 120 80" fill="currentColor">
+          <path d="M61 43C48 28 29 14 5 10C22 23 27 39 48 47L54 51L45 62L60 57L66 54C83 49 96 34 115 8C90 17 76 30 66 42L64 39L69 35L62 35L58 38Z" />
+        </svg>
+        <span className="ea-opening-light-trace" />
+      </div>}
 
       <div className="ea-opening-top">
         <span className="ea-opening-brand">Echo Atlas</span>
         <Button variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
       </div>
-      <section key={stage} className="ea-opening-content">
+      <section key={stage === "journey" ? "revelation" : stage} className="ea-opening-content">
         <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus className="ea-opening-beat">
           {stage === "invitation" && "Some voices are never heard again."}
           {stage === "voice" && "A single voice, calling into the dark."}
           {stage === "silence" && "No other voice answered."}
-          {stage === "revelation" && "This was the song of the Kauaʻi ʻōʻō."}
+          {(stage === "revelation" || stage === "journey") && "This was the song of the Kauaʻi ʻōʻō."}
         </h1>
         {stage === "invitation" && (
           <div className="ea-opening-actions ea-opening-beat-late">
-            <Button className="ea-opening-primary" onClick={() => setStage("voice")}><Headphones aria-hidden="true" />Listen</Button>
+            <Button className="ea-opening-primary" onClick={() => setStage("voice")}>Begin the Story</Button>
             <Button variant="ghost" className="ea-opening-quiet" onClick={onExitToLanding}>Explore without sound</Button>
           </div>
         )}
-        {stage === "voice" && (
-          <div className="ea-opening-voice ea-opening-beat-late">
-            <div className="ea-opening-soundscape" aria-hidden="true">
-              <span className="ea-opening-wave" />
-            </div>
-            <p className="ea-opening-description">
-              No authorized recording can play within this page yet — the song rests in the archive.
-            </p>
-            <Button className="ea-opening-primary" onClick={() => setStage("silence")}>Continue</Button>
-          </div>
-        )}
-        {stage === "revelation" && (
+        {(stage === "revelation" || stage === "journey") && (
           <div className="ea-opening-beat-late ea-opening-revelation">
             <p className="ea-opening-extinct">The species is now extinct.</p>
             <div className="ea-opening-context">

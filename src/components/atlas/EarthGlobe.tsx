@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { Species } from "@/data/species";
 import { ARCHIVE_TRACES, type ArchiveTrace } from "@/data/archiveTraces";
@@ -6,10 +6,13 @@ import { THYLACINE_PHOTO_1928 } from "@/data/thylacineTimeline";
 import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
 import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
+import { applyOpeningMarkerState } from "@/lib/opening-markers";
 
 type Props = {
   species: Species[];
   showMarkers: boolean;
+  /** Temporary Opening gate; null restores the unmodified visibility rules. */
+  openingMarkerReveal?: number | null;
   /** Explicit camera request; `id` changes on every user selection. */
   focus: { species: Species; id: number } | null;
   selectedId: string | null;
@@ -182,6 +185,7 @@ function traceElement(t: ArchiveTrace) {
 export default function EarthGlobe({
   species,
   showMarkers,
+  openingMarkerReveal = null,
   focus,
   selectedId,
   onSelect,
@@ -196,6 +200,13 @@ export default function EarthGlobe({
   const appliedFocusId = useRef<number | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const openingCount = useRef<number | null>(openingMarkerReveal);
+  openingCount.current = openingMarkerReveal;
+  const markerElements = useRef(new Map<string, HTMLElement>());
+  useEffect(() => {
+    const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
+    markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
+  }, [openingMarkerReveal, species]);
 
   // Lift shaded texture detail gently without changing directional highlights,
   // materials, atmosphere, or the existing CSS cinematic-focus treatment.
@@ -236,6 +247,7 @@ export default function EarthGlobe({
       minDistance: number;
       maxDistance: number;
       enableDamping: boolean;
+      enabled: boolean;
     };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Globe radius is 100. Keep the full sphere recognisable at both extremes;
@@ -246,7 +258,8 @@ export default function EarthGlobe({
     c.enableDamping = true;
     c.autoRotate = !showMarkers && !reduced;
     c.autoRotateSpeed = 0.35;
-  }, [showMarkers, size.w, globeReady]);
+    c.enabled = openingMarkerReveal === null;
+  }, [showMarkers, size.w, globeReady, openingMarkerReveal]);
 
   // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
@@ -291,41 +304,16 @@ export default function EarthGlobe({
     };
   }, []);
 
-  return (
-    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
-      {size.w > 0 && (
-        <Globe
-          ref={ref}
-          width={size.w}
-          height={size.h}
-          backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl={texOk ? TEXTURE : null}
-          bumpImageUrl={texOk ? BUMP : null}
-          showAtmosphere
-          atmosphereColor="#a9c8dd"
-          atmosphereAltitude={0.16}
-          showGraticules={false}
-          onGlobeReady={() => {
-            setGlobeReady(true);
-            onReady();
-          }}
-          animateIn
-          htmlElementsData={markers}
-          htmlLat={(d) => (d as Species).anchor.lat}
-          htmlLng={(d) => (d as Species).anchor.lng}
-          htmlAltitude={0.01}
-          htmlTransitionDuration={0}
-          htmlElementVisibilityModifier={(el, visible) => {
-            el.style.opacity = visible ? "1" : "0";
-            el.style.pointerEvents = visible ? "auto" : "none";
-            if (!visible && el === pinnedTrace) closePinned();
-            (el.querySelector("button") as HTMLButtonElement | null)?.setAttribute(
-              "tabindex",
-              visible ? "0" : "-1",
-            );
-          }}
-          htmlElement={(d) => {
-            if ((d as ArchiveTrace).kind === "archive-record") return traceElement(d as ArchiveTrace);
+  const createMarker = useCallback((d: object) => {
+            const decorate = (el: HTMLElement) => {
+              const id = (d as Species | ArchiveTrace).id;
+              const index = [...species, ...ARCHIVE_TRACES].findIndex((m) => m.id === id);
+              el.dataset["openingMarker"] = id;
+              applyOpeningMarkerState(el, index, openingCount.current);
+              markerElements.current.set(id, el);
+              return el;
+            };
+            if ((d as ArchiveTrace).kind === "archive-record") return decorate(traceElement(d as ArchiveTrace));
             const s = d as Species;
             const el = document.createElement("div");
             el.className = "ea-marker";
@@ -342,7 +330,7 @@ export default function EarthGlobe({
                 <span class="ea-preview-credit"></span>
               </div>`;
             const btn = el.querySelector("button");
-            if (!btn) return el;
+            if (!btn) return decorate(el);
             const set = (sel: string, t: string) => {
               const n = el.querySelector(sel);
               if (n) n.textContent = t;
@@ -442,8 +430,43 @@ export default function EarthGlobe({
               hide();
               onSelectRef.current(s);
             });
-            return el;
+            return decorate(el);
+  }, [species, selectedId]);
+
+  return (
+    <div ref={wrap} className="ea-globe-wrap absolute inset-0">
+      {size.w > 0 && (
+        <Globe
+          ref={ref}
+          width={size.w}
+          height={size.h}
+          backgroundColor="rgba(0,0,0,0)"
+          globeImageUrl={texOk ? TEXTURE : null}
+          bumpImageUrl={texOk ? BUMP : null}
+          showAtmosphere
+          atmosphereColor="#a9c8dd"
+          atmosphereAltitude={0.16}
+          showGraticules={false}
+          onGlobeReady={() => {
+            setGlobeReady(true);
+            onReady();
           }}
+          animateIn
+          htmlElementsData={markers}
+          htmlLat={(d) => (d as Species).anchor.lat}
+          htmlLng={(d) => (d as Species).anchor.lng}
+          htmlAltitude={0.01}
+          htmlTransitionDuration={0}
+          htmlElementVisibilityModifier={(el, visible) => {
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+            if (!visible && el === pinnedTrace) closePinned();
+            (el.querySelector("button") as HTMLButtonElement | null)?.setAttribute(
+              "tabindex",
+              visible ? "0" : "-1",
+            );
+          }}
+          htmlElement={createMarker}
         />
       )}
     </div>
