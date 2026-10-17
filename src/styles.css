@@ -162,7 +162,7 @@
   .ea-home[data-tablet-landing] > .ea-globe-stage { left: 520px; right: 24px; }
 }
 @media (min-width: 768px) and (max-width: 899px) {
-  .ea-home[data-tablet-landing] > .ea-home-message { top: 116px; left: 48px; right: 48px; max-width: none; transform: none; translate: 0 0; }
+  .ea-home[data-tablet-landing] > .ea-home-message { --tw-translate-y: 0px; top: 116px; left: 48px; right: 48px; max-width: none; transform: none; }
   .ea-home[data-tablet-landing] > .ea-globe-stage { left: 24px; right: 24px; bottom: 24px; }
 }
 @media (max-width: 767px) {
