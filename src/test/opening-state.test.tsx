@@ -138,7 +138,7 @@ describe("Replay Opening", () => {
   it("returning visitor sees the homepage; Replay Opening restarts the invitation", async () => {
     localStorage.setItem(OPENING_SEEN_KEY, "true");
     render(<AtlasHome />);
-    expect(await screen.findByText("The Last Voices")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "The Last Voices" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Replay Opening" }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
