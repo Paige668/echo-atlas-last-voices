@@ -69,6 +69,10 @@
 }
 
 :root {
+  /* Shared bottom rail: the globe hint, Back to Home link and Archive Peek
+     return pill all sit on this one line so they move together. */
+  --ea-bottom-rail: 24px;
+
   --radius: 0.75rem;
   --background: oklch(0.33 0.06 245);
   --foreground: oklch(0.97 0.004 230);
@@ -211,12 +215,12 @@
 .ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-gold-deep); }
 .ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-gold-deep); }
 /* Lighter secondary exit: quiet text link under the archive entry. */
-.ea-back-home-link { position: absolute; z-index: 20; left: 32px; bottom: 55px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--homepage-ink); transition: color .2s ease; }
+.ea-back-home-link { position: absolute; z-index: 20; left: 32px; bottom: var(--ea-bottom-rail); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--homepage-ink); transition: color .2s ease; }
 .ea-back-home-link:hover { color: var(--homepage-ink-strong); }
 .ea-back-home-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 .ea-back-home-link-icon { width: 14px; height: 14px; transition: transform .2s ease; }
 .ea-back-home-link:hover .ea-back-home-link-icon, .ea-back-home-link:focus-visible .ea-back-home-link-icon { transform: translateX(-3px); }
-.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: 55px; left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
+.ea-globe-hint { display: flex; align-items: center; gap: 9px; bottom: var(--ea-bottom-rail); left: 50%; transform: translateX(-50%); background: color-mix(in oklab, oklch(1 0 0) 30%, transparent); }
 .ea-globe-hint-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--homepage-ink); }
 /* Header nav: thin divider and circled play control before Replay Opening. */
 .ea-header-divider { width: 1px; height: 18px; flex-shrink: 0; background: color-mix(in oklab, var(--homepage-ink) 32%, transparent); }
@@ -966,7 +970,7 @@
   --peek-control-edge: oklch(0.98 0.012 240 / .65);
   --peek-control-shadow: 0 5px 16px -8px oklch(0.25 0.035 245 / .32);
   --peek-control-hover-shadow: 0 8px 20px -8px oklch(0.25 0.035 245 / .42);
-  position: absolute; z-index: 40; left: 32px; bottom: 55px; max-width: calc(100vw - 32px); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--peek-control-edge); border-radius: 9999px; background: var(--peek-control-fill); backdrop-filter: blur(14px); font-size: 13px; font-weight: 500; color: var(--homepage-ink-strong); box-shadow: var(--peek-control-shadow); transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  position: absolute; z-index: 40; left: 32px; bottom: var(--ea-bottom-rail); max-width: calc(100vw - 32px); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--peek-control-edge); border-radius: 9999px; background: var(--peek-control-fill); backdrop-filter: blur(14px); font-size: 13px; font-weight: 500; color: var(--homepage-ink-strong); box-shadow: var(--peek-control-shadow); transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .ea-peek-back:hover { background: var(--peek-control-hover); border-color: var(--homepage-accent-gold); color: var(--homepage-ink-strong); box-shadow: var(--peek-control-hover-shadow); }
 @media (prefers-reduced-motion: reduce) { .ea-peek-back { transition: none; } }
