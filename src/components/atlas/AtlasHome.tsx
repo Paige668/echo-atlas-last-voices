@@ -90,8 +90,23 @@ export function AtlasHome() {
     if (!peek) return;
     peekBack.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); backToArchive(); } };
+    // Track the open preview card each frame: the control sits below its left
+    // edge and follows it as the globe rotates, never clipped by the viewport.
+    // Without an open card the control keeps its last position.
+    let frame = 0;
+    const track = () => {
+      frame = window.requestAnimationFrame(track);
+      const btn = peekBack.current;
+      const card = document.querySelector<HTMLElement>('.ea-trace[data-archive-preview="on"] .ea-trace-card, .ea-marker[data-archive-preview="on"] .ea-preview');
+      if (!btn || !card) return;
+      placeBackControl(btn, card.getBoundingClientRect(), window.innerWidth, window.innerHeight);
+    };
+    frame = window.requestAnimationFrame(track);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [peek, backToArchive]);
   const close = useCallback(() => {
     if (!readerReturn.current) setReaderIndex(null);
