@@ -3,6 +3,7 @@ import { SPECIES, type Species } from "@/data/species";
 import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
 import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
+import { Button } from "@/components/ui/button";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -22,6 +23,12 @@ export function AtlasHome() {
   const [opening, setOpening] = useState<"checking" | "active" | "fading" | "closed">("checking");
   const [openingMarkerReveal, setOpeningMarkerReveal] = useState<number | null>(0);
   const home = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const message = useRef<HTMLElement>(null);
+  const helpers = useRef<HTMLDivElement>(null);
+  const cta = useRef<HTMLDivElement>(null);
+  const journeyStarted = useRef(false);
+  const [defaultViewId, setDefaultViewId] = useState(0);
   const openingVisible = opening === "active" || opening === "fading";
   const [selected, setSelected] = useState<Species | null>(null);
   const [ready, setReady] = useState(false);
@@ -30,8 +37,9 @@ export function AtlasHome() {
   const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
   const [focusReq, setFocusReq] = useState<{ species: Species; id: number } | null>(null);
+  const focusSequence = useRef(0);
   const requestFocus = useCallback((s: Species | undefined) => {
-    if (s) setFocusReq((prev) => ({ species: s, id: (prev?.id ?? 0) + 1 }));
+    if (s) setFocusReq({ species: s, id: ++focusSequence.current });
   }, []);
   const choose = useCallback(
     (s: Species) => {
@@ -46,10 +54,16 @@ export function AtlasHome() {
     setReady(true);
   }, []);
   const onTexErr = useCallback(() => setTexError(true), []);
-  const close = useCallback(() => setSelected(null), []);
+  const resetExploring = useCallback(() => {
+    setFocusReq(null);
+    setDefaultViewId(id => id + 1);
+  }, []);
+  const close = useCallback(() => { setSelected(null); resetExploring(); }, [resetExploring]);
   // Optional replay: restart the cinematic Opening from the invitation,
   // regardless of ea_opening_seen; first-visit behavior is unchanged.
   const replayOpening = useCallback(() => {
+    journeyStarted.current = false;
+    setFocusReq(null);
     setSelected(null);
     setMode("landing");
     setOpeningMarkerReveal(0);
@@ -67,11 +81,12 @@ export function AtlasHome() {
     }
   }, []);
   const completeOpening = useCallback(() => {
+    if (!journeyStarted.current) resetExploring();
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
     setMode("exploring");
     setOpeningMarkerReveal(null);
     setOpening("closed");
-  }, []);
+  }, [resetExploring]);
   // "Explore without sound": skip the narrative entirely and land on the
   // normal homepage (landing mode), marking the Opening as seen.
   const exitOpeningToLanding = useCallback(() => {
@@ -82,6 +97,7 @@ export function AtlasHome() {
   }, []);
   // Final beat: reveal the already-mounted Earth beneath the fading overlay.
   const beginOpeningFade = useCallback(() => {
+    journeyStarted.current = true;
     requestFocus(SPECIES[0]);
     setOpeningMarkerReveal(0);
     setMode("exploring");
@@ -105,12 +121,31 @@ export function AtlasHome() {
     home.current?.querySelector<HTMLElement>(".ea-home-helpers button")?.focus({ preventScroll: true });
   }, [opening]);
 
+  // Reserve the actual chrome height, including wrapped touch controls. Keep
+  // the same measured stage under the Opening and while an Encounter is open.
+  useLayoutEffect(() => {
+    const el = home.current;
+    if (!el) return;
+    const measure = () => {
+      const mobile = window.innerWidth < 768;
+      const top = !exploring && mobile ? message.current?.getBoundingClientRect().bottom : header.current?.getBoundingClientRect().bottom;
+      const bottom = exploring ? helpers.current?.getBoundingClientRect().top : mobile ? cta.current?.getBoundingClientRect().top : undefined;
+      el.style.setProperty("--globe-top", `${exploring || mobile ? (top ?? 64) + 8 : 0}px`);
+      el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : Math.max(0, window.innerHeight - bottom + 12)}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    [el, header.current, message.current, helpers.current, cta.current].forEach(node => { if (node) observer.observe(node); });
+    window.addEventListener("resize", measure);
+    measure();
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, [exploring]);
+
   return (
     <>
-    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
+    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-exploring={exploring || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
-        className={`absolute inset-x-0 top-[22vh] bottom-0 transition-all duration-1000 md:inset-y-0 md:top-0 ${
+        className={`ea-globe-stage absolute inset-x-0 ${
           exploring ? "md:left-[18%]" : "md:left-[30%]"
         }`}
       >
@@ -121,6 +156,7 @@ export function AtlasHome() {
               showMarkers={exploring}
               openingMarkerReveal={openingMarkerReveal}
               focus={exploring ? focusReq : null}
+              defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
               onSelect={choose}
               onReady={onReady}
@@ -151,7 +187,7 @@ export function AtlasHome() {
       </div>
 
       {/* Header */}
-      <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
+      <header ref={header} className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
         <span className="font-display text-2xl tracking-wide">Echo Atlas</span>
         <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           <span>The Last Voices</span>
@@ -166,28 +202,32 @@ export function AtlasHome() {
 
       {/* Message */}
       {!exploring && (
-        <section className="ea-home-message animate-fade-up relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+        <section ref={message} className="ea-home-message relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
+          <div className="animate-fade-up">
           <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
             The Earth was never ours alone.
           </h1>
           <p className="mt-4 hidden max-w-sm text-muted-foreground md:block">
             A quiet atlas of species we have lost — anchored in place, grounded in evidence.
           </p>
-          <button
+          </div>
+          <div ref={cta} className="ea-home-cta fixed inset-x-0 bottom-8 flex justify-center md:static md:block">
+          <Button
             onClick={() => {
               setMode("exploring");
-              requestFocus(SPECIES[0]);
+              resetExploring();
             }}
-            className="fixed bottom-8 left-1/2 z-20 min-h-12 -translate-x-1/2 rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-primary-foreground transition-transform hover:scale-[1.03] md:static md:mt-8 md:translate-x-0"
+            className="min-h-12 rounded-full px-8 py-3 text-sm font-semibold tracking-wide transition-transform hover:scale-[1.03] md:mt-8"
           >
             Begin Exploring
-          </button>
+          </Button>
+          </div>
         </section>
       )}
 
       {/* Exploring helpers */}
-      {exploring && !selected && (
-        <div className="ea-home-helpers animate-fade-up absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center">
+      {exploring && (
+        <div ref={helpers} inert={!!selected} aria-hidden={selected ? true : undefined} className={`ea-home-helpers absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 text-center${selected ? " invisible" : ""}`}>
           <p className="text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
           <div className="flex max-w-[calc(100vw-2rem)] flex-wrap justify-center gap-2">
             {SPECIES.map((s) => (

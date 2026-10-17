@@ -153,6 +153,17 @@
    ink overrides to restore the accepted dark homepage. Shared card, marker,
    encounter and cinematic-focus tokens intentionally stay untouched. */
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
+.ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
+.ea-home-helpers { width: calc(100% - 2rem); }
+.ea-globe-wrap canvas { touch-action: none; }
+@media (max-width: 767px) {
+  .ea-home > header { gap: 12px; }
+  .ea-home > header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; font-size: 10px; }
+  .ea-home > header > span { flex-shrink: 0; }
+  .ea-home-helpers { bottom: max(16px, env(safe-area-inset-bottom)); gap: 8px; }
+  .ea-home-helpers > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .ea-home-helpers button { min-width: 0; white-space: normal; padding-inline: 10px; }
+}
 .ea-home > header,
 .ea-home-message,
 .ea-home-helpers .text-foreground { color: var(--homepage-ink); }
@@ -263,6 +274,10 @@
 .ea-chapters button { white-space: normal; min-height: 44px; height: auto; padding: 8px; border-radius: 0; color: var(--muted-foreground); }
 .ea-chapters button.is-active { color: var(--gold); border-bottom: 1px solid var(--gold); }
 @media (max-width: 767px) {
+  .ea-encounter.is-navigation-ready .ea-close { opacity: 1; visibility: visible; transition-delay: 0ms; }
+  .ea-encounter.is-navigation-ready:not(.is-focused) .ea-section-nav,
+  .ea-encounter.is-navigation-ready .ea-focus-toggle { opacity: 1; visibility: visible; transform: none; transition: none; }
+  .ea-encounter.is-navigation-ready.is-reading .ea-topbar { pointer-events: none; }
   .ea-topbar { height: 64px; padding: 0 16px; gap: 8px; }
   .ea-wordmark { font-size: 10px; gap: 8px; }
   .ea-wordmark span:last-child, .ea-divider { display: none; }
@@ -279,6 +294,9 @@
   .ea-section-nav { top: auto; bottom: 4%; left: 5%; right: 5%; flex-direction: row; gap: 10px; }
   .ea-section-link { flex: 1; min-width: 0; width: auto; height: 50px; font-size: 22px; }
   .ea-species-context { top: auto; bottom: calc(4% + 64px); left: 5%; right: 5%; width: auto; padding: 12px 16px; }
+  .ea-encounter.view-exhibit .ea-species-context { top: calc(12% + 90vw * 9 / 16 + 92px); bottom: calc(4% + 74px); overflow-y: auto; overscroll-behavior: contain; }
+  .ea-encounter.view-exhibit .ea-focus-toggle { bottom: 4px; min-height: 28px; }
+  .ea-encounter.view-exhibit .ea-card-reveal { left: 5%; bottom: calc(4% + 74px); }
   .ea-location { padding-bottom: 6px; }
   .ea-species-context h2 { margin-top: 8px; font-size: 27px; }
   .ea-scientific { margin: 4px 0 8px; font-size: 12px; }

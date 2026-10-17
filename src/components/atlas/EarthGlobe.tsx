@@ -8,6 +8,8 @@ import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
+import { globeFitDistance, resizedGlobeDistance } from "@/lib/globe-camera";
+import type { PerspectiveCamera } from "three";
 
 type Props = {
   species: Species[];
@@ -16,6 +18,7 @@ type Props = {
   openingMarkerReveal?: number | null;
   /** Explicit camera request; `id` changes on every user selection. */
   focus: { species: Species; id: number } | null;
+  defaultViewId?: number;
   selectedId: string | null;
   onSelect: (s: Species) => void;
   onReady: () => void;
@@ -189,6 +192,7 @@ export default function EarthGlobe({
   showMarkers,
   openingMarkerReveal = null,
   focus,
+  defaultViewId = 0,
   selectedId,
   onSelect,
   onReady,
@@ -201,6 +205,7 @@ export default function EarthGlobe({
   const [texOk, setTexOk] = useState(true);
   const [globeReady, setGlobeReady] = useState(false);
   const appliedFocusId = useRef<number | null>(null);
+  const cameraState = useRef<{ fit: number; defaultId: number } | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const openingCount = useRef<number | null>(openingMarkerReveal);
@@ -286,28 +291,39 @@ export default function EarthGlobe({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Globe radius is 100. Keep the full sphere recognisable at both extremes;
     // narrow screens need more distance to fit the whole Earth.
-    const narrow = size.w < 768;
-    c.minDistance = narrow ? 230 : 195;
-    c.maxDistance = narrow ? 520 : 420;
+    const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov);
+    c.minDistance = Math.max(150, fit * 0.65);
+    c.maxDistance = fit * 2;
     c.enableDamping = true;
     c.autoRotate = !showMarkers && !reduced;
     c.autoRotateSpeed = 0.35;
     c.enabled = openingMarkerReveal === null;
-  }, [showMarkers, size.w, globeReady, openingMarkerReveal]);
+  }, [showMarkers, size.w, size.h, globeReady, openingMarkerReveal]);
 
   // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
-    if (!focus || !globeReady || !ref.current) return;
-    if (appliedFocusId.current === focus.id) return;
-    appliedFocusId.current = focus.id;
-    const target = focus.species;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const altitude = (wrap.current?.clientWidth ?? 1024) < 768 ? 2.4 : 1.9;
-    ref.current.pointOfView(
-      { lat: target.anchor.lat - 4, lng: target.anchor.lng, altitude },
-      reduced ? 0 : 1800,
-    );
-  }, [focus, globeReady]);
+    const g = ref.current;
+    if (!globeReady || !g || size.w <= 0 || size.h <= 0) return;
+    // No container tween competes with this flight. Debounce resize bursts,
+    // preserving the live orientation and relative zoom rather than refocusing.
+    const timer = window.setTimeout(() => {
+      const fit = globeFitDistance(size.w, size.h, (g.camera() as PerspectiveCamera).fov);
+      const previous = cameraState.current;
+      const newFocus = focus && appliedFocusId.current !== focus.id;
+      const reset = !previous || previous.defaultId !== defaultViewId;
+      const pov = g.pointOfView();
+      if (newFocus) {
+        appliedFocusId.current = focus.id;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        g.pointOfView({ lat: focus.species.anchor.lat - 4, lng: focus.species.anchor.lng, altitude: fit / 100 - 1 }, reduced ? 0 : 1800);
+      } else if (reset || previous.fit !== fit) {
+        const distance = reset ? fit : resizedGlobeDistance((pov.altitude + 1) * 100, previous.fit, fit);
+        g.pointOfView({ ...pov, altitude: distance / 100 - 1 }, 0);
+      }
+      cameraState.current = { fit, defaultId: defaultViewId };
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [focus, defaultViewId, globeReady, size.w, size.h]);
 
   const markers = useMemo<(Species | ArchiveTrace)[]>(
     () => (showMarkers ? [...species, ...ARCHIVE_TRACES] : []),

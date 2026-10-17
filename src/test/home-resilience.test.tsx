@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 
-vi.mock("@/components/atlas/EarthGlobe", () => ({ default: () => <div data-testid="delayed-earth" /> }));
+const camera = vi.hoisted(() => ({ props: {} as { defaultViewId?: number; focus?: { id: number; species: { id: string } } | null } }));
+vi.mock("@/components/atlas/EarthGlobe", () => ({ default: (props: typeof camera.props) => { camera.props = props; return <div data-testid="delayed-earth" />; } }));
 
 beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);
@@ -11,6 +12,27 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe("B01 homepage access", () => {
+  it("normal entry and Encounter return request default scale without replaying Opening", async () => {
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    expect(camera.props.defaultViewId).toBe(1);
+    expect(camera.props.focus).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Open story: Kaua/ }));
+    expect(camera.props.focus?.species.id).toBe("kauai-oo");
+    fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
+    expect(camera.props.defaultViewId).toBe(2);
+    expect(camera.props.focus).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Open story: Kaua/ }));
+    expect(camera.props.focus?.id).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
+    fireEvent.click(screen.getByRole("button", { name: "Replay Opening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip Opening" }));
+    fireEvent.click(screen.getByRole("button", { name: /Open story: Kaua/ }));
+    expect(camera.props.focus?.id).toBe(3);
+  });
   it("returning visitor never mounts Opening and can explore while Earth is still initializing", async () => {
     localStorage.setItem("ea_opening_seen", "true");
     render(<AtlasHome />);
@@ -38,10 +60,14 @@ describe("B01 homepage access", () => {
     act(() => vi.advanceTimersByTime(3100));
     act(() => vi.advanceTimersByTime(4950));
     expect(screen.getByRole("dialog")).toHaveAttribute("data-journey", "true");
+    const focusId = camera.props.focus?.id;
+    expect(camera.props.focus?.species.id).toBe("kauai-oo");
     act(() => vi.advanceTimersByTime(9450));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("button", { name: /Open story: Kaua/ })).toBeEnabled();
     expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(camera.props.focus?.id).toBe(focusId);
+    expect(camera.props.defaultViewId).toBe(0);
   });
   it("unavailable WebGL still allows Skip and species navigation", () => {
     vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
