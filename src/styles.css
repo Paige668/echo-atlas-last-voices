@@ -163,19 +163,19 @@
 /* Exploring chrome: left-side vertical Featured Stories cards (wide layouts),
    separate Back to Home control, and a centered inline Globe hint. */
 .ea-stories { left: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; width: 300px; }
-.ea-stories-heading { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--homepage-muted-ink); margin-bottom: 14px; position: relative; padding-top: 14px; }
+.ea-stories-heading { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.26em; color: var(--homepage-ink); margin-bottom: 14px; position: relative; padding-top: 14px; }
 .ea-stories-heading::before { content: ""; position: absolute; top: 0; left: 0; width: 26px; height: 2px; background: var(--gold); }
 .ea-stories-list { display: flex; flex-direction: column; gap: 12px; }
-.ea-stories-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--homepage-ink) 14%, transparent); background: color-mix(in oklab, oklch(1 0 0) 28%, transparent); text-align: left; transition: border-color .2s ease, background .2s ease; }
-.ea-stories-item:hover { border-color: color-mix(in oklab, var(--gold) 65%, transparent); background: color-mix(in oklab, oklch(1 0 0) 42%, transparent); }
+.ea-stories-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 54%, transparent); box-shadow: var(--homepage-card-shadow); text-align: left; transition: border-color .2s ease, background .2s ease; }
+.ea-stories-item:hover { border-color: color-mix(in oklab, var(--gold) 70%, transparent); background: color-mix(in oklab, oklch(1 0 0) 70%, transparent); }
 .ea-stories-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-stories-thumb { width: 48px; height: 48px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
 .ea-stories-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-.ea-stories-name { font-family: var(--font-display); font-size: 17px; line-height: 1.2; color: var(--homepage-ink); }
-.ea-stories-region { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--homepage-muted-ink); }
+.ea-stories-name { font-family: var(--font-display); font-size: 17px; line-height: 1.2; color: var(--homepage-ink-strong); }
+.ea-stories-region { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--homepage-region-ink); }
 .ea-stories-chevron { margin-left: auto; width: 18px; height: 18px; flex-shrink: 0; color: var(--gold); }
-.ea-back-home { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--homepage-ink) 18%, transparent); background: color-mix(in oklab, oklch(1 0 0) 22%, transparent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--homepage-ink); transition: border-color .2s ease, background .2s ease; }
-.ea-back-home:hover { border-color: color-mix(in oklab, var(--gold) 65%, transparent); background: color-mix(in oklab, oklch(1 0 0) 36%, transparent); }
+.ea-back-home { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 42%, transparent); box-shadow: var(--homepage-card-shadow); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--homepage-ink-strong); transition: border-color .2s ease, background .2s ease; }
+.ea-back-home:hover { border-color: color-mix(in oklab, var(--gold) 70%, transparent); background: color-mix(in oklab, oklch(1 0 0) 60%, transparent); }
 .ea-back-home:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-back-home-icon { width: 15px; height: 15px; }
 .ea-back-home-chevron { width: 14px; height: 14px; color: var(--gold); }
@@ -687,12 +687,18 @@
   --focus-earth-opacity: .78;
   --focus-marker-opacity: .3;
   --focus-in: .38s; --focus-out: .28s;
+  /* Reversible presentation grade. Landing stays neutral (1 = no change);
+     Exploring lifts ocean saturation and sphere contrast. */
+  --earth-saturate: 1;
+  --earth-contrast: 1;
+  --earth-brightness: 1;
 }
+.ea-globe-wrap[data-earth="exploring"] { --earth-saturate: 1.22; --earth-contrast: 1.07; --earth-brightness: 1.03; }
 .ea-globe-wrap::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 50%, var(--focus-tone), color-mix(in oklab, var(--focus-tone) 70%, transparent)); opacity: 0; transition: opacity var(--focus-out) ease; }
 .ea-globe-wrap > div { position: relative; z-index: 1; }
-.ea-globe-wrap canvas { transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
+.ea-globe-wrap canvas { filter: saturate(var(--earth-saturate)) contrast(var(--earth-contrast)) brightness(var(--earth-brightness)); transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
 .ea-globe-wrap[data-focus="on"]::before { opacity: var(--focus-veil); transition: opacity var(--focus-in) ease; }
-.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(var(--focus-earth-saturate)) contrast(var(--focus-earth-contrast)) brightness(var(--focus-earth-brightness)); opacity: var(--focus-earth-opacity); transition: filter var(--focus-in) ease, opacity var(--focus-in) ease; }
+.ea-globe-wrap[data-focus="on"] canvas { filter: saturate(calc(var(--focus-earth-saturate) * var(--earth-saturate))) contrast(calc(var(--focus-earth-contrast) * var(--earth-contrast))) brightness(calc(var(--focus-earth-brightness) * var(--earth-brightness))); opacity: var(--focus-earth-opacity); transition: filter var(--focus-in) ease, opacity var(--focus-in) ease; }
 .ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: var(--focus-marker-opacity) !important; }
 .ea-marker[data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="below"] .ea-preview { transform: translate(30px, 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
