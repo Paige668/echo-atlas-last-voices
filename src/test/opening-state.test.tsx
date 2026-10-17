@@ -47,7 +47,7 @@ describe("Opening progression rules", () => {
     act(() => vi.advanceTimersByTime(3100));
     act(() => vi.advanceTimersByTime(3100));
     expect(complete).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(3400));
+    act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
     expect(reveal).toHaveBeenCalledWith(15);
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
@@ -70,7 +70,7 @@ describe("Opening progression rules", () => {
     const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
     expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
     expect(document.querySelector("iframe, audio, video")).toBeNull();
-    act(() => vi.advanceTimersByTime(3399));
+    act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2499));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
@@ -78,6 +78,19 @@ describe("Opening progression rules", () => {
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
+  });
+  it("revelation holds 2.5s of fully readable time after every line and credit is visible", () => {
+    vi.useFakeTimers();
+    const { fading } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    act(() => vi.advanceTimersByTime(OPENING_VOICE_MS + OPENING_SILENCE_MS));
+    expect(screen.getByText("This was the song of the Kauaʻi ʻōʻō.")).toBeInTheDocument();
+    expect(screen.getByText("The species is now extinct.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Cornell Macaulay Library/ })).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2499));
+    expect(fading).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(fading).toHaveBeenCalledTimes(1);
   });
   it("Explore without sound exits directly without starting any timed narrative", () => {
     vi.useFakeTimers();
@@ -96,7 +109,7 @@ describe("Opening progression rules", () => {
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
     act(() => vi.advanceTimersByTime(3100));
     act(() => vi.advanceTimersByTime(3100));
-    act(() => vi.advanceTimersByTime(3400));
+    act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(complete).toHaveBeenCalledTimes(1);
     unmount();
