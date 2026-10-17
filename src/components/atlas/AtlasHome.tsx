@@ -105,7 +105,7 @@ export function AtlasHome() {
 
   return (
     <>
-    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
+    <main ref={home} inert={openingVisible} aria-hidden={openingVisible ? true : undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         className={`absolute inset-x-0 top-[22vh] bottom-0 transition-all duration-1000 md:inset-y-0 md:top-0 ${

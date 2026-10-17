@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
-import { hasSeenOpening, markOpeningSeen, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY, OPENING_VOICE_MS } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
@@ -44,7 +44,7 @@ describe("Opening progression rules", () => {
     const reveal = vi.fn();
     render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    act(() => vi.advanceTimersByTime(3100));
+    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
     act(() => vi.advanceTimersByTime(3100));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
@@ -59,22 +59,36 @@ describe("Opening progression rules", () => {
     expect(complete).not.toHaveBeenCalled();
     expect(fading).not.toHaveBeenCalled();
   });
-  it("silent story advances automatically through the preserved beats and journey", () => {
+  it("Voice waits for continuation after offering the official external recording", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    const link = screen.getByRole("link", { name: "Play the recording" });
+    expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    fireEvent.click(link);
+    act(() => vi.advanceTimersByTime(60000));
+    expect(fading).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+    expect(document.querySelector("iframe, audio, video")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    act(() => vi.advanceTimersByTime(3100));
+    expect(screen.queryByRole("link", { name: "Play the recording" })).toBeNull();
+  });
+  it("after continuation the preserved beats and journey advance automatically", () => {
+    vi.useFakeTimers();
+    const { complete, fading } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
     act(() => vi.advanceTimersByTime(3099));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
-    act(() => vi.advanceTimersByTime(3100));
-    const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
-    expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
-    expect(document.querySelector("iframe, audio, video")).toBeNull();
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2499));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
-    act(() => vi.advanceTimersByTime(5899));
+    act(() => vi.advanceTimersByTime(7549));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
@@ -83,11 +97,10 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    act(() => vi.advanceTimersByTime(OPENING_VOICE_MS));
+    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
     act(() => vi.advanceTimersByTime(OPENING_SILENCE_MS));
     expect(screen.getByText(/song of the Kaua/)).toBeInTheDocument();
     expect(screen.getByText("The species is now extinct.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Cornell Macaulay Library/ })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2499));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
@@ -108,7 +121,7 @@ describe("Opening progression rules", () => {
     const reveal = vi.fn();
     const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    act(() => vi.advanceTimersByTime(3100));
+    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
     act(() => vi.advanceTimersByTime(3100));
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });

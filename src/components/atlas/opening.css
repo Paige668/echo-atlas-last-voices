@@ -15,11 +15,11 @@
   transition: opacity 1.4s ease;
 }
 .ea-opening[data-fading="true"] { opacity: 0; pointer-events: none; }
-.ea-opening-veil { position: fixed; inset: 0; background: #071019; transition: opacity 1.4s ease .35s; }
+.ea-opening-veil { --opening-ocean-dark: #071019; position: fixed; inset: 0; background: var(--opening-ocean-dark); transition: opacity 4.8s cubic-bezier(.4,0,.2,1); }
 .ea-opening[data-journey="true"] .ea-opening-veil { opacity: 0; }
 .ea-opening[data-journey="true"] .ea-opening-content { opacity: 0; transition: opacity .45s ease; }
-.ea-opening[data-journey="true"] .ea-opening-top { color: var(--homepage-ink); transition: color 1.4s ease; }
-.ea-opening[data-journey="true"] .ea-opening-quiet { color: var(--homepage-ink); }
+.ea-opening[data-journey="true"] .ea-opening-top { color: var(--homepage-ink); transition: color 4.8s ease; }
+.ea-opening[data-journey="true"] .ea-opening-quiet { color: var(--homepage-ink); transition: color 4.8s ease; }
 .ea-opening-flight {
   position: fixed; left: 0; top: 0; width: 120px; height: 80px;
   color: var(--opening-memory-light); pointer-events: none;
@@ -45,6 +45,10 @@
 @keyframes ea-opening-marker-in { from { filter: opacity(0); } to { filter: opacity(1); } }
 @keyframes ea-opening-kauai-light { 0% { box-shadow: none; filter: brightness(1); } 45% { box-shadow: 0 0 22px 8px var(--opening-memory-glow); filter: brightness(1.35); } 100% { box-shadow: var(--shadow-gold); filter: brightness(1); } }
 .ea-opening-underlay { visibility: hidden; }
+/* Paint the existing museum background beneath the fading veil, without
+   exposing homepage chrome or changing the mounted Earth. */
+.ea-opening-underlay[data-opening-journey="true"] { visibility: visible; }
+.ea-opening-underlay[data-opening-journey="true"] > * { visibility: hidden; }
 /* While the Opening runs, the existing Earth stays mounted and loading beneath,
    revealed only by the final crossfade. */
 .ea-opening-underlay-globe .ea-globe-wrap { visibility: visible; }

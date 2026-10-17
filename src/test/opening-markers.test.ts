@@ -11,16 +11,16 @@ describe("Opening marker reveal rules", () => {
     expect(openingMarkerCount(2899, 15)).toBe(1);
     expect(openingMarkerCount(2900, 15)).toBe(2);
   });
-  it("reveals the remaining fourteen at 200ms intervals in canonical order", () => {
+  it("reveals the remaining fourteen at 320ms intervals in canonical order", () => {
     const markers = [...SPECIES, ...ARCHIVE_TRACES];
     expect(markers).toHaveLength(15);
     expect(markers[0]?.id).toBe("kauai-oo");
     for (let index = 1; index < 15; index++) {
-      const time = 2900 + (index - 1) * 200;
+      const time = 2900 + (index - 1) * 320;
       expect(openingMarkerCount(time - 1, markers.length)).toBe(index);
       expect(openingMarkerCount(time, markers.length)).toBe(index + 1);
     }
-    expect(openingMarkerCount(5900, 15)).toBe(15);
+    expect(openingMarkerCount(7060, 15)).toBe(15);
   });
   it("gates hidden markers and restores normal hemisphere ownership on completion or skip", () => {
     const el = document.createElement("div");

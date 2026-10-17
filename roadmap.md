@@ -1,4 +1,8 @@
 # Build 05A.2
+# Opening · Recording choice and journey refinements
+- [x] Move official recording access to a user-controlled Voice choice; retain revelation attribution and approved holds.
+- [x] Slow canonical marker cadence to 320ms and smoothly brighten the isolated Opening veil over 4.8s from flight start; existing museum background paints beneath it without exposing homepage chrome. Last marker fade completes before the 7550ms handoff.
+- [x] All 19 tests pass; automatic production build OK. Desktop 1058×640, mobile-emulated 390×844 and reduced-motion flows verified: external archive tab, explicit Continue, attribution without link, progressive background opacity/marker counts, all 15 restored, Replay/Skip/direct landing, no page errors. Stage 6 globe, marker data/styles, encounters and remembrance code untouched; physical-phone pacing and external recording playback remain unverified.
 # Stage 7C · Final Opening
 - [x] Finalize automatic silent story while preserving approved title motion and silence/revelation timings; Begin the Story replaces Listen and the Voice title holds for 3100ms without a simulated player or Continue.
 - [x] Add original SVG bird-to-Kauaʻi crossfade and canonical existing-marker reveal (2400ms bird, 500ms Kauaʻi pause, 200ms subsequent markers; 5900ms handoff). Existing marker elements use optional inert/visibility gating, stable factory and preserved hemisphere rules; skip/replay/unmount clean up.

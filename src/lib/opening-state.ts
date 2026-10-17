@@ -8,12 +8,11 @@ export const OPENING_REVELATION_VISIBLE_MS = 2450;
 // The revelation carries more information and must not flash by: it holds for
 // 2.5s of fully readable time measured from that moment, then exits.
 export const OPENING_REVELATION_MS = OPENING_REVELATION_VISIBLE_MS + 2500;
-// Preserve the former user-controlled Voice title's rise + readable hold.
-export const OPENING_VOICE_MS = 3100;
 export const OPENING_BIRD_MS = 2400;
 export const OPENING_KAUAI_PAUSE_MS = 500;
-export const OPENING_MARKER_INTERVAL_MS = 200;
-export const OPENING_JOURNEY_MS = 5900;
+export const OPENING_MARKER_INTERVAL_MS = 320;
+// Last marker arrives at 7060ms; leave its existing 450ms fade time to finish.
+export const OPENING_JOURNEY_MS = 7550;
 
 /** Canonical data index, not extinction-year order. Null is normal exploration. */
 export function openingMarkerCount(elapsed: number, total: number): number {
