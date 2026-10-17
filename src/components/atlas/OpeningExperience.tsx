@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, openingMarkerCount, onOpeningResume } from "@/lib/opening-state";
+import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, OPENING_BIRD_MS, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_SLOGAN_ENTER_MS, OPENING_SLOGAN_EXIT_START_MS, OPENING_SLOGAN_FADE_MS, openingMarkerCount, onOpeningResume } from "@/lib/opening-state";
 import echoAtlasLogo from "@/assets/echo-atlas-logo-refined-v3.png";
 import "./opening.css";
 
@@ -131,7 +131,7 @@ export function OpeningExperience({
     <div
       ref={root}
       className="ea-opening"
-      style={{ "--opening-bird-duration": `${OPENING_BIRD_MS}ms`, "--opening-earth-fade-duration": `${OPENING_BIRD_MS + OPENING_BIRD_APPEAR_MS}ms`, "--opening-slogan-delay": `${OPENING_BIRD_APPEAR_MS}ms`, "--opening-slogan-duration": `${OPENING_BIRD_FLIGHT_MS}ms` } as CSSProperties}
+      style={{ "--opening-bird-duration": `${OPENING_BIRD_MS}ms`, "--opening-earth-fade-duration": `${OPENING_BIRD_MS + OPENING_BIRD_APPEAR_MS}ms`, "--opening-slogan-enter": `${OPENING_SLOGAN_ENTER_MS}ms`, "--opening-slogan-exit-start": `${OPENING_SLOGAN_EXIT_START_MS}ms`, "--opening-slogan-exit": `${OPENING_SLOGAN_FADE_MS}ms` } as CSSProperties}
       role="dialog"
       aria-modal="true"
       aria-labelledby="ea-opening-title"

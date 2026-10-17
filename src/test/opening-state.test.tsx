@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
-import { hasSeenOpening, markOpeningSeen, OPENING_JOURNEY_MS, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_SLOGAN_HOLD_MS, OPENING_SLOGAN_FADE_MS } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, OPENING_JOURNEY_MS, OPENING_REVELATION_VISIBLE_MS, OPENING_SILENCE_MS, OPENING_SEEN_KEY, OPENING_BIRD_APPEAR_MS, OPENING_BIRD_FLIGHT_MS, OPENING_BIRD_MS, OPENING_SLOGAN_ENTER_MS, OPENING_SLOGAN_EXIT_START_MS, OPENING_SLOGAN_FADE_MS } from "@/lib/opening-state";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
@@ -37,11 +37,20 @@ describe("Opening visit rules", () => {
 });
 
 describe("Opening progression rules", () => {
-  it("holds the slogan for two seconds within the unchanged bird flight", () => {
-    expect(OPENING_SLOGAN_HOLD_MS).toBe(2000);
+  it("starts the slogan entrance with appearance and completes it before flight", () => {
+    expect(OPENING_SLOGAN_ENTER_MS).toBe(800);
+    expect(OPENING_SLOGAN_ENTER_MS).toBeLessThan(OPENING_BIRD_APPEAR_MS);
+  });
+  it("keeps the slogan through arrival without changing bird speed", () => {
     expect(OPENING_BIRD_APPEAR_MS).toBe(3000);
     expect(OPENING_BIRD_FLIGHT_MS).toBe(2500);
-    expect(OPENING_SLOGAN_FADE_MS * 2 + OPENING_SLOGAN_HOLD_MS).toBe(OPENING_BIRD_FLIGHT_MS);
+    expect(OPENING_SLOGAN_EXIT_START_MS).toBe(5500);
+    expect(OPENING_SLOGAN_EXIT_START_MS).toBe(OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS);
+  });
+  it("finishes the slogan fade during the existing dissolve before preview handoff", () => {
+    expect(OPENING_SLOGAN_FADE_MS).toBe(500);
+    expect(OPENING_SLOGAN_EXIT_START_MS + OPENING_SLOGAN_FADE_MS).toBe(OPENING_BIRD_MS);
+    expect(OPENING_SLOGAN_EXIT_START_MS + OPENING_SLOGAN_FADE_MS).toBeLessThan(OPENING_JOURNEY_MS);
   });
   it("reduced motion preserves narrative beats but reveals all markers immediately at handoff", () => {
     vi.useFakeTimers();
