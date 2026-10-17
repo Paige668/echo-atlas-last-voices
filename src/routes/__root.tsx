@@ -73,7 +73,39 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+// Early stale-module recovery. This script renders BEFORE the app entry point,
+// so it can catch failures importing the entry itself (e.g. a preview holding a
+// stale page across a deploy, whose entry chunk no longer exists). Reloads once
+// per 10s window instead of leaving a blank screen. window.__eaChunkGuard is
+// shared with any later guards so listeners register exactly once.
+const eaEarlyRecoveryScript = `(function () {
+  if (window.__eaChunkGuard) return;
+  window.__eaChunkGuard = true;
+  var KEY = "ea_chunk_reload_at";
+  function recover() {
+    try {
+      var last = Number(sessionStorage.getItem(KEY) || 0);
+      if (Date.now() - last < 10000) return;
+      sessionStorage.setItem(KEY, String(Date.now()));
+    } catch (e) {}
+    window.location.reload();
+  }
+  var MATCH = /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i;
+  window.addEventListener("error", function (e) {
+    var msg = String((e && e.message) || (e && e.error && e.error.message) || "");
+    if (MATCH.test(msg)) { recover(); return; }
+    var t = e && e.target;
+    if (t && t.tagName === "SCRIPT" && t.src && t.src.indexOf(window.location.origin) === 0) recover();
+  }, true);
+  window.addEventListener("unhandledrejection", function (e) {
+    var msg = String((e && e.reason && e.reason.message) || (e && e.reason) || "");
+    if (MATCH.test(msg)) recover();
+  });
+  window.addEventListener("vite:preloadError", function (e) { e.preventDefault(); recover(); });
+})();`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  scripts: [{ children: eaEarlyRecoveryScript }],
   head: () => ({
     meta: [
       { charSet: "utf-8" },
