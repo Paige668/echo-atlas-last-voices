@@ -24,4 +24,4 @@
 - Coordinate the Opening journey overlay with the existing explicit camera focus and marker DOM bounds, with an approximate CSS endpoint and timer-based completion; this keeps the lightweight bird handoff recoverable when animation events fail.
 - Derive Opening bird, marker handoff and completion timing from the phase constants and pass total animation durations to scoped CSS variables; this prevents CSS playback and marker timers drifting apart.
 - Resolve first-visit storage before paint on the client-only homepage; only automatic Opening stages have wall-clock resume/deadline recovery so visitor choices never time out.
-- Preserve the globe's last positive container size and recover context on the existing Three renderer with a single restore request; keep homepage navigation available rather than remounting/retrying WebGL.
+- Preserve the globe's last positive container size and retain the recovery extension while healthy for one context-restore request on the existing Three renderer; keep navigation available without remount/retry loops.
