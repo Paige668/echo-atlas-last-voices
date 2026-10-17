@@ -11,7 +11,7 @@ export type ReaderRecord = {
   region: string;
   line: string;
   description?: string | undefined;
-  image?: undefined | { src: string; alt: string; caption?: string; credit?: string | undefined; source?: string };
+  image?: undefined | { src: string; alt: string; caption?: string; credit?: string | undefined; source?: string | undefined };
   photographSource?: { url: string; credit: string; date: string } | undefined;
   sources: { label: string; url: string }[];
   species?: Species;
