@@ -355,7 +355,7 @@ export default function EarthGlobe({
       window.cancelAnimationFrame(frame);
       if (shown) hideAuto();
     };
-  }, [autoPreviewNonce, globeReady, showMarkers, openingMarkerReveal]);
+  }, [autoPreviewNonce, globeReady, showMarkers]);
 
   // Fly only for a new explicit request; pending requests run once the globe is ready.
   useEffect(() => {
