@@ -8,7 +8,7 @@ export type GlobeFitMode = "landing" | "exploring";
  */
 const FIT: Record<GlobeFitMode, { fill: number; clearance: number }> = {
   landing: { fill: 0.88, clearance: 116 },
-  exploring: { fill: 0.95, clearance: 120 },
+  exploring: { fill: 0.95, clearance: 130 },
 };
 
 /** Fit a radius-100 sphere, including atmosphere clearance, inside a perspective canvas. */

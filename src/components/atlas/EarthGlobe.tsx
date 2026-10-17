@@ -220,7 +220,7 @@ export default function EarthGlobe({
   // Exploring carries a fuller, more luminous Earth; the approved landing and
   // Opening framing stay exactly as tuned.
   const fitMode: GlobeFitMode = showMarkers ? "exploring" : "landing";
-  const atmosphereColor = fitMode === "exploring" ? "#a3d2f0" : "#a9c8dd";
+  const atmosphereColor = fitMode === "exploring" ? "#c9e6ff" : "#a9c8dd";
   useEffect(() => {
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
