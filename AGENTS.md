@@ -9,7 +9,8 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep Species Encounter as a self-contained exhibition stage with on-demand reading views; scope its tokens and fonts so changes do not affect the Earth experience.
+- Keep Encounter and its tokens/fonts isolated from Earth, with on-demand reading views.
+- Use an intrinsically sized transparent homepage-header logo and its bird as favicon; leave Opening/chapter branding isolated.
 - Keep reading-view return controls unobstructed by decorative chrome and restore the existing species context on Back to exhibit; the Encounter and selected species stay mounted.
 - Encounter closes only via the round X or top-layer Escape (never background clicks), and timeline drags use window-level pointer listeners so lost pointer capture cannot break or close them; apply mouse parallax through local translation variables with reduced-motion opt-out.
 - Treat official archival player integration as a verification gate: require official embed HTML and applicable reuse eligibility, otherwise show the original source link with approved supporting evidence, never a guessed iframe URL.
@@ -27,7 +28,7 @@
 - Preserve the globe's last positive container size and retain the recovery extension while healthy for one context-restore request on the existing Three renderer; keep navigation available without remount/retry loops.
 - Fit the existing globe camera to its measured canvas and perspective FOV; discrete Exploring requests restore scale, while resize preserves orientation and relative user zoom without remounting WebGL or replaying Opening focus.
 - Reserve measured homepage chrome space outside the globe canvas; mobile Encounter navigation reveals independently of media readiness so slow embeds cannot block exit or reading views.
-- Scope tablet Landing canvas separation to the closed Opening/landing state; use measured disjoint regions (data-tablet-stack for portrait/narrow stacking, --globe-left from the measured message column in landscape) so the shared camera and Exploring/Opening layout remain unchanged. Never use fixed pixel offsets for the tablet globe stage.
+- Tablet Landing only: measure disjoint regions (data-tablet-stack in portrait/narrow, --globe-left from the landscape message column); never use fixed offsets or change shared camera/Exploring/Opening layouts.
 - Opening completion carries a natural flag: only uninterrupted journey completion may request the one-shot Kauaʻi auto-preview (autoPreviewNonce); Skip, Escape, Explore-without-sound and B01 recovery pass false. The globe reuses the existing marker preview show/hide registry and dismisses the auto-preview on Escape, outside pointer down, or Encounter entry.
 - Floating marker preview cards clamp into the viewport via --ea-preview-shift-x/y (edgeClampShift, 8px margin) applied after the side/vert placement transform.
 - Browse All 15 is an Exploring-only ArchiveReader overlay from SPECIES + ARCHIVE_TRACES; preserve index across Enter Story. Scope featured highlights to the reader; derive archive highlights from existing region/image metadata without editing shared records or the globe.
