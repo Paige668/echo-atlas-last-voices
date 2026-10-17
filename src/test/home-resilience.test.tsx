@@ -20,14 +20,18 @@ describe("B01 homepage access", () => {
     fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
     const cards = screen.getAllByRole("button", { name: /Open story:/ });
     for (const [i, id] of ["kauai-oo", "thylacine", "lonesome-george"].entries()) {
+      const card = cards[i];
+      if (!card) throw new Error(`Missing card ${i}`);
       const event = new Event("pointerover", { bubbles: true });
       Object.defineProperty(event, "pointerType", { value: "mouse" });
-      fireEvent(cards[i], event);
+      fireEvent(card, event);
       expect(camera.props.focus).toMatchObject({ id: i + 1, species: { id }, source: "featured-hover" });
       expect(camera.props.featuredHoverId).toBe(id);
       expect(camera.props.defaultViewId).toBe(1);
     }
-    fireEvent.pointerOut(cards[2], { relatedTarget: document.body });
+    const last = cards[2];
+    if (!last) throw new Error("Missing George card");
+    fireEvent.pointerOut(last, { relatedTarget: document.body });
     expect(camera.props.featuredHoverId).toBeNull();
     expect(camera.props.focus?.species.id).toBe("lonesome-george");
     expect(camera.props.defaultViewId).toBe(1);
@@ -39,6 +43,7 @@ describe("B01 homepage access", () => {
     fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
     for (const [i, id] of ["kauai-oo", "thylacine", "lonesome-george"].entries()) {
       const card = screen.getAllByRole("button", { name: /Open story:/ })[i];
+      if (!card) throw new Error(`Missing card ${i}`);
       fireEvent.pointerOver(card, { pointerType: "touch" });
       expect(camera.props.focus).toBeNull();
       fireEvent.click(card);

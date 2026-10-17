@@ -19,6 +19,7 @@ vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props:
       if (!next) return { ...camera.pov };
       camera.move(next, duration);
       if (duration === 0) camera.pov = { ...next };
+      return undefined;
     },
   }));
   useEffect(() => { props.onGlobeReady(); }, []);
@@ -36,7 +37,12 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 const base = { species: SPECIES, showMarkers: true, selectedId: null, onSelect: vi.fn(), onReady: vi.fn(), onTextureError: vi.fn() };
-const hover = (index: number, id: number) => ({ species: SPECIES[index], id, source: "featured-hover" as const });
+function speciesAt(index: number) {
+  const species = SPECIES[index];
+  if (!species) throw new Error(`Missing featured species ${index}`);
+  return species;
+}
+const hover = (index: number, id: number) => ({ species: speciesAt(index), id, source: "featured-hover" as const });
 
 describe("Featured camera ownership", () => {
   it("retargets from the current pose and preserves manual zoom for all three species", () => {
@@ -46,7 +52,7 @@ describe("Featured camera ownership", () => {
     for (let i = 0; i < 3; i++) {
       rerender(<EarthGlobe {...base} focus={hover(i, i + 1)} />);
       act(() => vi.advanceTimersByTime(120));
-      expect(camera.move).toHaveBeenLastCalledWith({ lat: SPECIES[i].anchor.lat - 4, lng: SPECIES[i].anchor.lng, altitude: 2.8 }, 1800);
+      expect(camera.move).toHaveBeenLastCalledWith({ lat: speciesAt(i).anchor.lat - 4, lng: speciesAt(i).anchor.lng, altitude: 2.8 }, 1800);
     }
     expect(camera.move).toHaveBeenNthCalledWith(3, { lat: 10, lng: 42, altitude: 2.8 }, 0);
   });
@@ -59,7 +65,7 @@ describe("Featured camera ownership", () => {
     rerender(<EarthGlobe {...base} focus={hover(2, 2)} featuredHoverId="lonesome-george" />);
     act(() => vi.advanceTimersByTime(120));
     expect(camera.move).toHaveBeenCalledTimes(1);
-    expect(camera.move.mock.calls[0][0].lng).toBe(SPECIES[2].anchor.lng);
+    expect(camera.move.mock.calls[0]?.[0]?.lng).toBe(speciesAt(2).anchor.lng);
     rerender(<EarthGlobe {...base} focus={hover(2, 2)} featuredHoverId={null} />);
     act(() => vi.advanceTimersByTime(3000));
     expect(camera.move).toHaveBeenCalledTimes(1);
@@ -79,10 +85,10 @@ describe("Featured camera ownership", () => {
     expect(camera.move).not.toHaveBeenCalled();
   });
   it("does not interrupt or alter the existing Opening focus flight", () => {
-    render(<EarthGlobe {...base} openingMarkerReveal={0} focus={{ species: SPECIES[0], id: 1 }} />);
+    render(<EarthGlobe {...base} openingMarkerReveal={0} focus={{ species: speciesAt(0), id: 1 }} />);
     act(() => vi.advanceTimersByTime(120));
     expect(camera.move).toHaveBeenCalledTimes(1);
-    expect(camera.move.mock.calls[0][1]).toBe(1800);
+    expect(camera.move.mock.calls[0]?.[1]).toBe(1800);
     act(() => camera.start?.());
     expect(camera.move).toHaveBeenCalledTimes(1);
   });
