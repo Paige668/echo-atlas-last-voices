@@ -156,14 +156,14 @@
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
 .ea-home-helpers { width: calc(100% - 2rem); }
 .ea-globe-wrap canvas { touch-action: none; }
-/* Landing only: the desktop 30% inset includes the text column on tablets.
-   Give the existing camera a disjoint canvas, without changing its fitting. */
-@media (min-width: 900px) and (max-width: 1199px) {
-  .ea-home[data-tablet-landing] > .ea-globe-stage { left: 520px; right: 24px; }
-}
-@media (min-width: 768px) and (max-width: 899px) {
-  .ea-home[data-tablet-landing] > .ea-home-message { --tw-translate-y: 0px; top: 116px; left: 48px; right: 48px; max-width: none; transform: none; }
-  .ea-home[data-tablet-landing] > .ea-globe-stage { left: 24px; right: 24px; bottom: 24px; }
+/* Landing only: tablets get disjoint text and Earth regions. Stacked
+   (portrait or narrow) places the message above the globe; side-by-side
+   (landscape) uses the measured text column via --globe-left instead of a
+   fixed offset. Exploring and Opening are excluded by data-tablet-landing. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ea-home[data-tablet-landing][data-tablet-stack] > .ea-home-message { --tw-translate-y: 0px; top: 116px; left: 48px; right: 48px; max-width: none; transform: none; }
+  .ea-home[data-tablet-landing][data-tablet-stack] > .ea-globe-stage { left: 24px; right: 24px; bottom: 24px; }
+  .ea-home[data-tablet-landing]:not([data-tablet-stack]) > .ea-globe-stage { left: var(--globe-left, 520px); right: 24px; }
 }
 @media (max-width: 767px) {
   .ea-home > header { gap: 12px; }
