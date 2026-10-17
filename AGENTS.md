@@ -27,4 +27,4 @@
 - Preserve the globe's last positive container size and retain the recovery extension while healthy for one context-restore request on the existing Three renderer; keep navigation available without remount/retry loops.
 - Fit the existing globe camera to its measured canvas and perspective FOV; discrete Exploring requests restore scale, while resize preserves orientation and relative user zoom without remounting WebGL or replaying Opening focus.
 - Reserve measured homepage chrome space outside the globe canvas; mobile Encounter navigation reveals independently of media readiness so slow embeds cannot block exit or reading views.
-- Scope tablet Landing canvas separation to the closed Opening/landing state; use disjoint columns or measured stacked space so the shared camera and Exploring/Opening layout remain unchanged.
+- Scope tablet Landing canvas separation to the closed Opening/landing state; use measured disjoint regions (data-tablet-stack for portrait/narrow stacking, --globe-left from the measured message column in landscape) so the shared camera and Exploring/Opening layout remain unchanged. Never use fixed pixel offsets for the tablet globe stage.

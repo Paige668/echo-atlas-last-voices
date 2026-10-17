@@ -127,12 +127,21 @@ export function AtlasHome() {
     const el = home.current;
     if (!el) return;
     const measure = () => {
-      const mobile = window.innerWidth < 768;
-      const stackedTablet = !exploring && opening === "closed" && window.innerWidth >= 768 && window.innerWidth < 900;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mobile = w < 768;
+      // Tablet Landing: stack text above the Earth in portrait or narrow
+      // widths; in landscape keep text left and give the globe a measured,
+      // disjoint region to the right of the message column.
+      const tabletLanding = !exploring && opening === "closed" && w >= 768 && w < 1200;
+      const stackedTablet = tabletLanding && (w < 900 || h >= w);
+      el.toggleAttribute("data-tablet-stack", stackedTablet);
       const top = !exploring && mobile ? message.current?.getBoundingClientRect().bottom : header.current?.getBoundingClientRect().bottom;
       const bottom = exploring ? helpers.current?.getBoundingClientRect().top : mobile ? cta.current?.getBoundingClientRect().top : undefined;
       el.style.setProperty("--globe-top", `${stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : exploring || mobile ? (top ?? 64) + 8 : 0}px`);
-      el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : Math.max(0, window.innerHeight - bottom + 12)}px`);
+      el.style.setProperty("--globe-bottom", `${bottom === undefined ? 0 : Math.max(0, h - bottom + 12)}px`);
+      const msgRight = message.current?.getBoundingClientRect().right;
+      el.style.setProperty("--globe-left", `${tabletLanding && !stackedTablet && msgRight ? msgRight + 24 : 520}px`);
     };
     const observer = new ResizeObserver(measure);
     [el, header.current, message.current, helpers.current, cta.current].forEach(node => { if (node) observer.observe(node); });

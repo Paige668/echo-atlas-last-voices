@@ -2,6 +2,9 @@
 # B04 follow-up · Tablet Landing only
 - [x] Separate tablet Landing text and Earth: measured stacked area at 768–899px, disjoint right canvas at 900–1199px; desktop/mobile and shared camera unchanged, Opening explicitly excluded.
 - [x] Screenshot and projected-sphere clearance verified at 768×800, 820×820, 834×640, 900×800, 1024×768 and 1100×800; live resize through mobile/tablet/desktop remains clear. Fresh-entry desktop/mobile bounds match baseline; Exploring 15 markers and Opening/Skip verified without page errors. All 51 tests and automatic build pass; physical tablet acceptance remains manual.
+# B04 final · Tablet Landing measured regions
+- [x] Replaced the fixed 520px offset with measured disjoint regions: stacked (text above Earth) for portrait/narrow tablets (w<900 or h>=w) via data-tablet-stack, measured --globe-left (message right edge + 24px) for landscape 768–1199px. No fixed offsets, no camera/WebGL changes.
+- [x] Rendered-sphere pixel verification (canvas on/off diff, dpr-corrected) at real Lovable tablet config 834×640 dpr=2, 768×1024, 1024×768, 1180×820, plus device switching Desktop→Tablet, Mobile→Tablet, Tablet→Desktop→Tablet, Tablet→Exploring→Landing: no overlap with headline, subtitle or Begin Exploring anywhere; sphere 197–472px, 60–106px clearance. Desktop 1440×900 and mobile 390×844 baselines unchanged. All 51 tests pass, build OK. Physical tablet acceptance remains manual.
 # B03 / B04 / B05 · Targeted camera and mobile usability
 - [x] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus. Camera requests retain monotonic identities across return and replay; live orbit and relative zoom survive resize.
 - [x] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly independently of media readiness; existing desktop composition and Featured navigation retained.
