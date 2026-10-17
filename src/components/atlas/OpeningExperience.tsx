@@ -13,14 +13,16 @@ const ARCHIVE_URL = "https://macaulaylibrary.org/asset/228099";
 export function OpeningExperience({
   onComplete,
   onFading,
+  onExitToLanding,
 }: {
   /** Completes the handoff after the final crossfade, or on skip. */
   onComplete: () => void;
   /** Fires when the overlay should start fading out. */
   onFading: () => void;
+  /** "Explore without sound": leave the Opening immediately for the normal landing homepage. */
+  onExitToLanding: () => void;
 }) {
   const [stage, setStage] = useState<Stage>("invitation");
-  const [silent, setSilent] = useState(false);
   const [fading, setFading] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const completed = useRef(false);
@@ -122,12 +124,12 @@ export function OpeningExperience({
           {stage === "invitation" && "Some voices are never heard again."}
           {stage === "voice" && "A single voice, calling into the dark."}
           {stage === "silence" && "No other voice answered."}
-          {stage === "revelation" && (silent ? "An archival song of the Kauaʻi ʻōʻō is preserved." : "This was the song of the Kauaʻi ʻōʻō.")}
+          {stage === "revelation" && "This was the song of the Kauaʻi ʻōʻō."}
         </h1>
         {stage === "invitation" && (
           <div className="ea-opening-actions ea-opening-beat-late">
             <Button className="ea-opening-primary" onClick={() => setStage("voice")}><Headphones aria-hidden="true" />Listen</Button>
-            <Button variant="ghost" className="ea-opening-quiet" onClick={() => { setSilent(true); setStage("silence"); }}>Explore without sound</Button>
+            <Button variant="ghost" className="ea-opening-quiet" onClick={onExitToLanding}>Explore without sound</Button>
           </div>
         )}
         {stage === "voice" && (

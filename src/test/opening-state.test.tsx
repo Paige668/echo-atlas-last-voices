@@ -9,8 +9,9 @@ afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); });
 function renderOpening() {
   const complete = vi.fn();
   const fading = vi.fn();
-  render(<OpeningExperience onComplete={complete} onFading={fading} />);
-  return { complete, fading };
+  const exitToLanding = vi.fn();
+  render(<OpeningExperience onComplete={complete} onFading={fading} onExitToLanding={exitToLanding} />);
+  return { complete, fading, exitToLanding };
 }
 
 describe("Opening visit rules", () => {
@@ -54,8 +55,8 @@ describe("Opening progression rules", () => {
     expect(document.querySelector("iframe, audio, video")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByText("No other voice answered.")).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(3600));
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3400));
     expect(fading).toHaveBeenCalledTimes(1);
   });
   it("the old unavailable-audio title screen is gone", () => {
@@ -67,19 +68,31 @@ describe("Opening progression rules", () => {
   it("the original archive remains available at revelation without embedded media", () => {
     vi.useFakeTimers();
     renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(3600));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    act(() => vi.advanceTimersByTime(3100));
     const link = screen.getByRole("link", { name: /Cornell Macaulay Library/ });
     expect(link).toHaveAttribute("href", "https://macaulaylibrary.org/asset/228099");
     expect(document.querySelector("iframe, audio, video")).toBeNull();
   });
-  it("the silent route starts the narrative; the fade begins only after both timed beats", () => {
+  it("Explore without sound exits the Opening immediately without starting the narrative", () => {
+    vi.useFakeTimers();
+    const { complete, fading, exitToLanding } = renderOpening();
+    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    expect(exitToLanding).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("No other voice answered.")).toBeNull();
+    act(() => vi.advanceTimersByTime(60000));
+    expect(fading).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+  });
+  it("the fade begins only after both timed beats", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(3600));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    act(() => vi.advanceTimersByTime(3100));
     expect(fading).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(1999));
+    act(() => vi.advanceTimersByTime(3399));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
@@ -89,9 +102,10 @@ describe("Opening progression rules", () => {
   it("completion fires when the overlay fade transition ends", () => {
     vi.useFakeTimers();
     const { complete } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(3600));
-    act(() => vi.advanceTimersByTime(2000));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3400));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("data-fading", "true");
     fireEvent.transitionEnd(dialog, { propertyName: "opacity" });
@@ -100,27 +114,20 @@ describe("Opening progression rules", () => {
   it("a missing fade event cannot block completion or complete it twice", () => {
     vi.useFakeTimers();
     const { complete } = renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(3600));
-    act(() => vi.advanceTimersByTime(2000));
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    act(() => vi.advanceTimersByTime(3100));
+    act(() => vi.advanceTimersByTime(3400));
     act(() => vi.advanceTimersByTime(1600));
     expect(complete).toHaveBeenCalledTimes(1);
     fireEvent.transitionEnd(screen.getByRole("dialog"), { propertyName: "opacity" });
     expect(complete).toHaveBeenCalledTimes(1);
   });
-  it("silent path uses the archival-preservation wording, never implying the visitor heard it", () => {
-    vi.useFakeTimers();
-    renderOpening();
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
-    act(() => vi.advanceTimersByTime(3600));
-    expect(screen.getByText("An archival song of the Kauaʻi ʻōʻō is preserved.")).toBeInTheDocument();
-    expect(screen.queryByText("This was the song of the Kauaʻi ʻōʻō.")).toBeNull();
-  });
   it("Escape skips immediately and unmount cancels pending timers", () => {
     vi.useFakeTimers();
     const complete = vi.fn();
-    const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Explore without sound" }));
+    const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Listen$/ }));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(complete).toHaveBeenCalledTimes(1);
     unmount();
