@@ -154,7 +154,21 @@
    encounter and cinematic-focus tokens intentionally stay untouched. */
 .ea-home { --gradient-atmosphere: var(--gradient-atmosphere-museum); }
 .ea-globe-stage { top: var(--globe-top, 0px); bottom: var(--globe-bottom, 0px); }
-.ea-home-helpers { width: calc(100% - 2rem); }
+/* Exploring chrome: left-side vertical Featured Stories list (wide layouts),
+   separate Back to Home control, and a centered inline Globe hint. */
+.ea-stories { left: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; width: 216px; }
+.ea-stories-heading { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--homepage-muted-ink); margin-bottom: 10px; }
+.ea-stories-list { display: flex; flex-direction: column; gap: 6px; }
+.ea-globe-hint { background: color-mix(in oklab, var(--deep) 55%, transparent); }
+@media (max-width: 899px) {
+  /* Narrow layouts: stack the list at the bottom instead of forcing the
+     desktop side column; Back stays a separate full-width control. */
+  .ea-stories { left: 1rem; right: 1rem; top: auto; bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); transform: none; width: auto; align-items: stretch; }
+  .ea-stories-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ea-stories-item { border-left-width: 0; border-top: 2px solid color-mix(in oklab, var(--gold) 40%, transparent); padding-inline: 8px; align-items: center; text-align: center; }
+  .ea-back-home { align-self: center; margin-top: 10px; }
+  .ea-globe-hint { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
 .ea-globe-wrap canvas { touch-action: none; }
 /* Landing only: tablets get disjoint text and Earth regions. Stacked
    (portrait or narrow) places the message above the globe; side-by-side
@@ -169,16 +183,15 @@
   .ea-home > header { gap: 12px; }
   .ea-home > header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; font-size: 10px; }
   .ea-home > header > span { flex-shrink: 0; }
-  .ea-home-helpers { bottom: max(16px, env(safe-area-inset-bottom)); gap: 8px; }
-  .ea-home-helpers > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .ea-home-helpers button { min-width: 0; white-space: normal; padding-inline: 10px; }
+  .ea-stories-item { min-width: 0; white-space: normal; }
 }
 .ea-home > header,
 .ea-home-message,
-.ea-home-helpers .text-foreground { color: var(--homepage-ink); }
+.ea-stories .text-foreground { color: var(--homepage-ink); }
 .ea-home > header .text-muted-foreground,
 .ea-home-message .text-muted-foreground,
-.ea-home-helpers .text-muted-foreground,
+.ea-stories .text-muted-foreground,
+.ea-globe-hint,
 .ea-home > p { color: var(--homepage-muted-ink); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
 @utility shadow-panel { box-shadow: var(--shadow-panel); }
