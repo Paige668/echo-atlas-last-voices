@@ -255,8 +255,12 @@
 .ea-stories .text-muted-foreground,
 .ea-globe-hint,
 .ea-home > p { color: var(--homepage-muted-ink); }
-/* Headline accent word: warm gold, one weight step heavier than the sentence. */
-.ea-home-echo { color: var(--homepage-headline-gold); font-weight: 600; }
+/* Homepage headline: approved font 03 (DM Serif Display). Scoped to the
+   homepage h1 only — Encounter/reader titles keep their own fonts. */
+.ea-home h1 { font-family: "DM Serif Display", Georgia, serif; }
+/* Headline accent word: warm gold; DM Serif Display ships weight 400 only,
+   so emphasis is carried by color alone (no synthetic bolding). */
+.ea-home-echo { color: var(--homepage-headline-gold); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
 @utility shadow-panel { box-shadow: var(--shadow-panel); }
 
