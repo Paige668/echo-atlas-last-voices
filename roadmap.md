@@ -1,3 +1,7 @@
+# Living Voices pill · lighter dropdown chip
+- [x] Lightened the chapter dropdown pill: frost fill 74%→46% opacity, panel/item padding trimmed (39.3px→26px tall), label 12px→11px and badge 8.5px→8px; structure, trigger, open-above placement, 15-record data and navigation untouched.
+- [x] Protected legibility on the lighter fill: item ink raised to `--homepage-ink-strong`, "Coming Next" set in a new deep-green `--living-green-ink` on a near-white chip; browser-verified open/hover/tap at 1280×800 and 390×844, 109 tests and automatic build OK.
+
 # Earth · unexpected gray-out repair
 - [x] Remove preview-triggered gray veil/desaturation and localize preview ownership; dismiss on mode/selection changes and unmount without rebuilding Earth.
 - [x] 109 tests pass; browser verified hover→Home→Exploring, natural Opening preview/Escape, Archive Peek/return, and mobile reduced motion with neutral canvas color/opacity and no page errors; automatic build OK.
