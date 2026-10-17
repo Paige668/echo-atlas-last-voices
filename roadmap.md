@@ -1,4 +1,6 @@
 # Earth · natural illumination refinement
+- [x] Replace matte rim with two reversible additive atmospheric shells and a restrained map-gated neutral dark-ocean shader lift; preserve layout and interactions.
+- [x] All 107 tests and automatic production build pass; desktop/mobile Landing, Exploring, rotation/zoom, Archive Peek and exact-index return verified on one retained canvas, including mobile reduced motion. No shader/runtime/network errors; software-WebGL capture warns about GPU readback stalls, physical-device performance remains unmeasured.
 - [x] Replaced stronger-blue CSS grading with view-dependent surface light wrap, a thin softly fading optical shell and lower bump relief; background/layout, NASA texture and globe lifecycle preserved. No unverified cloud asset added.
 - [x] Browser-verified desktop/mobile Landing/Exploring and rotation with one renderer and all 15 markers; no page errors. All 107 tests passed, final material/lifecycle tests passed after rim polish, automatic production build OK.
 - [x] Lift existing ambient fill only (1.08π→1.55π); preserve background, halo, texture, directional highlights and all camera/marker behavior.
