@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_VOICE_MS, OPENING_JOURNEY_MS, openingMarkerCount } from "@/lib/opening-state";
+import { OPENING_REVELATION_MS, OPENING_SILENCE_MS, OPENING_JOURNEY_MS, openingMarkerCount } from "@/lib/opening-state";
 import "./opening.css";
 
-// A silent visual story. Timings are narrative beats, never media durations.
+// External listening is optional; timed narrative beats never represent playback.
 type Stage = "invitation" | "voice" | "silence" | "revelation" | "journey";
 const ARCHIVE_URL = "https://macaulaylibrary.org/asset/228099";
 
@@ -38,17 +38,15 @@ export function OpeningExperience({
   }, [stage]);
 
   useEffect(() => {
-    if (stage === "invitation" || stage === "journey") return;
+    if (stage === "invitation" || stage === "voice" || stage === "journey") return;
     const timer = window.setTimeout(() => {
-      if (stage === "voice") {
-        setStage("silence");
-      } else if (stage === "silence") {
+      if (stage === "silence") {
         setStage("revelation");
       } else {
         setStage("journey");
         onFading();
       }
-    }, stage === "voice" ? OPENING_VOICE_MS : stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS);
+    }, stage === "silence" ? OPENING_SILENCE_MS : OPENING_REVELATION_MS);
     return () => window.clearTimeout(timer);
   }, [stage, onFading]);
 
@@ -155,17 +153,22 @@ export function OpeningExperience({
             <Button variant="ghost" className="ea-opening-quiet" onClick={onExitToLanding}>Explore without sound</Button>
           </div>
         )}
+        {stage === "voice" && (
+          <div className="ea-opening-actions ea-opening-beat-late">
+            <Button asChild className="ea-opening-primary">
+              <a href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer">
+                Play the recording <ExternalLink aria-hidden="true" />
+              </a>
+            </Button>
+            <Button variant="ghost" className="ea-opening-quiet" onClick={() => setStage("silence")}>Continue without listening</Button>
+          </div>
+        )}
         {(stage === "revelation" || stage === "journey") && (
           <div className="ea-opening-beat-late ea-opening-revelation">
             <p className="ea-opening-extinct">The species is now extinct.</p>
             <div className="ea-opening-context">
               <p>Kauaʻi ʻōʻō <i>(Moho braccatus)</i></p>
               <p>Historical recording: 1986 · Recordist: Jim Jacobi</p>
-              <Button asChild variant="link" className="ea-opening-source">
-                <a href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer">
-                  Cornell Macaulay Library · ML228099 <ExternalLink aria-hidden="true" />
-                </a>
-              </Button>
             </div>
           </div>
         )}
