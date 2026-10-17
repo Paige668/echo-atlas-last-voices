@@ -1,8 +1,8 @@
 # Build 05A.2
 # B03 / B04 / B05 · Targeted camera and mobile usability
-- [ ] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus.
-- [ ] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly.
-- [ ] Run existing and focused tests, automatic production build, five viewport checks, Opening/resize/reduced-motion regressions; report physical-device limitations.
+- [x] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus. Camera requests retain monotonic identities across return and replay; live orbit and relative zoom survive resize.
+- [x] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly independently of media readiness; existing desktop composition and Featured navigation retained.
+- [x] All 51 tests and automatic production build pass. Browser checks at 1440×900, 1280×800, 1058×640, 390×844 and 375×667 confirm unclipped Earth, separated heading/CTA/helpers and all 15 marker elements; explicit focus, Encounter return, resize/fullscreen, Skip/Replay, completed Kauaʻi Opening and reduced motion verified without page errors. Physical-phone touch/pinch, browser-specific GPU behavior and subjective size acceptance remain manual.
 # B01 · Targeted homepage resilience
 - [x] Synchronize Opening initialization and recover interrupted automatic transitions without advancing user-choice scenes.
 - [x] Preserve positive globe dimensions; real WEBGL_lose_context loss/restoration verified on the same canvas, with textured Earth visible afterward and navigation accessible throughout.
