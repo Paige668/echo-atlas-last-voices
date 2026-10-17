@@ -99,3 +99,7 @@
 
 ## U02–U04 Explorer navigation polish (done)
 - Featured Stories: left-side vertical list on >=900px, bottom grid on narrow; Back to Home is a separate control; inline Globe hint pill. Verified 1440x900 / 834x640 dpr2 / 390x844; 63 tests + build OK. Physical-device acceptance manual.
+
+# U05 · Remember page heading alignment
+- [x] Nudged only the small gold "Remember" heading 16px right by adding `padding-left: 16px` to the existing `.ea-encounter.view-remember .ea-reading-header h3` rule in `src/styles.css` (line 330); the grid cell, the Back to exhibit button, the flower artwork and the poetic text keep their exact positions, and font family/size/weight/color/letter-spacing and vertical position are unchanged.
+- [x] Measured +16.0px text shift with zero vertical and zero button/reading-space movement for Kauaʻi ʻōʻō, Thylacine and Lonesome George at 1440×900, 834×1112 and 390×844; header crops confirm no clipping, overlap or misalignment. All 66 tests pass, build OK. Pre-existing (untouched): the Discover/Remember navigation row stays visible at the left edge of the tablet/desktop reading view.
