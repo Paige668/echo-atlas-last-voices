@@ -88,11 +88,23 @@ export function AtlasHome() {
   const completeOpening = useCallback((natural = false) => {
     if (!journeyStarted.current) resetExploring();
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
-    if (natural) setAutoPreview(n => n + 1);
+    // Natural completion keeps the early preview request; Skip/Escape/recovery
+    // cancel it so an already-shown automatic card is dismissed.
+    if (!natural) setAutoPreview(0);
     setMode("exploring");
     setOpeningMarkerReveal(null);
     setOpening("closed");
   }, [resetExploring]);
+  // Readiness-based handoff: the moment the Kauaʻi marker lights during the
+  // journey (reveal count 2), request the automatic preview instead of waiting
+  // for all 15 markers. Only the fading journey is eligible — never Skip,
+  // Escape, "Explore without sound", or B01 recovery.
+  const handleMarkerReveal = useCallback((count: number | null) => {
+    setOpeningMarkerReveal(count);
+    if (count !== null && count >= 2) {
+      setAutoPreview((n) => (openingRef.current === "fading" && n === 0 ? n + 1 : n));
+    }
+  }, []);
   // "Explore without sound": skip the narrative entirely and land on the
   // normal homepage (landing mode), marking the Opening as seen.
   const exitOpeningToLanding = useCallback(() => {
