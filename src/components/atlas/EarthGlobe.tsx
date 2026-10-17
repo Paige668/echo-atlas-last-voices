@@ -46,11 +46,6 @@ const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; 
   "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, place: "Pinta Island, Galápagos", date: "George died: 2012", credit: "Peter Wilton, 2009 · CC BY 2.0" },
 };
 
-/** Only one marker preview may be open at a time. */
-let openPreview: HTMLElement | null = null;
-/** Increments on every show/hide so stale "Earth recedes" phases are cancelled. */
-let focusToken = 0;
-
 /** Hover-to-hold: short cancellable dismissals so the pointer can cross from marker to card. */
 const HOLD_MS = 180;
 const pendingHides = new Set<ReturnType<typeof setTimeout>>();
@@ -212,6 +207,8 @@ export default function EarthGlobe({
 }: Props) {
   const ref = useRef<GlobeMethods | undefined>(undefined);
   const wrap = useRef<HTMLDivElement>(null);
+  // Ownership stays with the retained globe, never a stale module DOM node.
+  const openPreview = useRef<HTMLElement | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [texOk, setTexOk] = useState(true);
   const [globeReady, setGlobeReady] = useState(false);
@@ -532,8 +529,19 @@ export default function EarthGlobe({
     [showMarkers, species],
   );
 
+  // Mode/selection changes can remove marker DOM without pointerleave.
+  useEffect(() => {
+    clearPendingHides();
+    markerPreview.current.forEach((preview) => preview.hide());
+    closePinned();
+    hoverTrace = null;
+    openPreview.current = null;
+    wrap.current?.removeAttribute("data-focus");
+  }, [showMarkers, selectedId]);
+
   // Pinned archive-trace card: close on outside pointer or Escape.
   useEffect(() => {
+    const root = wrap.current;
     const down = (e: PointerEvent) => {
       if (pinnedTrace && !pinnedTrace.contains(e.target as Node)) closePinned();
     };
@@ -552,7 +560,10 @@ export default function EarthGlobe({
       document.removeEventListener("keydown", key, true);
       closePinned();
       clearPendingHides();
-      focusToken++;
+      markerPreview.current.forEach((preview) => preview.hide());
+      openPreview.current = null;
+      hoverTrace = null;
+      root?.removeAttribute("data-focus");
     };
   }, []);
 
@@ -606,25 +617,9 @@ export default function EarthGlobe({
             set(".ea-preview-credit", photo?.credit ?? "");
             const show = () => {
               hold.cancel();
-              if (openPreview === el && el.dataset["preview"] === "on") return;
-              if (openPreview && openPreview !== el) openPreview.dataset["preview"] = "off";
-              const token = ++focusToken;
-              const root = wrap.current;
-              root?.removeAttribute("data-focus");
-              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              const recede = () => {
-                if (token === focusToken && el.dataset["preview"] === "on") root?.setAttribute("data-focus", "on");
-              };
-              if (reduced || !card) recede();
-              else {
-                // Phase 2 starts only once the photo's own fade-in has finished.
-                const onEnd = (ev: TransitionEvent) => {
-                  if (ev.target !== card || ev.propertyName !== "opacity") return;
-                  card.removeEventListener("transitionend", onEnd);
-                  recede();
-                };
-                card.addEventListener("transitionend", onEnd);
-              }
+              if (!el.isConnected) return;
+              if (openPreview.current === el && el.dataset["preview"] === "on") return;
+              if (openPreview.current && openPreview.current !== el) openPreview.current.dataset["preview"] = "off";
               const r = btn.getBoundingClientRect();
               const W = window.innerWidth;
               const H = window.innerHeight;
@@ -632,7 +627,9 @@ export default function EarthGlobe({
               el.dataset["side"] = r.left + 340 > W ? "left" : "right";
               el.dataset["vert"] = r.top < 190 ? "below" : r.bottom + 190 > H ? "above" : "mid";
               el.dataset["preview"] = "on";
-              openPreview = el;
+              openPreview.current = el;
+              // Focus decorates markers only, never the Earth canvas.
+              wrap.current?.setAttribute("data-focus", "on");
               if (card) {
                 // Narrow-viewport edge guard: keep the whole card on screen.
                 card.style.setProperty("--ea-preview-shift-x", "0px");
@@ -647,11 +644,10 @@ export default function EarthGlobe({
             };
             const hide = () => {
               el.dataset["preview"] = "off";
-              if (openPreview === el || !openPreview) {
-                focusToken++;
+              if (openPreview.current === el || !openPreview.current) {
                 wrap.current?.removeAttribute("data-focus");
               }
-              if (openPreview === el) openPreview = null;
+              if (openPreview.current === el) openPreview.current = null;
             };
             const hold = holdController(hide);
             btn.addEventListener("pointerenter", (e) => {
