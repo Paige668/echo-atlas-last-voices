@@ -14,7 +14,7 @@
 - Keep reading-view return controls unobstructed; Back to exhibit restores species context; Encounter and selected species stay mounted.
 - Encounter closes only via round X or top-layer Escape; timeline drags use window-level pointer listeners; parallax uses local translations with reduced-motion opt-out.
 - Archival player integration needs official embed HTML plus reuse eligibility; otherwise show the original source link with approved evidence, never a guessed iframe URL.
-- Tune Earth illumination on existing light instances after globe readiness; keep renderer and directional light — no WebGL rebuilds or highlight changes.
+- Tune Earth illumination and atmospheric material in place after readiness; keep the renderer, directional light, textures and camera controls, with reversible shader cleanup — atmospheric depth must not trigger WebGL rebuilds.
 - Scope homepage atmosphere experiments to the homepage gradient and direct chrome selectors; the accepted dark gradient is named for reversal; shared card/encounter tokens must not inherit experimental text colors.
 - Calibrate Earth textures offline with a geographic land guard and deterministic pixel math; serve a separately named CDN asset and keep an explicit original-texture switch; no runtime effects or generated geography.
 - Keep external photo fallback metadata on archive records; render source links without fetching media; scope link focus/edge guards to those records only.
