@@ -104,7 +104,7 @@
   to { transform: translate3d(1.2%, 0.8%, 0); }
 }
 
-.ea-opening-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 40px; }
+.ea-opening-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 40px; }
 .ea-opening-brand { font-family: var(--font-display); font-size: 24px; }
 .ea-opening .ea-opening-quiet { color: var(--opening-muted); background: transparent; border-radius: 4px; min-height: 44px; height: auto; white-space: normal; }
 .ea-opening .ea-opening-quiet:hover { color: var(--opening-ink); background: color-mix(in oklab, var(--opening-ink) 6%, transparent); }
