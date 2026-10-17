@@ -29,16 +29,26 @@
 .ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve var(--opening-bird-duration) linear both; }
 .ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace var(--opening-bird-duration) linear both; }
 .ea-opening-slogan {
-  position: fixed; top: max(104px, 18dvh); left: 24px; right: 24px;
+  position: fixed; top: calc(52dvh + 48px); left: clamp(24px, calc(44vw - 280px), calc(100vw - 584px)); width: min(560px, calc(100vw - 48px));
   margin: 0; text-align: center; pointer-events: none;
-  font-family: "Rajdhani", var(--font-sans); font-size: 30px; line-height: 1.35; font-weight: 300;
-  color: var(--homepage-ink); opacity: 0;
-  animation: ea-opening-slogan var(--opening-slogan-duration) ease-in-out var(--opening-slogan-delay) both;
+  font-family: "Rajdhani", var(--font-sans); font-size: 38px; line-height: 1.35; font-weight: 400;
+  color: var(--opening-ink); opacity: 0;
+  animation: ea-opening-slogan-enter var(--opening-slogan-enter) ease-in-out both,
+    ea-opening-slogan-exit var(--opening-slogan-exit) ease-in-out var(--opening-slogan-exit-start) forwards,
+    ea-opening-slogan-ink var(--opening-bird-duration) linear both;
 }
-/* 250ms entrance, 2000ms readable hold, 250ms exit within the 2500ms flight. */
-@keyframes ea-opening-slogan {
-  0%, 100% { opacity: 0; transform: translateY(4px); }
-  10%, 90% { opacity: 1; transform: translateY(0); }
+/* Enter with the bird, stay readable until arrival, exit during its dissolve. */
+@keyframes ea-opening-slogan-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: .96; transform: translateY(0); }
+}
+@keyframes ea-opening-slogan-exit {
+  from { opacity: .96; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes ea-opening-slogan-ink {
+  0%, 50% { color: var(--opening-ink); }
+  75%, 100% { color: var(--homepage-ink); }
 }
 /* 3000ms appearance, 2500ms flight, 500ms dissolve (6000ms total).
    Retain the original start, waypoint and Kauaʻi destination. */
@@ -179,7 +189,7 @@
 @media (max-width: 600px) {
   .ea-opening-top { padding: 16px; gap: 8px; }
   .ea-opening-brand { width: 92px; height: 33px; }
-  .ea-opening-slogan { font-size: 24px; }
+  .ea-opening-slogan { left: 24px; font-size: 30px; }
   .ea-opening-content { padding: 100px 24px 40px; gap: 32px; }
   .ea-opening h1 { font-size: 30px; }
   .ea-opening-extinct { font-size: 22px; }

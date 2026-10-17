@@ -10,11 +10,13 @@ export const OPENING_REVELATION_VISIBLE_MS = 2450;
 export const OPENING_REVELATION_MS = OPENING_REVELATION_VISIBLE_MS + 2500;
 export const OPENING_BIRD_APPEAR_MS = 3000;
 export const OPENING_BIRD_FLIGHT_MS = 2500;
-// Fit the slogan inside the existing flight; never lengthen the journey.
-export const OPENING_SLOGAN_HOLD_MS = 2000;
-export const OPENING_SLOGAN_FADE_MS = (OPENING_BIRD_FLIGHT_MS - OPENING_SLOGAN_HOLD_MS) / 2;
 export const OPENING_BIRD_DISSOLVE_MS = 500;
 export const OPENING_BIRD_MS = OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS + OPENING_BIRD_DISSOLVE_MS;
+// The slogan starts with appearance, holds through arrival and exits during
+// the existing dissolve; it never extends the bird or preview handoff.
+export const OPENING_SLOGAN_ENTER_MS = 800;
+export const OPENING_SLOGAN_EXIT_START_MS = OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS;
+export const OPENING_SLOGAN_FADE_MS = OPENING_BIRD_DISSOLVE_MS;
 export const OPENING_KAUAI_PAUSE_MS = 500;
 // Faster post-Kauaʻi cadence: still staggered and readable, but noticeably quicker.
 export const OPENING_MARKER_INTERVAL_MS = 180;
