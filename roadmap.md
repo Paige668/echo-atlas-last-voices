@@ -1,3 +1,7 @@
+# Archive · quick species index dropdown polish
+- [x] Compacted the index into a lighter menu: 28px rows with tighter padding, 288px/44vh list, 16px corners on the warm off-white panel with a delicate border and subtle shadow, pale blue-gray selected row with a small gold check, and a very thin 6px scrollbar that stays quiet at rest and darkens only on hover or keyboard focus; added the English "Scroll for more species" cue that hides at the last record.
+- [x] Verified 15 rows, in-viewport placement, selected styling, cue hiding, click-to-jump to 06 / 15 and automatic closing at 1280×800, 820×1180 and 390×844 with no page errors; 105 tests and automatic build pass. Archive cards, Globe, Opening and keyboard navigation untouched. Pre-existing (untouched, reported): on phones the header counter "01 / 15" wraps to two lines because the header row is over-subscribed.
+
 # Exploring · Featured Stories globe link
 - [x] Bottom rail lowered: globe hint, Back to Home link and Archive Peek return pill share one --ea-bottom-rail (55px→24px) so the hint clears the Earth's glow; desktop 1191×637 and mobile 390×844 verified (mobile stack unchanged), no page errors; 104 tests and build pass.
 - [x] Archive Peek return control: single fixed bottom-left pill, card-following placement removed (helper + test deleted); fixed position verified after preview dismissal and Escape return to the exact record on desktop 1191×637 and mobile 390×844 with no page errors; 104 tests and automatic build pass.
