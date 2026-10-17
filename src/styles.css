@@ -310,7 +310,7 @@
 .ea-home > header, .ea-home > header .text-muted-foreground, .ea-home-message, .ea-stories-heading, .ea-back-home-link, .ea-back-home-link:hover { color: var(--homepage-chrome-ink); }
 .ea-home-message .text-muted-foreground, .ea-home > p { color: var(--homepage-chrome-muted); }
 .ea-home > header { --homepage-ink: var(--homepage-chrome-ink); }
-.ea-chapter-menu { color: var(--homepage-ink-strong); }
+.ea-chapter-menu { --homepage-ink: oklch(0.30 0.035 245); color: var(--homepage-ink-strong); }
 /* Homepage headline: approved font 03 (DM Serif Display). Scoped to the
    homepage h1 only — Encounter/reader titles keep their own fonts. */
 .ea-home h1 { font-family: "DM Serif Display", Georgia, serif; }
