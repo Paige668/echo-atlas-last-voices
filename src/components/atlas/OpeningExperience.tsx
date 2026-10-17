@@ -110,7 +110,7 @@ export function OpeningExperience({
           decorative and continuous across every scene — it never resets. */}
       <div className="ea-opening-atmosphere" aria-hidden="true">
         <div className="ea-opening-currents" />
-        <div className="ea-opening-halo" />
+        <div className="ea-opening-horizon" />
       </div>
 
       <div className="ea-opening-top">
@@ -133,9 +133,6 @@ export function OpeningExperience({
         {stage === "voice" && (
           <div className="ea-opening-voice ea-opening-beat-late">
             <div className="ea-opening-soundscape" aria-hidden="true">
-              <span className="ea-opening-ring" />
-              <span className="ea-opening-ring" />
-              <span className="ea-opening-ring" />
               <span className="ea-opening-wave" />
             </div>
             <p className="ea-opening-description">
