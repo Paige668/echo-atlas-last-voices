@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AtlasHome } from "@/components/atlas/AtlasHome";
 import { OpeningExperience } from "@/components/atlas/OpeningExperience";
 
-const camera = vi.hoisted(() => ({ props: {} as { defaultViewId?: number; focus?: { id: number; species: { id: string } } | null } }));
+const camera = vi.hoisted(() => ({ props: {} as { defaultViewId?: number; featuredHoverId?: string | null; focus?: { id: number; species: { id: string }; source?: string } | null } }));
 vi.mock("@/components/atlas/EarthGlobe", () => ({ default: (props: typeof camera.props) => { camera.props = props; return <div data-testid="delayed-earth" />; } }));
 
 beforeEach(() => {
@@ -12,6 +12,46 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe("B01 homepage access", () => {
+  it("rapid mouse hover selects the latest species through the existing focus channel; leaving never resets it", async () => {
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    const cards = screen.getAllByRole("button", { name: /Open story:/ });
+    for (const [i, id] of ["kauai-oo", "thylacine", "lonesome-george"].entries()) {
+      const card = cards[i];
+      if (!card) throw new Error(`Missing card ${i}`);
+      const event = new Event("pointerover", { bubbles: true });
+      Object.defineProperty(event, "pointerType", { value: "mouse" });
+      fireEvent(card, event);
+      expect(camera.props.focus).toMatchObject({ id: i + 1, species: { id }, source: "featured-hover" });
+      expect(camera.props.featuredHoverId).toBe(id);
+      expect(camera.props.defaultViewId).toBe(1);
+    }
+    const last = cards[2];
+    if (!last) throw new Error("Missing George card");
+    fireEvent.pointerOut(last, { relatedTarget: document.body });
+    expect(camera.props.featuredHoverId).toBeNull();
+    expect(camera.props.focus?.species.id).toBe("lonesome-george");
+    expect(camera.props.defaultViewId).toBe(1);
+  });
+  it("touch does not request hover focus and every card still directly opens its story", async () => {
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    for (const [i, id] of ["kauai-oo", "thylacine", "lonesome-george"].entries()) {
+      const card = screen.getAllByRole("button", { name: /Open story:/ })[i];
+      if (!card) throw new Error(`Missing card ${i}`);
+      fireEvent.pointerOver(card, { pointerType: "touch" });
+      expect(camera.props.focus).toBeNull();
+      fireEvent.click(card);
+      expect(camera.props.focus?.species.id).toBe(id);
+      expect(camera.props.focus?.source).toBeUndefined();
+      fireEvent.click(screen.getByRole("button", { name: "Return to Earth" }));
+    }
+  });
   it("normal entry and Encounter return request default scale without replaying Opening", async () => {
     localStorage.setItem("ea_opening_seen", "true");
     render(<AtlasHome />);

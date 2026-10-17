@@ -10,7 +10,7 @@ vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props:
   useImperativeHandle(ref, () => ({
     renderer: () => ({ domElement: canvas.current, getContext: () => ({ getExtension: () => ({ restoreContext: lifecycle.restore }) }) }),
     pauseAnimation: lifecycle.pause, resumeAnimation: lifecycle.resume,
-    lights: () => [], controls: () => ({}), camera: () => ({ fov: 50 }), pointOfView: () => ({ lat: 0, lng: 0, altitude: 2.5 }),
+    lights: () => [], controls: () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() }), camera: () => ({ fov: 50 }), pointOfView: () => ({ lat: 0, lng: 0, altitude: 2.5 }),
   }));
   useEffect(() => { lifecycle.mounts++; props.onGlobeReady(); }, []);
   return <canvas ref={canvas} width={props.width} height={props.height} />;

@@ -27,6 +27,7 @@
 - Resolve first-visit storage before paint on the client-only homepage; only automatic Opening stages have resume/deadline recovery — visitor choices never time out.
 - Preserve the globe's last positive container size and keep the one context-restore request on the existing Three renderer; navigation stays available without remount/retry loops.
 - Fit the globe camera to measured canvas and perspective FOV; Exploring requests restore scale; resize preserves orientation and zoom without remounting or replaying Opening focus.
+- Featured hover uses the same sequenced focus request and pointOfView effect as Opening; snapshot-cancel only hover flights for retarget/manual input, preserve live zoom, and decorate existing marker DOM without rebuilding it.
 - Reserve measured homepage chrome space outside the globe canvas; mobile Encounter navigation reveals independently of media readiness so slow embeds can't block exit.
 - Tablet Landing only: measure disjoint regions (data-tablet-stack in portrait, --globe-left from the landscape message column); no fixed offsets, no shared-layout changes.
 - Opening completion carries a natural flag: only uninterrupted journey completion requests the one-shot Kauaʻi auto-preview (autoPreviewNonce); Skip/Escape/Explore-without-sound/B01 recovery pass false; the globe reuses its preview registry and dismisses on Escape, outside pointer down, or Encounter entry.

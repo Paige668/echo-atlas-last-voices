@@ -20,7 +20,8 @@ type Props = {
   /** >0 requests a one-shot automatic Kauaʻi preview after a natural Opening. */
   autoPreviewNonce?: number;
   /** Explicit camera request; `id` changes on every user selection. */
-  focus: { species: Species; id: number } | null;
+  focus: { species: Species; id: number; source?: "featured-hover" } | null;
+  featuredHoverId?: string | null;
   defaultViewId?: number;
   selectedId: string | null;
   onSelect: (s: Species) => void;
@@ -198,6 +199,7 @@ export default function EarthGlobe({
   focus,
   defaultViewId = 0,
   selectedId,
+  featuredHoverId = null,
   onSelect,
   onReady,
   onTextureError,
@@ -209,6 +211,12 @@ export default function EarthGlobe({
   const [texOk, setTexOk] = useState(true);
   const [globeReady, setGlobeReady] = useState(false);
   const appliedFocusId = useRef<number | null>(null);
+  const hoverFlight = useRef(false);
+  const cancelledHoverId = useRef<number | null>(null);
+  const liveFocus = useRef(focus);
+  liveFocus.current = focus;
+  const hoverMarker = useRef(featuredHoverId);
+  hoverMarker.current = featuredHoverId;
   const cameraState = useRef<{ fit: number; defaultId: number } | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -225,6 +233,31 @@ export default function EarthGlobe({
     const ids = [...species, ...ARCHIVE_TRACES].map((m) => m.id);
     markerElements.current.forEach((el, id) => applyOpeningMarkerState(el, ids.indexOf(id), openingMarkerReveal));
   }, [openingMarkerReveal, species]);
+
+  useEffect(() => {
+    markerElements.current.forEach((el, id) => {
+      if (id === featuredHoverId) el.dataset["featuredHover"] = "on";
+      else el.removeAttribute("data-featured-hover");
+    });
+  }, [featuredHoverId, globeReady]);
+
+  // Manual input wins over a Featured flight, but never alters Opening focus.
+  useEffect(() => {
+    const g = ref.current;
+    if (!globeReady || !g) return;
+    const controls = g.controls();
+    const interrupt = () => {
+      if (liveFocus.current?.source !== "featured-hover") return;
+      cancelledHoverId.current = liveFocus.current.id;
+      if (hoverFlight.current) {
+        const current = g.pointOfView();
+        g.pointOfView(current, 0);
+        hoverFlight.current = false;
+      }
+    };
+    controls.addEventListener("start", interrupt);
+    return () => controls.removeEventListener("start", interrupt);
+  }, [globeReady]);
 
   // Lift shaded texture detail gently without changing directional highlights,
   // materials, atmosphere, or the existing CSS cinematic-focus treatment.
@@ -375,8 +408,13 @@ export default function EarthGlobe({
       const pov = g.pointOfView();
       if (newFocus) {
         appliedFocusId.current = focus.id;
+        if (focus.source === "featured-hover" && cancelledHoverId.current === focus.id) return;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        g.pointOfView({ lat: focus.species.anchor.lat - 4, lng: focus.species.anchor.lng, altitude: fit / 100 - 1 }, reduced ? 0 : 1800);
+        // globe.gl ends its old tween at the old destination. Snapshot/reset
+        // first so a hover retarget starts at the live pose, without that jump.
+        if (hoverFlight.current) g.pointOfView(pov, 0);
+        hoverFlight.current = focus.source === "featured-hover";
+        g.pointOfView({ lat: focus.species.anchor.lat - 4, lng: focus.species.anchor.lng, altitude: hoverFlight.current ? pov.altitude : fit / 100 - 1 }, reduced ? 0 : 1800);
       } else if (reset || previous.fit !== fit) {
         const distance = reset ? fit : resizedGlobeDistance((pov.altitude + 1) * 100, previous.fit, fit);
         // Explicit default requests restore the reference composition
@@ -422,6 +460,7 @@ export default function EarthGlobe({
               const id = (d as Species | ArchiveTrace).id;
               const index = [...species, ...ARCHIVE_TRACES].findIndex((m) => m.id === id);
               el.dataset["openingMarker"] = id;
+              if (hoverMarker.current === id) el.dataset["featuredHover"] = "on";
               applyOpeningMarkerState(el, index, openingCount.current);
               markerElements.current.set(id, el);
               return el;

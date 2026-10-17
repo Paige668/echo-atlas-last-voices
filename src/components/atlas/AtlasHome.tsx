@@ -49,13 +49,15 @@ export function AtlasHome() {
   const [texError, setTexError] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
-  const [focusReq, setFocusReq] = useState<{ species: Species; id: number } | null>(null);
+  const [hoveredStory, setHoveredStory] = useState<string | null>(null);
+  const [focusReq, setFocusReq] = useState<{ species: Species; id: number; source?: "featured-hover" } | null>(null);
   const focusSequence = useRef(0);
   const requestFocus = useCallback((s: Species | undefined) => {
     if (s) setFocusReq({ species: s, id: ++focusSequence.current });
   }, []);
   const choose = useCallback(
     (s: Species) => {
+      setHoveredStory(null);
       setSelected(s);
       requestFocus(s);
     },
@@ -68,6 +70,7 @@ export function AtlasHome() {
   }, []);
   const onTexErr = useCallback(() => setTexError(true), []);
   const resetExploring = useCallback(() => {
+    setHoveredStory(null);
     setFocusReq(null);
     setDefaultViewId(id => id + 1);
   }, []);
@@ -214,6 +217,7 @@ export function AtlasHome() {
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
+              featuredHoverId={exploring && !openingVisible && !selected && !living && readerIndex === null ? hoveredStory : null}
               onSelect={choose}
               onReady={onReady}
               onTextureError={onTexErr}
@@ -298,10 +302,17 @@ export function AtlasHome() {
             className={`ea-stories absolute z-20${selected ? " invisible" : ""}`}
           >
             <h2 className="ea-stories-heading">Featured Stories</h2>
-            <nav aria-label="Featured Stories" className="ea-stories-list">
+            <nav aria-label="Featured Stories" className="ea-stories-list" data-active-story={hoveredStory ?? undefined} onPointerLeave={() => setHoveredStory(null)}>
               {SPECIES.map((s) => (
-                <button
+                <Button
+                  variant="ghost"
                   key={s.id}
+                  data-expanded={hoveredStory === s.id || undefined}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse" || openingVisible || selected || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
+                    setHoveredStory(s.id);
+                    setFocusReq({ species: s, id: ++focusSequence.current, source: "featured-hover" });
+                  }}
                   onClick={() => choose(s)}
                   aria-label={`Open story: ${s.commonName}, ${s.status.toLowerCase()}, ${s.preview.region}`}
                   className="ea-stories-item"
@@ -312,11 +323,11 @@ export function AtlasHome() {
                     <span className="ea-stories-region">{s.preview.region}</span>
                   </span>
                   <ChevronRight className="ea-stories-chevron" aria-hidden="true" />
-                </button>
+                </Button>
               ))}
             </nav>
             <button
-              onClick={() => setReaderIndex(readerIndex ?? 0)}
+              onClick={() => { setHoveredStory(null); setReaderIndex(readerIndex ?? 0); }}
               className="ea-browse-archive"
               aria-haspopup="dialog"
             >
@@ -330,7 +341,7 @@ export function AtlasHome() {
             Drag to rotate · Scroll or pinch to zoom
           </p>
           <button
-            onClick={() => setMode("landing")}
+            onClick={() => { setHoveredStory(null); setMode("landing"); }}
             className={`ea-back-home-link${selected ? " invisible" : ""}`}
           >
             <ArrowLeft className="ea-back-home-link-icon" aria-hidden="true" />

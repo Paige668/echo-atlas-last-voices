@@ -178,20 +178,32 @@
 .ea-stories-heading { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.26em; color: var(--homepage-ink); margin-bottom: 14px; position: relative; padding-top: 14px; }
 .ea-stories-heading::before { content: ""; position: absolute; top: 0; left: 0; width: 26px; height: 2px; background: var(--gold); }
 .ea-stories-list { display: flex; flex-direction: column; gap: 12px; }
-.ea-stories-item { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 54%, transparent); box-shadow: var(--homepage-card-shadow); text-align: left; transition: border-color .25s ease, background .25s ease, box-shadow .28s ease, min-height .28s ease, padding .28s ease; }
+.ea-stories-item { position: relative; display: flex; justify-content: flex-start; align-items: center; gap: 14px; width: 100%; height: auto; min-height: 64px; white-space: normal; padding: 8px 16px 8px 10px; border-radius: 14px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 54%, transparent); box-shadow: var(--homepage-card-shadow); text-align: left; transition: border-color .25s ease, background .25s ease, box-shadow .36s ease, width .36s ease, padding .36s ease, gap .36s ease; }
 .ea-stories-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 14px 0 0 14px; background: var(--homepage-gold-deep); }
 .ea-stories-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-stories-thumb { width: 48px; height: 48px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); transition: width .28s ease, height .28s ease, border-color .25s ease; }
 /* Featured Story hover: the card grows clearly and the animal photo enlarges
    with it so the animal reads better; narrow stacked and touch layouts keep
    the compact form. */
-@media (hover: hover) and (min-width: 900px) {
-  .ea-stories-item:hover { min-height: 86px; padding: 16px 18px 16px 10px; border-color: color-mix(in oklab, var(--gold) 80%, transparent); background: color-mix(in oklab, oklch(1 0 0) 74%, transparent); box-shadow: var(--homepage-card-shadow-hover); }
-  .ea-stories-item:hover .ea-stories-thumb { width: 60px; height: 60px; border-color: color-mix(in oklab, var(--gold) 70%, transparent); }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .ea-stories-list { display: grid; grid-template-columns: 300px; grid-template-rows: 64px 64px 64px; transition: grid-template-rows .36s cubic-bezier(.22,.6,.2,1); }
+  .ea-stories-list:has(.ea-stories-item:nth-child(1)[data-expanded]) { grid-template-rows: 112px 40px 40px; }
+  .ea-stories-list:has(.ea-stories-item:nth-child(2)[data-expanded]) { grid-template-rows: 40px 112px 40px; }
+  .ea-stories-list:has(.ea-stories-item:nth-child(3)[data-expanded]) { grid-template-rows: 40px 40px 112px; }
+  .ea-stories-list .ea-stories-item { min-height: 0; height: 100%; overflow: hidden; }
+  .ea-stories-item[data-expanded] { width: 340px; gap: 10px; padding: 12px 16px 12px 10px; border-color: color-mix(in oklab, var(--gold) 80%, transparent); background: color-mix(in oklab, oklch(1 0 0) 74%, transparent); box-shadow: var(--homepage-card-shadow-hover); }
+  .ea-stories-item[data-expanded] .ea-stories-thumb { width: 72px; height: 72px; border-color: color-mix(in oklab, var(--gold) 70%, transparent); }
+  .ea-stories-item[data-expanded] .ea-stories-name { font-size: 21px; }
+  .ea-stories-item[data-expanded] .ea-stories-region { font-size: 11px; }
+  .ea-stories-list[data-active-story] .ea-stories-item:not([data-expanded]) { gap: 10px; padding: 4px 16px 4px 10px; }
+  .ea-stories-list[data-active-story] .ea-stories-item:not([data-expanded]) .ea-stories-thumb { width: 28px; height: 28px; }
+  .ea-stories-list[data-active-story] .ea-stories-item:not([data-expanded]) .ea-stories-name { font-size: 14px; }
+  .ea-stories-list[data-active-story] .ea-stories-item:not([data-expanded]) .ea-stories-region { font-size: 9px; }
 }
+@media (prefers-reduced-motion: reduce) { .ea-stories-list, .ea-stories-item, .ea-stories-thumb, .ea-stories-name, .ea-stories-region { transition: none !important; } }
 .ea-stories-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-.ea-stories-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--homepage-name-ink); }
-.ea-stories-region { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--homepage-region-ink); }
+.ea-stories-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--homepage-name-ink); transition: font-size .36s ease; }
+.ea-stories-region { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--homepage-region-ink); transition: font-size .36s ease; }
 .ea-stories-chevron { margin-left: auto; width: 18px; height: 18px; flex-shrink: 0; color: var(--homepage-gold-deep); }
 .ea-browse-archive { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid var(--homepage-card-edge); background: color-mix(in oklab, oklch(1 0 0) 42%, transparent); box-shadow: var(--homepage-card-shadow); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--homepage-ink-strong); transition: border-color .2s ease, background .2s ease; }
 .ea-browse-archive:hover { border-color: color-mix(in oklab, var(--homepage-accent-gold) 70%, transparent); background: color-mix(in oklab, oklch(1 0 0) 60%, transparent); }
@@ -702,6 +714,9 @@
 
 /* Stage 6 · marker hover/focus preview (non-interactive) */
 .ea-marker { position: relative; }
+.ea-globe-wrap[data-earth="exploring"] { --featured-marker-light: oklch(0.92 0.09 85); --featured-marker-halo: 0 0 0 5px color-mix(in oklab, var(--gold) 30%, transparent), 0 0 28px 9px color-mix(in oklab, var(--gold) 60%, transparent); }
+.ea-globe-wrap[data-earth="exploring"] .ea-marker-dot { transition: transform .36s ease, background .36s ease, box-shadow .36s ease; }
+.ea-globe-wrap[data-earth="exploring"] .ea-marker[data-featured-hover="on"] .ea-marker-dot { transform: scale(1.4); background: var(--featured-marker-light); box-shadow: var(--featured-marker-halo); }
 .ea-marker-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ea-preview { position: absolute; left: 0; top: 0; width: auto; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); color: var(--foreground); z-index: 5; transform: translate(30px, -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-preview="on"] .ea-preview { opacity: 1; visibility: visible; transition: opacity .42s ease-out, visibility 0s; }
