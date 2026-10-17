@@ -186,7 +186,7 @@
    with it so the animal reads better; narrow stacked and touch layouts keep
    the compact form. */
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  .ea-stories-list { display: grid; grid-template-rows: 64px 64px 64px; transition: grid-template-rows .36s cubic-bezier(.22,.6,.2,1); }
+  .ea-stories-list { display: grid; grid-template-columns: 300px; grid-template-rows: 64px 64px 64px; transition: grid-template-rows .36s cubic-bezier(.22,.6,.2,1); }
   .ea-stories-list:has(.ea-stories-item:nth-child(1)[data-expanded]) { grid-template-rows: 112px 40px 40px; }
   .ea-stories-list:has(.ea-stories-item:nth-child(2)[data-expanded]) { grid-template-rows: 40px 112px 40px; }
   .ea-stories-list:has(.ea-stories-item:nth-child(3)[data-expanded]) { grid-template-rows: 40px 40px 112px; }
