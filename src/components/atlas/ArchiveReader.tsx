@@ -10,9 +10,9 @@ export type ReaderRecord = {
   scientificName: string;
   region: string;
   line: string;
-  description?: string;
-  image?: { src: string; alt: string; caption?: string; credit?: string; source?: string };
-  photographSource?: { url: string; credit: string; date: string };
+  description?: string | undefined;
+  image?: undefined | { src: string; alt: string; caption?: string; credit?: string | undefined; source?: string };
+  photographSource?: { url: string; credit: string; date: string } | undefined;
   sources: { label: string; url: string }[];
   species?: Species;
 };
