@@ -3,6 +3,9 @@
 // with Pending/Rejected license status may be referenced as embedded media.
 import ledger from "@/assets/usnm-ledger.jpg.asset.json";
 import ledgerDetail from "@/assets/usnm-ledger-detail.jpg.asset.json";
+import kauaiPhoto from "@/assets/kauai-oo-usfws.jpg.asset.json";
+import thylacinePhoto from "@/assets/thylacine-beaumaris-1936.jpg.asset.json";
+import georgePhoto from "@/assets/lonesome-george-2006.jpg.asset.json";
 
 export type SourceRef = { label: string; url: string };
 
@@ -28,6 +31,8 @@ export type Species = {
   status: string;
   /** Compact globe-marker preview (region label + one short line). */
   preview: { region: string; line: string };
+  /** Circular Featured Stories thumbnail — approved, hosted archival image. */
+  thumbnail: { src: string; alt: string };
   statusNote: string;
   classification: string[];
   classificationNote: string;
