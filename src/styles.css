@@ -787,7 +787,6 @@
 .ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
 /* Preview focus decorates markers only; preserve the approved Earth grade. */
 .ea-globe-wrap {
-  --focus-marker-opacity: .3;
   --focus-in: .38s; --focus-out: .28s;
   /* Reversible presentation grade shared by Landing and Exploring
      (set all three to 1 to return to the neutral texture). */
@@ -797,7 +796,6 @@
 }
 .ea-globe-wrap > div { position: relative; z-index: 1; }
 .ea-globe-wrap canvas { filter: saturate(var(--earth-saturate)) contrast(var(--earth-contrast)) brightness(var(--earth-brightness)); transition: filter var(--focus-out) ease, opacity var(--focus-out) ease; }
-.ea-globe-wrap[data-focus="on"] .ea-marker:not([data-preview="on"]) { opacity: var(--focus-marker-opacity) !important; }
 .ea-marker[data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), -50%) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="below"] .ea-preview { transform: translate(30px, 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
 .ea-marker[data-vert="below"][data-side="left"] .ea-preview { transform: translate(calc(-100% - 30px), 10px) translate(var(--ea-preview-shift-x, 0px), var(--ea-preview-shift-y, 0px)); }
@@ -834,7 +832,6 @@
 .ea-trace-sci { font-size: 10.5px; font-style: italic; color: var(--muted-foreground); }
 .ea-trace-region { font-size: 10.5px; color: var(--muted-foreground); }
 .ea-trace-line { font-size: 10.5px; color: color-mix(in oklab, var(--gold) 70%, var(--muted-foreground)); }
-.ea-globe-wrap[data-focus="on"] .ea-trace { opacity: var(--focus-marker-opacity) !important; }
 @media (prefers-reduced-motion: reduce) { .ea-trace-card, .ea-trace[data-preview="on"] .ea-trace-card, .ea-trace[data-pinned="on"] .ea-trace-card { transition: none; } }
 
 /* Stage 6B.2 · trace awakening + image reveal (no scene fade) */

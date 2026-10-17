@@ -45,11 +45,11 @@ describe("Archive one-shot existing previews", () => {
     const root = container.querySelector(".ea-globe-wrap");
     const marker = container.querySelector('.ea-marker-btn');
     if (!marker) throw new Error("Missing featured marker");
-    fireEvent.focus(marker);
+    fireEvent(marker, Object.assign(new Event("pointerenter"), { pointerType: "mouse" }));
     expect(root?.getAttribute("data-focus")).toBe("on");
     rerender(<EarthGlobe {...base} focus={null} showMarkers={false} />);
     expect(root?.hasAttribute("data-focus")).toBe(false);
-    fireEvent.focus(marker);
+    fireEvent(marker, Object.assign(new Event("pointerenter"), { pointerType: "mouse" }));
     expect(root?.hasAttribute("data-focus")).toBe(false);
     rerender(<EarthGlobe {...base} focus={null} />);
     expect(document.querySelectorAll('[data-preview="on"]')).toHaveLength(0);
@@ -60,7 +60,7 @@ describe("Archive one-shot existing previews", () => {
     const show = () => {
       const marker = container.querySelector('.ea-marker-btn');
       if (!marker) throw new Error("Missing featured marker");
-      fireEvent.focus(marker);
+      fireEvent(marker, Object.assign(new Event("pointerenter"), { pointerType: "mouse" }));
       expect(root?.getAttribute("data-focus")).toBe("on");
     };
     show();
