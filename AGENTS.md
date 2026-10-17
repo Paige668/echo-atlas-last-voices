@@ -25,3 +25,5 @@
 - Derive Opening bird, marker handoff and completion timing from the phase constants and pass total animation durations to scoped CSS variables; this prevents CSS playback and marker timers drifting apart.
 - Resolve first-visit storage before paint on the client-only homepage; only automatic Opening stages have wall-clock resume/deadline recovery so visitor choices never time out.
 - Preserve the globe's last positive container size and retain the recovery extension while healthy for one context-restore request on the existing Three renderer; keep navigation available without remount/retry loops.
+- Fit the existing globe camera to its measured canvas and perspective FOV; discrete Exploring requests restore scale, while resize preserves orientation and relative user zoom without remounting WebGL or replaying Opening focus.
+- Reserve measured homepage chrome space outside the globe canvas; mobile Encounter navigation reveals independently of media readiness so slow embeds cannot block exit or reading views.

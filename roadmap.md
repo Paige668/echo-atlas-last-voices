@@ -1,4 +1,8 @@
 # Build 05A.2
+# B03 / B04 / B05 · Targeted camera and mobile usability
+- [ ] Fit Exploring camera to usable canvas; restore default scale on entry/Encounter return without duplicate Opening focus.
+- [ ] Reserve header/helper space, remove mobile CTA containing-block defect, and expose mobile Encounter navigation promptly.
+- [ ] Run existing and focused tests, automatic production build, five viewport checks, Opening/resize/reduced-motion regressions; report physical-device limitations.
 # B01 · Targeted homepage resilience
 - [x] Synchronize Opening initialization and recover interrupted automatic transitions without advancing user-choice scenes.
 - [x] Preserve positive globe dimensions; real WEBGL_lose_context loss/restoration verified on the same canvas, with textured Earth visible afterward and navigation accessible throughout.
