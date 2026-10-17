@@ -37,4 +37,4 @@
 - Scope Archive Peek layout by its home attribute and measured reserves; reuse globe resize fitting, never a new camera controller or WebGL remount.
 - Stale-module recovery (reload once per 10s window) lives in the root route head().scripts early guard, before the entry bundle; never move it inside the bundle, which can't see entry-import failures.
 
-- Keep preview ownership in the retained globe; clear on mode/selection/unmount; decorate markers only to prevent stale gray-out.
+- Scope previews to the retained globe; clear on mode/selection/unmount; decorate markers only to prevent stale gray-out.
