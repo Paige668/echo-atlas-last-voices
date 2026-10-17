@@ -105,8 +105,13 @@ const eaEarlyRecoveryScript = `(function () {
 })();`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  scripts: [{ children: eaEarlyRecoveryScript }],
   head: () => ({
+    // Early stale-module recovery, rendered in <head> before the app entry
+    // bundle loads, so it can catch failures importing the entry itself
+    // (e.g. a preview holding a stale page across an update, whose entry
+    // chunk no longer exists). Reloads once per 10s window instead of
+    // leaving a blank screen.
+    scripts: [{ children: eaEarlyRecoveryScript }],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
