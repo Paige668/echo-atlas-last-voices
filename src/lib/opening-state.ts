@@ -17,6 +17,17 @@ export const OPENING_MARKER_INTERVAL_MS = 320;
 // Last marker arrives at 8960ms; preserve the existing fade completion buffer.
 export const OPENING_JOURNEY_MS = OPENING_BIRD_MS + OPENING_KAUAI_PAUSE_MS + 13 * OPENING_MARKER_INTERVAL_MS + 490;
 
+/** Recheck wall-clock deadlines when a suspended document becomes active again. */
+export function onOpeningResume(check: () => void): () => void {
+  const visible = () => { if (document.visibilityState === "visible") check(); };
+  document.addEventListener("visibilitychange", visible);
+  window.addEventListener("pageshow", check);
+  return () => {
+    document.removeEventListener("visibilitychange", visible);
+    window.removeEventListener("pageshow", check);
+  };
+}
+
 /** Canonical data index, not extinction-year order. Null is normal exploration. */
 export function openingMarkerCount(elapsed: number, total: number): number {
   if (elapsed < OPENING_BIRD_MS) return 0;

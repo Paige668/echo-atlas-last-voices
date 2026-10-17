@@ -1,8 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SPECIES, type Species } from "@/data/species";
 import { SpeciesEncounter } from "./SpeciesEncounter";
 import { OpeningExperience } from "./OpeningExperience";
-import { hasSeenOpening, markOpeningSeen } from "@/lib/opening-state";
+import { hasSeenOpening, markOpeningSeen, onOpeningResume, OPENING_JOURNEY_MS } from "@/lib/opening-state";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
@@ -22,11 +22,12 @@ export function AtlasHome() {
   const [opening, setOpening] = useState<"checking" | "active" | "fading" | "closed">("checking");
   const [openingMarkerReveal, setOpeningMarkerReveal] = useState<number | null>(0);
   const home = useRef<HTMLElement>(null);
-  const openingVisible = opening !== "closed";
+  const openingVisible = opening === "active" || opening === "fading";
   const [selected, setSelected] = useState<Species | null>(null);
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [texError, setTexError] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
   const exploring = mode === "exploring";
   const [focusReq, setFocusReq] = useState<{ species: Species; id: number } | null>(null);
   const requestFocus = useCallback((s: Species | undefined) => {
@@ -41,9 +42,7 @@ export function AtlasHome() {
   );
 
   useEffect(() => setWebgl(hasWebGL()), []);
-  const globeReady = useRef(false);
   const onReady = useCallback(() => {
-    globeReady.current = true;
     setReady(true);
   }, []);
   const onTexErr = useCallback(() => setTexError(true), []);
@@ -56,7 +55,9 @@ export function AtlasHome() {
     setOpeningMarkerReveal(0);
     setOpening("active");
   }, []);
-  useEffect(() => {
+  // This route is client-rendered. Resolve storage before the first paint,
+  // without a speculative modal or browser-storage reads during render.
+  useLayoutEffect(() => {
     try {
       const seen = hasSeenOpening(window.localStorage);
       setOpeningMarkerReveal(seen ? null : 0);
@@ -84,17 +85,18 @@ export function AtlasHome() {
     requestFocus(SPECIES[0]);
     setOpeningMarkerReveal(0);
     setMode("exploring");
-    setOpening((prev) => {
-      if (prev === "closed") return prev;
-      if (!globeReady.current) {
-        // Globe still loading: skip the crossfade rather than flash a blank screen.
-        try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
-        setOpeningMarkerReveal(null);
-        return "closed";
-      }
-      return "fading";
-    });
+    setOpening((prev) => prev === "closed" ? prev : "fading");
   }, [requestFocus]);
+  // Independent handoff guard: only automatic journey/fade is eligible.
+  // Invitation and Voice deliberately have no timeout.
+  useEffect(() => {
+    if (opening !== "fading") return;
+    const deadline = Date.now() + OPENING_JOURNEY_MS + 1000;
+    const recover = () => { if (Date.now() >= deadline) completeOpening(); };
+    const timer = window.setTimeout(recover, OPENING_JOURNEY_MS + 1000);
+    const removeResume = onOpeningResume(recover);
+    return () => { window.clearTimeout(timer); removeResume(); };
+  }, [opening, completeOpening]);
   const openingFinished = useRef(false);
   useEffect(() => {
     if (opening === "active") openingFinished.current = true;
@@ -123,14 +125,15 @@ export function AtlasHome() {
               onSelect={choose}
               onReady={onReady}
               onTextureError={onTexErr}
+              onContextLostChange={setContextLost}
             />
           </Suspense>
         )}
-        {webgl && !ready && (
+        {webgl && (!ready || contextLost) && (
           <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center">
             <div className="flex flex-col items-center gap-4 text-muted-foreground">
               <div className="h-40 w-40 animate-pulse rounded-full bg-atmos/40" />
-              <span className="text-xs uppercase tracking-[0.3em]">Loading Earth…</span>
+              <span className="text-xs uppercase tracking-[0.3em]">{contextLost ? "Restoring Earth…" : "Loading Earth…"}</span>
             </div>
           </div>
         )}

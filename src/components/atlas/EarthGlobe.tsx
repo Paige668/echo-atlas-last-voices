@@ -7,6 +7,7 @@ import { GEORGE_EXHIBIT_PHOTO } from "@/data/georgeTimeline";
 import kauaiOoUsfws from "@/assets/kauai-oo-usfws.jpg.asset.json";
 import calibratedEarth from "@/assets/earth-blue-marble-ocean-calibrated.jpg.asset.json";
 import { applyOpeningMarkerState } from "@/lib/opening-markers";
+import { retainPositiveSize } from "@/lib/globe-resilience";
 
 type Props = {
   species: Species[];
@@ -19,6 +20,7 @@ type Props = {
   onSelect: (s: Species) => void;
   onReady: () => void;
   onTextureError: () => void;
+  onContextLostChange?: (lost: boolean) => void;
 };
 
 // Reversible ocean calibration: set false for the untouched original NASA map.
@@ -191,6 +193,7 @@ export default function EarthGlobe({
   onSelect,
   onReady,
   onTextureError,
+  onContextLostChange,
 }: Props) {
   const ref = useRef<GlobeMethods | undefined>(undefined);
   const wrap = useRef<HTMLDivElement>(null);
@@ -231,11 +234,40 @@ export default function EarthGlobe({
     const el = wrap.current;
     if (!el) return;
     const ro = new ResizeObserver(([e]) => e &&
-      setSize({ w: e.contentRect.width, h: e.contentRect.height }),
+      setSize((previous) => retainPositiveSize(previous, e.contentRect.width, e.contentRect.height)),
     );
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  useEffect(() => {
+    const globe = ref.current;
+    if (!globeReady || !globe) return;
+    const renderer = globe.renderer();
+    const canvas = renderer.domElement;
+    let restoreTimer: ReturnType<typeof setTimeout> | undefined;
+    const lost = (event: Event) => {
+      event.preventDefault();
+      globe.pauseAnimation();
+      onContextLostChange?.(true);
+      // One recovery request per loss, never a renderer remount/retry loop.
+      clearTimeout(restoreTimer);
+      restoreTimer = setTimeout(() => renderer.forceContextRestore(), 1000);
+    };
+    const restored = () => {
+      clearTimeout(restoreTimer);
+      // Three's earlier listener rebuilds GPU state; resume the same globe.
+      globe.resumeAnimation();
+      onContextLostChange?.(false);
+    };
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", restored);
+    return () => {
+      clearTimeout(restoreTimer);
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
+    };
+  }, [globeReady, onContextLostChange]);
 
   // Controls: limited zoom, gentle idle rotation only on landing.
   useEffect(() => {
