@@ -133,9 +133,6 @@ export function OpeningExperience({
         {stage === "voice" && (
           <div className="ea-opening-voice ea-opening-beat-late">
             <div className="ea-opening-soundscape" aria-hidden="true">
-              <span className="ea-opening-ring" />
-              <span className="ea-opening-ring" />
-              <span className="ea-opening-ring" />
               <span className="ea-opening-wave" />
             </div>
             <p className="ea-opening-description">
