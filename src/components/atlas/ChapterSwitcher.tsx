@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Leaf } from "lucide-react";
+import { ChevronDown, Leaf } from "lucide-react";
 
 export function ChapterSwitcher({ onLivingVoices }: { onLivingVoices: () => void }) {
   const [open, setOpen] = useState(false);
@@ -29,7 +29,7 @@ export function ChapterSwitcher({ onLivingVoices }: { onLivingVoices: () => void
     const i = items.current.findIndex((b) => b === document.activeElement);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      const n = (i + (e.key === "ArrowDown" ? 1 : -1) + 2) % 2;
+      const n = (i + (e.key === "ArrowDown" ? 1 : -1) + 1) % 1;
       items.current[n]?.focus();
     }
   };
@@ -45,14 +45,12 @@ export function ChapterSwitcher({ onLivingVoices }: { onLivingVoices: () => void
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); requestAnimationFrame(() => items.current[0]?.focus()); } }}
       >
         <span>The Last Voices</span>
-        <ChevronDown className="ea-chapter-chevron" aria-hidden="true" />
+        <span className="ea-chapter-chevron-chip" aria-hidden="true">
+          <ChevronDown className="ea-chapter-chevron" />
+        </span>
       </button>
-      <div className="ea-chapter-menu" role="menu" aria-label="Chapters" hidden={!open ? undefined : undefined} inert={!open} onKeyDown={onMenuKey}>
-        <button ref={(b) => { items.current[0] = b; }} role="menuitem" aria-current="true" className="ea-chapter-item" onClick={() => setOpen(false)}>
-          <Check className="ea-chapter-icon" aria-hidden="true" />
-          <span className="ea-chapter-text"><span className="ea-chapter-name">The Last Voices</span><span className="ea-chapter-sub">Current chapter</span></span>
-        </button>
-        <button ref={(b) => { items.current[1] = b; }} role="menuitem" className="ea-chapter-item" onClick={() => { setOpen(false); onLivingVoices(); }}>
+      <div className="ea-chapter-menu" role="menu" aria-label="Chapters" inert={!open} onKeyDown={onMenuKey}>
+        <button ref={(b) => { items.current[0] = b; }} role="menuitem" className="ea-chapter-item" onClick={() => { setOpen(false); onLivingVoices(); }}>
           <Leaf className="ea-chapter-icon" aria-hidden="true" />
           <span className="ea-chapter-text"><span className="ea-chapter-name">Living Voices</span><span className="ea-chapter-sub">A future chapter</span></span>
           <span className="ea-chapter-badge">Coming Next</span>
