@@ -5,12 +5,13 @@ import EarthGlobe from "@/components/atlas/EarthGlobe";
 import { retainPositiveSize } from "@/lib/globe-resilience";
 
 const lifecycle = vi.hoisted(() => ({ pause: vi.fn(), resume: vi.fn(), restore: vi.fn(), mounts: 0 }));
+const lighting = vi.hoisted(() => ({ ambient: { type: "AmbientLight", intensity: Math.PI }, directional: { type: "DirectionalLight", intensity: Math.PI * 0.6 } }));
 vi.mock("react-globe.gl", () => ({ default: forwardRef(function MockGlobe(props: { width: number; height: number; onGlobeReady: () => void }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useImperativeHandle(ref, () => ({
     renderer: () => ({ domElement: canvas.current, getContext: () => ({ getExtension: () => ({ restoreContext: lifecycle.restore }) }) }),
     pauseAnimation: lifecycle.pause, resumeAnimation: lifecycle.resume,
-    lights: () => [], controls: () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() }), camera: () => ({ fov: 50 }), pointOfView: () => ({ lat: 0, lng: 0, altitude: 2.5 }),
+    lights: () => [lighting.ambient, lighting.directional], controls: () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() }), camera: () => ({ fov: 50 }), pointOfView: () => ({ lat: 0, lng: 0, altitude: 2.5 }),
   }));
   useEffect(() => { lifecycle.mounts++; props.onGlobeReady(); }, []);
   return <canvas ref={canvas} width={props.width} height={props.height} />;
@@ -39,6 +40,9 @@ describe("B01 globe lifecycle", () => {
     const { container, unmount } = render(<EarthGlobe species={[]} showMarkers={false} focus={null} selectedId={null} onSelect={vi.fn()} onReady={vi.fn()} onTextureError={vi.fn()} onContextLostChange={change} />);
     const canvas = container.querySelector("canvas");
     expect(canvas).not.toBeNull();
+    // Fill is lifted on the existing light; directional illumination is preserved.
+    expect(lighting.ambient.intensity).toBeCloseTo(Math.PI * 1.55);
+    expect(lighting.directional.intensity).toBe(Math.PI * 0.6);
     act(() => measure?.([{ contentRect: { width: 0, height: 0 } }]));
     expect(container.querySelector("canvas")).toBe(canvas);
     expect(canvas?.width).toBe(1058);

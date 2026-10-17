@@ -263,13 +263,14 @@ export default function EarthGlobe({
     return () => controls.removeEventListener("start", interrupt);
   }, [globeReady]);
 
-  // Lift shaded texture detail gently without changing directional highlights,
-  // materials, atmosphere, or the existing CSS cinematic-focus treatment.
+  // More even natural fill reveals deep ocean and shaded land detail while
+  // retaining the existing directional highlights, material and atmosphere.
+  // Original accepted fill: Math.PI * 1.08; no light or renderer is recreated.
   useEffect(() => {
     const g = ref.current;
     if (!globeReady || !g) return;
     for (const light of g.lights()) {
-      if (light.type === "AmbientLight") light.intensity = Math.PI * 1.08;
+      if (light.type === "AmbientLight") light.intensity = Math.PI * 1.55;
     }
   }, [globeReady]);
 

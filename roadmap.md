@@ -1,3 +1,7 @@
+# Earth · natural illumination refinement
+- [x] Lift existing ambient fill only (1.08π→1.55π); preserve background, halo, texture, directional highlights and all camera/marker behavior.
+- [x] Browser-verified desktop/mobile Exploring and rotation with one canvas, all 15 markers and no page errors; matched ocean sample lifted from RGB (0,33,78) to (1,42,94). All 105 tests pass and automatic production build reports OK.
+
 # Archive · quick species index dropdown polish
 - [x] Compacted the index into a lighter menu: 28px rows with tighter padding, 288px/44vh list, 16px corners on the warm off-white panel with a delicate border and subtle shadow, pale blue-gray selected row with a small gold check, and a very thin 6px scrollbar that stays quiet at rest and darkens only on hover or keyboard focus; added the English "Scroll for more species" cue that hides at the last record.
 - [x] Verified 15 rows, in-viewport placement, selected styling, cue hiding, click-to-jump to 06 / 15 and automatic closing at 1280×800, 820×1180 and 390×844 with no page errors; 105 tests and automatic build pass. Archive cards, Globe, Opening and keyboard navigation untouched. Pre-existing (untouched, reported): on phones the header counter "01 / 15" wraps to two lines because the header row is over-subscribed.
