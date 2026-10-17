@@ -34,7 +34,7 @@
 - Floating preview cards clamp into the viewport via --ea-preview-shift-x/y (edgeClampShift, 8px margin) applied after the side/vert transform.
 - Browse All 15 is an Exploring-only ArchiveReader overlay from SPECIES + ARCHIVE_TRACES, preserving index across Enter Story; featured highlights are reader-scoped, from existing region/image metadata — no shared-record or globe edits.
 - Archive Peek reuses the sequenced camera flight and marker preview registry for all records; one-shot preview waits for the live target pose and visibility, cancels on dismissal/manual input/return, and keeps an independent return control to preserve the reader index.
-- Archive Peek layout is scoped by the home peek attribute and measured stage reserves; let the existing globe resize handling fit the expanded canvas without adding a camera controller or remounting WebGL.
+- Scope Archive Peek layout by its home attribute and measured reserves; reuse globe resize fitting, never a new camera controller or WebGL remount.
 - Stale-module recovery (reload once per 10s window) lives in the root route head().scripts early guard, before the entry bundle; never move it inside the bundle, which can't see entry-import failures.
 
-- Scope preview ownership to the retained globe; clear on mode/selection/unmount; focus decorates markers only to prevent stale DOM and gray-out.
+- Keep preview ownership in the retained globe; clear on mode/selection/unmount; decorate markers only to prevent stale gray-out.

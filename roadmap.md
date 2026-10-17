@@ -1,6 +1,6 @@
 # Earth · unexpected gray-out repair
 - [x] Remove preview-triggered gray veil/desaturation and localize preview ownership; dismiss on mode/selection changes and unmount without rebuilding Earth.
-- [ ] Verify lifecycle regressions and live Opening/Archive/return flows.
+- [x] 109 tests pass; browser verified hover→Home→Exploring, natural Opening preview/Escape, Archive Peek/return, and mobile reduced motion with neutral canvas color/opacity and no page errors; automatic build OK.
 
 # Landing/Exploring · chrome label colors
 - [x] Applied the approved chrome palette: THE LAST VOICES #DBE5EC at weight 500 (letter-spacing kept), Replay Opening #C3D3DF at weight 400 with a matching quiet circled play border, Featured Stories #F5F3EF (600, gold rule unchanged), Browse Archive #F5F3EF bold 700 on a deepened dark navy pill with luminous gold icon and chevron.
