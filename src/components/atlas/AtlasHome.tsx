@@ -264,10 +264,11 @@ export function AtlasHome() {
         <section ref={message} className="ea-home-message relative z-20 px-6 md:absolute md:left-12 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:px-0">
           <div className="animate-fade-up">
           <h1 className="font-display text-4xl leading-[1.05] md:text-6xl">
-            The Earth was never ours alone.
+            Where lost voices still echo.
           </h1>
-          <p className="mt-4 hidden max-w-sm text-muted-foreground md:block">
-            A quiet atlas of species we have lost — anchored in place, grounded in evidence.
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
+            An interactive memorial atlas of extinct species, tracing lost lives
+            through place, story, and evidence.
           </p>
           </div>
           <div ref={cta} className="ea-home-cta fixed inset-x-0 bottom-8 flex justify-center md:static md:block">
