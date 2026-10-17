@@ -1,4 +1,5 @@
 # Exploring · Featured Stories globe link
+- [x] Archive Peek return control: single fixed bottom-left pill, card-following placement removed (helper + test deleted); fixed position verified after preview dismissal and Escape return to the exact record on desktop 1191×637 and mobile 390×844 with no page errors; 104 tests and automatic build pass.
 - [x] Archive Peek composition: centered existing globe in a full-width stage, reclaimed hidden helper space, refined glass return control and grouped actions; Featured/Trace previews and return verified desktop/mobile, existing tests pass. Opening and camera mechanisms unchanged.
 - [x] Archive Peek refinement: readable ink button, existing one-shot preview after focus, independent bottom-left return; all 15 Featured/Trace records verified on desktop/mobile, dismissal and exact-index return, manual-flight interruption and rapid return/retarget passed; 103 tests and automatic production build passed. Opening unchanged.
 - [x] Implement mouse-only accordion and existing-camera hover focus with marker halo, preserved zoom/orientation and manual interruption.
