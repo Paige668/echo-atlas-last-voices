@@ -1,6 +1,6 @@
 # Opening · Final targeted refinements
-- [ ] Reuse the approved homepage logo at the existing Opening footprint; update the two requested narrative lines.
-- [ ] Add the two-second flight slogan without changing journey timings; verify Opening, preview, Skip, Replay, relevant tests and automatic production build.
+- [x] Reuse the approved homepage logo at the existing Opening footprint; update the two requested narrative lines.
+- [x] Add the two-second flight slogan within the unchanged 2.5-second flight; desktop/mobile full journey, automatic Kauaʻi preview, Skip, Replay and silent landing exit verified without page errors. All 74 tests and automatic production build pass.
 
 # Archive · exhibition cards
 - [x] Refined and installed the horizontal bird-letter homepage logo and matching favicon; verified clear desktop/tablet/mobile headers, Exploring/return navigation, 20 regression tests and clean automatic build.
