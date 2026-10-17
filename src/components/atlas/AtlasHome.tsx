@@ -29,6 +29,9 @@ export function AtlasHome() {
   const cta = useRef<HTMLDivElement>(null);
   const journeyStarted = useRef(false);
   const [defaultViewId, setDefaultViewId] = useState(0);
+  // Nonce > 0 requests the Kauaʻi marker preview once; only a naturally
+  // completed Opening journey increments it (never Skip/Escape/recovery).
+  const [autoPreview, setAutoPreview] = useState(0);
   const openingVisible = opening === "active" || opening === "fading";
   const [selected, setSelected] = useState<Species | null>(null);
   const [ready, setReady] = useState(false);
@@ -65,6 +68,7 @@ export function AtlasHome() {
     journeyStarted.current = false;
     setFocusReq(null);
     setSelected(null);
+    setAutoPreview(0);
     setMode("landing");
     setOpeningMarkerReveal(0);
     setOpening("active");
@@ -80,9 +84,10 @@ export function AtlasHome() {
       setOpening("active");
     }
   }, []);
-  const completeOpening = useCallback(() => {
+  const completeOpening = useCallback((natural = false) => {
     if (!journeyStarted.current) resetExploring();
     try { markOpeningSeen(window.localStorage); } catch { /* Storage may be unavailable. */ }
+    if (natural) setAutoPreview(n => n + 1);
     setMode("exploring");
     setOpeningMarkerReveal(null);
     setOpening("closed");
@@ -165,6 +170,7 @@ export function AtlasHome() {
               species={SPECIES}
               showMarkers={exploring}
               openingMarkerReveal={openingMarkerReveal}
+              autoPreviewNonce={autoPreview}
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
               selectedId={selected?.id ?? null}
