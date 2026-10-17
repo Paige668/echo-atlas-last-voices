@@ -34,7 +34,7 @@ export function applyEarthMaterial(material: unknown, rimColor: string): () => v
 
 /** One thin optical shell on the same renderer; no picking or animation loop. */
 export function addEarthRim(scene: Object3D, color: string): () => void {
-  const geometry = new SphereGeometry(101.4, 64, 48);
+  const geometry = new SphereGeometry(102.2, 64, 48);
   const material = new ShaderMaterial({
     side: BackSide, transparent: true, depthWrite: false,
     uniforms: { airColor: { value: new Color(color) } },
@@ -47,8 +47,9 @@ export function addEarthRim(scene: Object3D, color: string): () => void {
       }`,
     fragmentShader: `uniform vec3 airColor; varying vec3 airNormal; varying vec3 airView;
       void main() {
-        float rim = pow(1.0 - abs(dot(normalize(airNormal), normalize(airView))), 2.5);
-        gl_FragColor = vec4(airColor, rim * 0.68);
+        float facing = abs(dot(normalize(airNormal), normalize(airView)));
+        float rim = pow(1.0 - facing, 2.5) * smoothstep(0.0, 0.16, facing);
+        gl_FragColor = vec4(airColor, rim * 0.58);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
