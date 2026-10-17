@@ -8,7 +8,7 @@ import { ArrowLeft, BookOpen, ChevronRight, Move, Play } from "lucide-react";
 import { ArchiveReader, READER_RECORDS } from "./ArchiveReader";
 import { ChapterSwitcher } from "./ChapterSwitcher";
 import { LivingVoices } from "./LivingVoices";
-import echoAtlasLogo from "@/assets/echo-atlas-logo-light.png";
+import echoAtlasLogo from "@/assets/echo-atlas-logo-light-v2.png";
 
 const EarthGlobe = lazy(() => import("./EarthGlobe"));
 
