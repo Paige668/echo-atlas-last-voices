@@ -37,4 +37,15 @@ describe("responsive perspective globe fitting", () => {
     expect(projectedEarth(1058, 450, "exploring")).toBeLessThan(1);
     expect(projectedEarth(1058, 640, "exploring")).toBeLessThan(1);
   });
+  it("lets the default Exploring Earth carry the frame", () => {
+    // The solid sphere (atmosphere shell excluded) must stay the focal point.
+    const solid = (w: number, h: number, mode: "landing" | "exploring") => {
+      const distance = globeFitDistance(w, h, 50, mode);
+      const vertical = 25 * Math.PI / 180;
+      const horizontal = Math.atan(Math.tan(vertical) * w / h);
+      return Math.tan(Math.asin(100 / distance)) / Math.tan(Math.min(vertical, horizontal));
+    };
+    expect(solid(1440, 900, "exploring")).toBeGreaterThan(0.7);
+    expect(solid(1191, 637, "exploring")).toBeGreaterThan(0.7);
+  });
 });

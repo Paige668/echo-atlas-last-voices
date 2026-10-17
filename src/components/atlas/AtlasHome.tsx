@@ -219,8 +219,11 @@ export function AtlasHome() {
       // measured reserve, and touch controls always keep theirs.
       const headerReserve = (top ?? 64) + 8;
       const wide = exploring && w >= 900;
-      el.style.setProperty("--globe-top", `${peekVisible && wide ? (headerReserve > 124 ? headerReserve : 32) : stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : wide ? (headerReserve > 124 ? headerReserve : 56) : exploring || mobile ? headerReserve : 0}px`);
-      el.style.setProperty("--globe-bottom", `${peekVisible ? (w < 900 ? 64 : 16) : bottom === undefined ? 0 : wide ? 24 : Math.max(0, h - bottom + 12)}px`);
+      // Wide Exploring (and Archive Peek) hands the Earth the whole viewport:
+      // the thin header and the hint pill already float over the sphere, so no
+      // chrome reserve is taken from the fitted sphere.
+      el.style.setProperty("--globe-top", `${peekVisible && wide ? (headerReserve > 124 ? headerReserve : 0) : stackedTablet ? (message.current?.getBoundingClientRect().bottom ?? 116) + 24 : wide ? (headerReserve > 124 ? headerReserve : 0) : exploring || mobile ? headerReserve : 0}px`);
+      el.style.setProperty("--globe-bottom", `${peekVisible ? (w < 900 ? 64 : 0) : bottom === undefined ? 0 : wide ? 0 : Math.max(0, h - bottom + 12)}px`);
       const msgRight = message.current?.getBoundingClientRect().right;
       el.style.setProperty("--globe-left", `${tabletLanding && !stackedTablet && msgRight ? msgRight + 24 : 520}px`);
     };
