@@ -247,12 +247,12 @@
 .ea-browse-archive { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 20px; min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--chrome-warm-white) 24%, transparent); background: color-mix(in oklab, oklch(0.25 0.05 246) 80%, transparent); box-shadow: 0 10px 26px oklch(0.18 0.05 246 / 32%); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--chrome-warm-white); transition: border-color .2s ease, background .2s ease; }
 .ea-browse-archive:hover { border-color: color-mix(in oklab, var(--homepage-accent-gold) 75%, transparent); background: color-mix(in oklab, oklch(0.31 0.055 246) 84%, transparent); }
 .ea-browse-archive:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-gold-deep); }
+.ea-browse-archive-icon { width: 15px; height: 15px; color: var(--homepage-accent-gold); }
 .ea-browse-archive { position: relative; }
 .ea-browse-archive-tip { color: var(--homepage-chrome-muted) !important; position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--homepage-muted-ink); }
 .ea-browse-archive:hover .ea-browse-archive-tip, .ea-browse-archive:focus-visible .ea-browse-archive-tip { opacity: 1; transform: none; }
 @media (hover: none) { .ea-browse-archive-tip { display: none; } }
-.ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-gold-deep); }
+.ea-browse-archive-chevron { width: 14px; height: 14px; color: var(--homepage-accent-gold); }
 /* Lighter secondary exit: quiet text link under the archive entry. */
 .ea-back-home-link { position: absolute; z-index: 20; left: 32px; bottom: var(--ea-bottom-rail); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--homepage-ink); transition: color .2s ease; }
 .ea-back-home-link:hover { color: var(--homepage-ink-strong); }
