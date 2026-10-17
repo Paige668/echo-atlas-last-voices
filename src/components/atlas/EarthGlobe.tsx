@@ -436,6 +436,17 @@ export default function EarthGlobe({
               el.dataset["vert"] = r.top < 190 ? "below" : r.bottom + 190 > H ? "above" : "mid";
               el.dataset["preview"] = "on";
               openPreview = el;
+              if (card) {
+                // Narrow-viewport edge guard: keep the whole card on screen.
+                card.style.setProperty("--ea-preview-shift-x", "0px");
+                card.style.setProperty("--ea-preview-shift-y", "0px");
+                requestAnimationFrame(() => {
+                  if (el.dataset["preview"] !== "on") return;
+                  const b = card.getBoundingClientRect();
+                  card.style.setProperty("--ea-preview-shift-x", `${edgeClampShift(b.left, b.right, window.innerWidth)}px`);
+                  card.style.setProperty("--ea-preview-shift-y", `${edgeClampShift(b.top, b.bottom, window.innerHeight)}px`);
+                });
+              }
             };
             const hide = () => {
               el.dataset["preview"] = "off";
@@ -486,6 +497,7 @@ export default function EarthGlobe({
               hide();
               onSelectRef.current(s);
             });
+            markerPreview.current.set(s.id, { show, hide });
             return decorate(el);
   }, [species, selectedId]);
 
