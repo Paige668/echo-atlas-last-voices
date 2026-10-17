@@ -876,7 +876,7 @@
 .ea-chapter-text { display: flex; flex: 1; }
 .ea-chapter-name { font-size: 12.5px; font-weight: 600; }
 .ea-chapter-badge { font-size: 8.5px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 5px; border-radius: 999px; color: var(--living-green); border: 1px solid color-mix(in oklab, var(--living-green) 38%, transparent); }
-@media (max-width: 767px) { .ea-chapter-menu { max-width: calc(100vw - 32px); } }
+@media (max-width: 767px) { .ea-chapter-menu { left: auto; right: 0; max-width: calc(100vw - 32px); } }
 @media (prefers-reduced-motion: reduce) { .ea-chapter-menu, .ea-chapter-chevron { transition: none; } }
 
 /* Living Voices preview — soft misty sage gradient, hopeful and calm. */
