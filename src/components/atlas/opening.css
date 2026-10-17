@@ -34,8 +34,8 @@
   font-family: "Rajdhani", var(--font-sans); font-size: 38px; line-height: 1.35; font-weight: 400;
   color: var(--opening-ink); opacity: 0;
   animation: ea-opening-slogan-enter var(--opening-slogan-enter) ease-in-out both,
-    ea-opening-slogan-exit var(--opening-slogan-exit) ease-in-out var(--opening-slogan-exit-start) forwards,
-    ea-opening-slogan-ink var(--opening-bird-duration) linear both;
+    ea-opening-slogan-exit var(--opening-slogan-exit) ease-in-out var(--opening-slogan-exit-start) forwards;
+  text-shadow: 0 1px 18px oklch(0.2 0.03 250 / 0.35);
 }
 /* Enter with the bird, stay readable until arrival, exit during its dissolve. */
 @keyframes ea-opening-slogan-enter {
@@ -45,10 +45,6 @@
 @keyframes ea-opening-slogan-exit {
   from { opacity: .96; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-4px); }
-}
-@keyframes ea-opening-slogan-ink {
-  0%, 50% { color: var(--opening-ink); }
-  75%, 100% { color: var(--homepage-ink); }
 }
 /* 3000ms appearance, 2500ms flight, 500ms dissolve (6000ms total).
    Retain the original start, waypoint and Kauaʻi destination. */
