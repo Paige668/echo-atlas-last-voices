@@ -28,17 +28,17 @@
 }
 .ea-opening-bird { width: 100%; height: 100%; opacity: .72; animation: ea-opening-bird-dissolve var(--opening-bird-duration) linear both; }
 .ea-opening-light-trace { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; box-shadow: var(--opening-memory-shadow); animation: ea-opening-trace var(--opening-bird-duration) linear both; }
-/* 1300ms appearance, 2500ms flight, 500ms dissolve (4300ms total).
+/* 3000ms appearance, 2500ms flight, 500ms dissolve (6000ms total).
    Retain the original start, waypoint and Kauaʻi destination. */
 @keyframes ea-opening-flight {
   0% { opacity: 0; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); animation-timing-function: ease-in-out; }
-  30.232558% { opacity: .85; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); animation-timing-function: cubic-bezier(.42,0,.7,.65); }
-  50% { opacity: .85; transform: translate(calc(49vw - 60px), calc(46dvh - 40px)) scale(1) rotate(-5deg); animation-timing-function: cubic-bezier(.3,.35,.2,1); }
-  88.372093% { opacity: .7; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.22) rotate(8deg); animation-timing-function: ease-out; }
+  50% { opacity: .85; transform: translate(calc(44vw - 60px), calc(52dvh - 40px)) scale(.8) rotate(-12deg); animation-timing-function: cubic-bezier(.42,0,.7,.65); }
+  70.833333% { opacity: .85; transform: translate(calc(49vw - 60px), calc(46dvh - 40px)) scale(1) rotate(-5deg); animation-timing-function: cubic-bezier(.3,.35,.2,1); }
+  91.666667% { opacity: .7; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.22) rotate(8deg); animation-timing-function: ease-out; }
   100% { opacity: 0; transform: translate(calc(var(--journey-target-x, 60vw) - 60px), calc(var(--journey-target-y, 50dvh) - 40px)) scale(.12) rotate(8deg); }
 }
-@keyframes ea-opening-bird-dissolve { 0%, 88.372093% { opacity: .72; animation-timing-function: ease-out; } 100% { opacity: 0; } }
-@keyframes ea-opening-trace { 0%, 88.372093% { opacity: 0; } 94% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes ea-opening-bird-dissolve { 0%, 91.666667% { opacity: .72; animation-timing-function: ease-out; } 100% { opacity: 0; } }
+@keyframes ea-opening-trace { 0%, 91.666667% { opacity: 0; } 95.833333% { opacity: .9; } 100% { opacity: 0; } }
 /* Opening-only decoration: hemisphere visibility remains owned by the globe.
    Visibility/inert also gate descendants whose normal buttons use pointer-events:auto. */
 [data-opening-reveal="hidden"] { visibility: hidden !important; pointer-events: none !important; }

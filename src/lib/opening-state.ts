@@ -8,14 +8,14 @@ export const OPENING_REVELATION_VISIBLE_MS = 2450;
 // The revelation carries more information and must not flash by: it holds for
 // 2.5s of fully readable time measured from that moment, then exits.
 export const OPENING_REVELATION_MS = OPENING_REVELATION_VISIBLE_MS + 2500;
-export const OPENING_BIRD_APPEAR_MS = 1300;
+export const OPENING_BIRD_APPEAR_MS = 3000;
 export const OPENING_BIRD_FLIGHT_MS = 2500;
 export const OPENING_BIRD_DISSOLVE_MS = 500;
 export const OPENING_BIRD_MS = OPENING_BIRD_APPEAR_MS + OPENING_BIRD_FLIGHT_MS + OPENING_BIRD_DISSOLVE_MS;
 export const OPENING_KAUAI_PAUSE_MS = 500;
 // Faster post-Kauaʻi cadence: still staggered and readable, but noticeably quicker.
 export const OPENING_MARKER_INTERVAL_MS = 180;
-// Last marker arrives at 7140ms; preserve the existing fade completion buffer.
+// Last marker arrives at 8840ms; preserve the existing fade completion buffer.
 export const OPENING_JOURNEY_MS = OPENING_BIRD_MS + OPENING_KAUAI_PAUSE_MS + 13 * OPENING_MARKER_INTERVAL_MS + 490;
 
 /** Recheck wall-clock deadlines when a suspended document becomes active again. */

@@ -5,24 +5,24 @@ import { SPECIES } from "@/data/species";
 import { ARCHIVE_TRACES } from "@/data/archiveTraces";
 
 describe("Opening marker reveal rules", () => {
-  it("gently appears for 1300ms, flies for 2500ms and dissolves for 500ms before illumination", () => {
-    expect(OPENING_BIRD_APPEAR_MS).toBe(1300);
+  it("gently appears for 3000ms, flies for 2500ms and dissolves for 500ms before illumination", () => {
+    expect(OPENING_BIRD_APPEAR_MS).toBe(3000);
     expect(OPENING_BIRD_FLIGHT_MS).toBe(2500);
     expect(OPENING_BIRD_DISSOLVE_MS).toBe(500);
-    expect(OPENING_BIRD_MS).toBe(4300);
+    expect(OPENING_BIRD_MS).toBe(6000);
     expect(openingMarkerCount(OPENING_BIRD_MS - 1, 15)).toBe(0);
     expect(openingMarkerCount(OPENING_BIRD_MS, 15)).toBe(1);
   });
   it("preserves the final marker fade buffer before restoring interaction", () => {
-    expect(OPENING_JOURNEY_MS).toBe(7630);
-    expect(openingMarkerCount(7140, 15)).toBe(15);
-    expect(OPENING_JOURNEY_MS - 7140).toBe(490);
+    expect(OPENING_JOURNEY_MS).toBe(9330);
+    expect(openingMarkerCount(8840, 15)).toBe(15);
+    expect(OPENING_JOURNEY_MS - 8840).toBe(490);
   });
   it("reveals Kauai alone for 500ms after the bird arrives", () => {
-    expect(openingMarkerCount(4299, 15)).toBe(0);
-    expect(openingMarkerCount(4300, 15)).toBe(1);
-    expect(openingMarkerCount(4799, 15)).toBe(1);
-    expect(openingMarkerCount(4800, 15)).toBe(2);
+    expect(openingMarkerCount(5999, 15)).toBe(0);
+    expect(openingMarkerCount(6000, 15)).toBe(1);
+    expect(openingMarkerCount(6499, 15)).toBe(1);
+    expect(openingMarkerCount(6500, 15)).toBe(2);
   });
   it("reveals the remaining fourteen at a faster 180ms interval in canonical order", () => {
     expect(OPENING_MARKER_INTERVAL_MS).toBe(180);
@@ -30,11 +30,11 @@ describe("Opening marker reveal rules", () => {
     expect(markers).toHaveLength(15);
     expect(markers[0]?.id).toBe("kauai-oo");
     for (let index = 1; index < 15; index++) {
-      const time = 4800 + (index - 1) * 180;
+      const time = 6500 + (index - 1) * 180;
       expect(openingMarkerCount(time - 1, markers.length)).toBe(index);
       expect(openingMarkerCount(time, markers.length)).toBe(index + 1);
     }
-    expect(openingMarkerCount(7140, 15)).toBe(15);
+    expect(openingMarkerCount(8840, 15)).toBe(15);
   });
   it("gates hidden markers and restores normal hemisphere ownership on completion or skip", () => {
     const el = document.createElement("div");
