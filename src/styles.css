@@ -920,3 +920,20 @@
 .ea-living-return:hover, .ea-living-return:focus-visible { border-color: var(--living-green); color: oklch(0.30 0.07 150); background: color-mix(in oklab, var(--living-green) 10%, transparent); outline: none; }
 .ea-living-return-icon { width: 15px; height: 15px; }
 @media (prefers-reduced-motion: reduce) { .ea-living { animation: none; } }
+
+/* Archive reader quick index */
+.ea-reader-toc { position: relative; }
+.ea-reader-toc-trigger { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 4px; margin-left: -4px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 0.24em; color: var(--homepage-ink); }
+.ea-reader-toc-trigger:hover { color: var(--homepage-ink-strong); }
+.ea-reader-toc-trigger:focus-visible, .ea-reader-toc-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ea-reader-toc-chev { width: 14px; height: 14px; transition: transform 200ms ease; }
+.ea-reader-toc-trigger[aria-expanded="true"] .ea-reader-toc-chev { transform: rotate(180deg); }
+.ea-reader-toc-list { position: absolute; z-index: 5; top: calc(100% + 8px); left: -8px; width: min(300px, calc(100vw - 48px)); max-height: min(320px, 55vh); overflow-y: auto; list-style: none; margin: 0; padding: 6px; border-radius: 14px; background: var(--reader-surface); border: 1px solid var(--homepage-card-edge); box-shadow: 0 18px 40px -20px color-mix(in oklab, var(--homepage-ink-strong) 55%, transparent); animation: ea-toc-in 160ms ease-out; }
+@keyframes ea-toc-in { from { opacity: 0; transform: translateY(-4px); } }
+.ea-reader-toc-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 9px; background: none; text-align: left; font: inherit; font-size: 14px; color: var(--homepage-ink-strong); cursor: pointer; }
+.ea-reader-toc-item:hover { background: color-mix(in oklab, var(--homepage-card-edge) 45%, transparent); }
+.ea-reader-toc-item[aria-current="true"] { background: color-mix(in oklab, var(--homepage-card-edge) 70%, transparent); font-weight: 500; }
+.ea-reader-toc-num { font-size: 12px; color: var(--homepage-ink); font-variant-numeric: tabular-nums; }
+.ea-reader-toc-name { flex: 1; }
+.ea-reader-toc-check { width: 15px; height: 15px; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .ea-reader-toc-list { animation: none; } .ea-reader-toc-chev { transition: none; } }
