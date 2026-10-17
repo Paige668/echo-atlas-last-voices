@@ -44,7 +44,7 @@ describe("Opening progression rules", () => {
     const reveal = vi.fn();
     render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
     act(() => vi.advanceTimersByTime(3100));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
@@ -72,7 +72,7 @@ describe("Opening progression rules", () => {
     expect(fading).not.toHaveBeenCalled();
     expect(complete).not.toHaveBeenCalled();
     expect(document.querySelector("iframe, audio, video")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
     act(() => vi.advanceTimersByTime(3100));
     expect(screen.queryByRole("link", { name: "Play the recording" })).toBeNull();
   });
@@ -80,7 +80,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { complete, fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
     act(() => vi.advanceTimersByTime(3099));
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
@@ -88,7 +88,7 @@ describe("Opening progression rules", () => {
     expect(fading).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(fading).toHaveBeenCalledTimes(1);
-    act(() => vi.advanceTimersByTime(7549));
+    act(() => vi.advanceTimersByTime(9449));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
@@ -97,7 +97,7 @@ describe("Opening progression rules", () => {
     vi.useFakeTimers();
     const { fading } = renderOpening();
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
     act(() => vi.advanceTimersByTime(OPENING_SILENCE_MS));
     expect(screen.getByText(/song of the Kaua/)).toBeInTheDocument();
     expect(screen.getByText("The species is now extinct.")).toBeInTheDocument();
@@ -121,7 +121,7 @@ describe("Opening progression rules", () => {
     const reveal = vi.fn();
     const { unmount } = render(<OpeningExperience onComplete={complete} onFading={vi.fn()} onExitToLanding={vi.fn()} onMarkerReveal={reveal} />);
     fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue without listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
     act(() => vi.advanceTimersByTime(3100));
     act(() => vi.advanceTimersByTime(OPENING_REVELATION_VISIBLE_MS + 2500));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
