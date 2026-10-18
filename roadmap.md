@@ -1,6 +1,6 @@
 # Encounter timeline · drag listener lifecycle
 - [x] Keep window-level dragging and normal end/cancel behavior; dispose identical listener references on replacement and unmount without state writes during disposal.
-- [ ] Verify dragging, end/cancel, repeated starts and mid-drag unmount with tests and live interaction.
+- [x] 127 tests passed, including end/cancel, repeated starts, same-reference disposal and mid-drag unmount; live mouse drag/pointerup and closing with pointer held left zero drag listeners and no page errors. Automatic build OK; no visual or navigation changes.
 
 # Archive Reader · accessible focus management
 - [x] Retained initial Close focus, added bidirectional Tab/focus containment, and applied inert/aria-hidden to existing background siblings only; no CSS, content, animation or layout changes.
