@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { TimelineVisual } from "./TimelineVisual";
+import { CornellArchiveStatus } from "./CornellArchiveStatus";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Minimize, Minus, X } from "lucide-react";
 
 // Official embed rendered at its native 640×510 and scaled uniformly to fit — no cropping, no inner scroll.
@@ -196,6 +197,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             : ev.media.image ? <img className={`ea-tl-photo ${ev.media.image.fit === "contain" ? "is-contain" : ""}`} src={ev.media.image.src} alt={ev.media.image.alt} width={1080} height={810} />
             : <TimelineVisual ev={ev} />}
         </div>
+        {species.id === "kauai-oo" && ev.media.embed && <CornellArchiveStatus key={ev.media.url} url={ev.media.url} />}
       </div> : species.id === "lonesome-george" ? <>
       <img className="ea-player" style={{ objectFit: "contain" }} src={GEORGE_EXHIBIT_PHOTO.src} alt={GEORGE_EXHIBIT_PHOTO.alt} width={1600} height={1064} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} /></> : species.id === "thylacine" ? <>
       <img className="ea-player" style={{ objectFit: "contain" }} src={THYLACINE_EXHIBIT_PHOTO.src} alt={THYLACINE_EXHIBIT_PHOTO.alt} width={1280} height={890} onLoad={() => setMediaReady(true)} onError={() => setMediaReady(true)} /></> : <>

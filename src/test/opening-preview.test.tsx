@@ -73,6 +73,32 @@ describe("Opening completion signaling", () => {
 });
 
 describe("automatic Kauaʻi preview requests", () => {
+  it("reveals stories 400ms after actual preview without ending the 9330ms journey", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);
+    render(<AtlasHome />);
+    await act(async () => { await Promise.resolve(); });
+    fireEvent.click(screen.getByRole("button", { name: "Begin the Story" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue the Story" }));
+    act(() => vi.advanceTimersByTime(OPENING_SILENCE_MS));
+    act(() => vi.advanceTimersByTime(OPENING_REVELATION_MS));
+    act(() => vi.advanceTimersByTime(6520));
+    expect(captured.props["autoPreviewNonce"]).toBe(1);
+    const notify = captured.props["onAutoPreviewShown"];
+    if (typeof notify !== "function") throw new Error("Missing preview handoff");
+    act(() => notify());
+    act(() => vi.advanceTimersByTime(399));
+    expect(document.querySelector("main")?.hasAttribute("data-opening-stories")).toBe(false);
+    act(() => vi.advanceTimersByTime(1));
+    expect(document.querySelector("main")?.hasAttribute("data-opening-stories")).toBe(true);
+    expect(screen.queryByRole("button", { name: "Skip Opening" })).toBeNull();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(captured.props["openingMarkerReveal"]).not.toBeNull();
+    expect(OPENING_JOURNEY_MS).toBe(9330);
+    act(() => vi.advanceTimersByTime(2410));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(captured.props["openingMarkerReveal"]).toBeNull();
+  });
   it("natural completion requests the preview exactly once", async () => {
     vi.useFakeTimers();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as WebGLRenderingContext);

@@ -515,6 +515,15 @@
 .ea-tl-meta a { display: inline-flex; }
 .ea-tl-embed-box { width: 100%; height: 100%; display: grid; place-items: center; }
 .ea-tl-embed-frame { position: relative; overflow: hidden; border-radius: 6px; }
+.ea-cornell-status { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; font-size: 11px; line-height: 1.5; color: var(--foreground); }
+.ea-cornell-status p, .ea-cornell-status a { display: inline-flex; align-items: center; gap: 6px; }
+.ea-cornell-status a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.ea-cornell-status a svg { width: 12px; height: 12px; }
+.ea-cornell-status a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ea-cornell-indicator { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--gold); }
+.ea-cornell-indicator[data-waiting] { animation: ea-cornell-wait 2s ease-in-out infinite; }
+@keyframes ea-cornell-wait { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .ea-cornell-indicator[data-waiting] { animation: none; } }
 .ea-tl-media-title { font-family: "Gilda Display", serif; font-size: clamp(18px, 2vw, 28px); line-height: 1.2; }
 .ea-tl-media ul { font-size: 12px; color: var(--muted-foreground); line-height: 1.6; }
 .ea-tl-note { font-size: 11px; color: var(--muted-foreground); line-height: 1.6; margin-top: 4px; }

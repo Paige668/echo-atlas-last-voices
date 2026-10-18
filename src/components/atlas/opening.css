@@ -73,6 +73,10 @@
 /* While the Opening runs, the existing Earth stays mounted and loading beneath,
    revealed only by the final crossfade. */
 .ea-opening-underlay-globe .ea-globe-wrap { visibility: visible; }
+.ea-opening-underlay[data-opening-journey="true"][data-opening-stories] > .ea-stories { visibility: visible; }
+.ea-stories[data-opening-revealed] { animation: ea-opening-stories-in .45s ease both; }
+@keyframes ea-opening-stories-in { from { opacity: 0; } to { opacity: 1; } }
+.ea-opening[data-stories-visible] .ea-opening-top { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
 
 /* ---- Dark Ocean Horizon: layered horizontal bands low in the frame,
    faint glow, gentle drift. A dark ocean memory space — no ripple rings. ---- */
@@ -196,5 +200,7 @@
   .ea-opening { transition: none; }
   .ea-opening-flight, .ea-opening-slogan { display: none; }
   .ea-opening-veil, .ea-opening-content { transition: none; }
+  .ea-stories[data-opening-revealed] { animation: none; }
+  .ea-opening[data-stories-visible] .ea-opening-top { transition: none; }
   [data-opening-reveal="visible"], [data-opening-reveal="kauai"] .ea-marker-dot { animation: none; }
 }
