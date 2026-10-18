@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import EarthGlobe from "@/components/atlas/EarthGlobe";
@@ -13,7 +13,7 @@ vi.mock("react-globe.gl", () => ({
     const canvas = useRef<HTMLCanvasElement>(null);
     const markers = useRef<HTMLDivElement>(null);
     const elements = useMemo(() => props.htmlElementsData.map(props.htmlElement), [props.htmlElementsData, props.htmlElement]);
-    useImperativeHandleMock(ref, () => ({
+    useImperativeHandle(ref, () => ({
       renderer: () => ({ domElement: canvas.current, getContext: () => ({ getExtension: () => null }) }),
       lights: () => [], camera: () => ({ fov: 50 }),
       controls: () => ({ addEventListener: (_: string, fn: () => void) => camera.listeners.add(fn), removeEventListener: (_: string, fn: () => void) => camera.listeners.delete(fn) }),
@@ -24,9 +24,6 @@ vi.mock("react-globe.gl", () => ({
     return <><canvas ref={canvas} /><div ref={markers} /></>;
   }),
 }));
-
-// useImperativeHandle is imported lazily so the mock factory above stays self-contained.
-import { useImperativeHandle as useImperativeHandleMock } from "react";
 
 beforeEach(() => {
   vi.useFakeTimers();
