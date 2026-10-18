@@ -1,3 +1,8 @@
+# Archive Reader · accessible focus management
+- [x] Retained initial Close focus, added bidirectional Tab/focus containment, and applied inert/aria-hidden to existing background siblings only; no CSS, content, animation or layout changes.
+- [x] Escape/close restore Browse Archive; Species Index Escape still closes the index first, and story/peek handoffs retain record context without premature trigger focus.
+- [x] 43 focused tests passed; live Chromium verified 25 Tabs in each direction, 30 Tabs with index open, index jump, both close paths, background isolation and story/globe return with no page errors; automatic build OK. Screen-reader speech output remains a manual check.
+
 # Kauaʻi ʻōʻō · authoritative film replacement
 - [x] Cornell policy permits non-commercial embeds, but record-specific official HTML and demo eligibility remain unverified; selected the static official-link fallback.
 - [x] Replaced only the main Kauaʻi exhibit with its already-approved public-domain photograph (not a film still), corrected excerpt/full-film references and removed the unverified YouTube candidate; other species/timelines unchanged.

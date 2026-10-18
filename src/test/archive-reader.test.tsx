@@ -10,6 +10,21 @@ function Harness({ onEnter = () => {}, onClose = () => {} }: { onEnter?: (s: unk
 }
 
 describe("Browse All 15 reader", () => {
+  it("focuses Close and wraps both keyboard boundaries, including an open index", () => {
+    const { container } = render(<Harness />);
+    expect(screen.getByRole("button", { name: "Close archive reader" })).toHaveFocus();
+    const assertWrap = () => {
+      const controls = Array.from(container.querySelectorAll<HTMLElement>('button, a[href]')).filter(el => !el.matches(':disabled'));
+      const first = controls[0], last = controls.at(-1);
+      if (!first || !last) throw new Error("Missing reader controls");
+      last.focus(); fireEvent.keyDown(last, { key: "Tab" }); expect(first).toHaveFocus();
+      first.focus(); fireEvent.keyDown(first, { key: "Tab", shiftKey: true }); expect(last).toHaveFocus();
+    };
+    assertWrap();
+    fireEvent.click(screen.getByRole("button", { name: /Archive · All 15 records/ }));
+    assertWrap();
+  });
+
   it("contains exactly 15 records, featured first", () => {
     expect(READER_RECORDS).toHaveLength(15);
     expect(READER_RECORDS.slice(0, 3).map((r) => r.id)).toEqual(["kauai-oo", "thylacine", "lonesome-george"]);

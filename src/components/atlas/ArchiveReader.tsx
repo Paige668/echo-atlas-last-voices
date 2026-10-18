@@ -92,6 +92,7 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
   const total = READER_RECORDS.length;
   const r = READER_RECORDS[Math.min(Math.max(index, 0), total - 1)];
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   const [tocOpen, setTocOpen] = useState(false);
@@ -106,7 +107,35 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
     setTocAtEnd(el.scrollTop + el.clientHeight >= el.scrollHeight - 2);
   };
 
-  useEffect(() => { closeBtn.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    const root = dialog.current;
+    if (!root) return;
+    closeBtn.current?.focus({ preventScroll: true });
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const controls = Array.from(root.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]'))
+        .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert], [hidden]') && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden");
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (!first || !last) { e.preventDefault(); root.focus({ preventScroll: true }); return; }
+      if (!root.contains(document.activeElement) || document.activeElement === root) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus({ preventScroll: true });
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus({ preventScroll: true });
+      }
+    };
+    const containFocus = (e: FocusEvent) => {
+      if (e.target instanceof Node && !root.contains(e.target)) closeBtn.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", onTab, true);
+    document.addEventListener("focusin", containFocus);
+    return () => {
+      document.removeEventListener("keydown", onTab, true);
+      document.removeEventListener("focusin", containFocus);
+    };
+  }, []);
   useEffect(() => {
     if (!tocOpen) return;
     const cur = tocList.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
@@ -145,7 +174,7 @@ export function ArchiveReader({ index, onIndex, onClose, onEnterStory, onViewOnG
   if (!r) return null;
 
   return (
-    <div className="ea-reader" role="dialog" aria-modal="true" aria-labelledby="ea-reader-title">
+    <div ref={dialog} tabIndex={-1} className="ea-reader" role="dialog" aria-modal="true" aria-labelledby="ea-reader-title">
       <div className="ea-reader-book">
         <header className="ea-reader-top">
           <div className="ea-reader-toc" ref={tocWrap}>
