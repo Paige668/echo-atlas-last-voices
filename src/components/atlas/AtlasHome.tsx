@@ -33,6 +33,8 @@ export function AtlasHome() {
   const helpers = useRef<HTMLElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const cta = useRef<HTMLDivElement>(null);
+  // Landing CTA: stable focus target whenever the stories rail does not exist.
+  const beginExploring = useRef<HTMLButtonElement>(null);
   const journeyStarted = useRef(false);
   const [defaultViewId, setDefaultViewId] = useState(0);
   // Nonce > 0 requests the Kauaʻi marker preview once; only a naturally
@@ -183,7 +185,11 @@ export function AtlasHome() {
     if (opening === "active") openingFinished.current = true;
     if (opening !== "closed" || !openingFinished.current) return;
     openingFinished.current = false;
-    home.current?.querySelector<HTMLElement>(".ea-stories button")?.focus({ preventScroll: true });
+    // Exploring keeps its Featured Stories rail; a landing exit ("Explore
+    // without sound", replay) has no rail, so restore the primary CTA instead.
+    const storiesButton = home.current?.querySelector<HTMLElement>(".ea-stories button");
+    if (storiesButton) storiesButton.focus({ preventScroll: true });
+    else beginExploring.current?.focus({ preventScroll: true });
   }, [opening]);
 
   // Reserve the actual chrome height, including wrapped touch controls. Keep
@@ -311,6 +317,7 @@ export function AtlasHome() {
           </div>
           <div ref={cta} className="ea-home-cta fixed inset-x-0 bottom-8 flex justify-center md:static md:block">
           <Button
+            ref={beginExploring}
             onClick={() => {
               setMode("exploring");
               resetExploring();
