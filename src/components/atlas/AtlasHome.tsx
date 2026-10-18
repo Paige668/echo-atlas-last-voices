@@ -33,6 +33,8 @@ export function AtlasHome() {
   const helpers = useRef<HTMLElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const cta = useRef<HTMLDivElement>(null);
+  // Landing CTA: stable focus target whenever the stories rail does not exist.
+  const beginExploring = useRef<HTMLButtonElement>(null);
   const journeyStarted = useRef(false);
   const [defaultViewId, setDefaultViewId] = useState(0);
   // Nonce > 0 requests the Kauaʻi marker preview once; only a naturally
