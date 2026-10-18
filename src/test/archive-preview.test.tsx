@@ -39,6 +39,40 @@ const base = { species: SPECIES, showMarkers: true, selectedId: null, onSelect: 
 const records = [...SPECIES, ...ARCHIVE_TRACES];
 const request = (record: typeof records[number], id: number) => ({ species: record, id, source: "archive-peek" as const });
 const settle = (record: typeof records[number]) => { camera.pov = { ...camera.pov, lat: record.anchor.lat - 4, lng: record.anchor.lng }; act(() => vi.advanceTimersByTime(48)); };
+describe("Opening automatic preview retirement", () => {
+  it("expires 5 seconds after marker visibility; rerenders cannot reopen, Replay can", () => {
+    const shown = vi.fn();
+    const { rerender } = render(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={shown} openingMarkerReveal={0} />);
+    act(() => vi.advanceTimersByTime(1000)); expect(shown).not.toHaveBeenCalled();
+    rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={shown} openingMarkerReveal={1} />);
+    act(() => vi.advanceTimersByTime(16)); expect(shown).toHaveBeenCalledTimes(1);
+    act(() => vi.advanceTimersByTime(4999)); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
+    act(() => vi.advanceTimersByTime(1)); expect(document.querySelector('[data-preview="on"]')).toBeNull();
+    rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={() => shown()} />);
+    act(() => vi.advanceTimersByTime(100)); expect(shown).toHaveBeenCalledTimes(1);
+    rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={0} />);
+    rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={shown} />);
+    act(() => vi.advanceTimersByTime(16)); expect(shown).toHaveBeenCalledTimes(2);
+  });
+  it("card leave resumes automatic time, not the manual 180ms hide; manual hover still works", () => {
+    render(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} />);
+    act(() => vi.advanceTimersByTime(16));
+    const card = document.querySelector('[data-auto-preview="on"] .ea-preview');
+    if (!card) throw new Error("Missing automatic preview");
+    fireEvent(card, Object.assign(new Event("pointerenter"), { pointerType: "mouse" }));
+    act(() => vi.advanceTimersByTime(8000)); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
+    fireEvent(card, Object.assign(new Event("pointerleave"), { pointerType: "mouse" }));
+    act(() => vi.advanceTimersByTime(200)); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
+    fireEvent.wheel(document.querySelector(".ea-globe-wrap") ?? document.body);
+    expect(document.querySelector('[data-preview="on"]')).toBeNull();
+    const button = document.querySelector('[data-opening-marker="kauai-oo"] button');
+    if (!button) throw new Error("Missing marker");
+    fireEvent(button, Object.assign(new Event("pointerenter"), { pointerType: "mouse" }));
+    act(() => vi.advanceTimersByTime(6000)); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
+    fireEvent(button, Object.assign(new Event("pointerleave"), { pointerType: "mouse" }));
+    act(() => vi.advanceTimersByTime(180)); expect(document.querySelector('[data-preview="on"]')).toBeNull();
+  });
+});
 describe("Archive one-shot existing previews", () => {
   it("clears a manual preview when leaving Exploring and ignores its detached marker", () => {
     const { container, rerender } = render(<EarthGlobe {...base} focus={null} />);

@@ -375,6 +375,7 @@ export default function EarthGlobe({
   useEffect(() => {
     // Readiness-based: do not wait for all 15 markers (openingMarkerReveal === null);
     // tryShow below fires as soon as the Kauaʻi marker itself is visible.
+    if (!autoPreviewNonce) consumedAutoPreview.current = 0;
     if (!autoPreviewNonce || !globeReady || !showMarkers || selectedId || consumedAutoPreview.current === autoPreviewNonce) return;
     let frame = 0;
     let active = true;
@@ -647,6 +648,10 @@ export default function EarthGlobe({
               }
             };
             const hide = () => {
+              if (el.dataset["autoPreview"] === "on" && dismissAutoPreview.current) {
+                dismissAutoPreview.current();
+                return;
+              }
               el.dataset["preview"] = "off";
               if (openPreview.current === el || !openPreview.current) {
                 wrap.current?.removeAttribute("data-focus");
