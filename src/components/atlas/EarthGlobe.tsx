@@ -10,6 +10,7 @@ import { applyOpeningMarkerState } from "@/lib/opening-markers";
 import { retainPositiveSize } from "@/lib/globe-resilience";
 import { globeFitDistance, resizedGlobeDistance, type GlobeFitMode } from "@/lib/globe-camera";
 import { edgeClampShift } from "@/lib/card-clamp";
+import { openingPreviewLifetime } from "@/lib/opening-preview";
 import { addEarthRim, applyEarthMaterial, getEarthStyle, onEarthStyle, refineEarthAtmosphere } from "@/lib/earth-treatment";
 import type { PerspectiveCamera } from "three";
 
@@ -227,6 +228,8 @@ export default function EarthGlobe({
   const markerElements = useRef(new Map<string, HTMLElement>());
   /** Programmatic access to each species marker's existing preview show/hide. */
   const markerPreview = useRef(new Map<string, { show: () => void; hide: () => void }>());
+  const consumedAutoPreview = useRef(0);
+  const dismissAutoPreview = useRef<(() => void) | null>(null);
   // Exploring carries a fuller, more luminous Earth; the approved landing and
   // Opening framing stay exactly as tuned.
   const fitMode: GlobeFitMode = showMarkers ? "exploring" : "landing";
@@ -372,39 +375,34 @@ export default function EarthGlobe({
   useEffect(() => {
     // Readiness-based: do not wait for all 15 markers (openingMarkerReveal === null);
     // tryShow below fires as soon as the Kauaʻi marker itself is visible.
-    if (!autoPreviewNonce || !globeReady || !showMarkers) return;
+    if (!autoPreviewNonce || !globeReady || !showMarkers || selectedId || consumedAutoPreview.current === autoPreviewNonce) return;
     let frame = 0;
     let active = true;
     let shown = false;
+    let lifetime: ReturnType<typeof openingPreviewLifetime> | undefined;
     const start = Date.now();
-    const removeDismissal = () => {
-      document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("keydown", onKey, true);
-    };
     const hideAuto = () => {
-      markerPreview.current.get("kauai-oo")?.hide();
-      markerElements.current.get("kauai-oo")?.removeAttribute("data-auto-preview");
-      removeDismissal();
-    };
-    const onPointerDown = (e: Event) => {
       const el = markerElements.current.get("kauai-oo");
-      if (el && e.target instanceof Node && el.contains(e.target)) return;
-      hideAuto();
+      if (el?.dataset["autoPreview"] !== "on") return;
+      el.dataset["autoPreview"] = "closing";
+      markerPreview.current.get("kauai-oo")?.hide();
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") hideAuto(); };
     const tryShow = () => {
       if (!active || shown) return;
       const el = markerElements.current.get("kauai-oo");
       const rect = el?.querySelector("button")?.getBoundingClientRect();
-      if (el && el.style.opacity !== "0" && rect && rect.width > 0) {
+      const preview = markerPreview.current.get("kauai-oo");
+      const root = wrap.current;
+      if (el && preview && root && el.style.opacity !== "0" && rect && rect.width > 0) {
         shown = true;
+        consumedAutoPreview.current = autoPreviewNonce;
         // Faster fade for the automatic preview only; manual hover cards keep
         // their existing timing through the shared show() closure.
         el.dataset["autoPreview"] = "on";
-        markerPreview.current.get("kauai-oo")?.show();
+        preview.show();
+        lifetime = openingPreviewLifetime(el, root, hideAuto, ref.current?.controls());
+        dismissAutoPreview.current = lifetime.dismiss;
         onAutoPreviewShown?.();
-        document.addEventListener("pointerdown", onPointerDown, true);
-        document.addEventListener("keydown", onKey, true);
         return;
       }
       if (Date.now() - start < 4000) frame = window.requestAnimationFrame(tryShow);
@@ -413,9 +411,15 @@ export default function EarthGlobe({
     return () => {
       active = false;
       window.cancelAnimationFrame(frame);
+      lifetime?.dispose();
+      dismissAutoPreview.current = null;
       if (shown) hideAuto();
     };
-  }, [autoPreviewNonce, globeReady, showMarkers, onAutoPreviewShown]);
+  }, [autoPreviewNonce, globeReady, showMarkers, selectedId, onAutoPreviewShown]);
+
+  useEffect(() => {
+    if (featuredHoverId || focus?.source === "featured-hover") dismissAutoPreview.current?.();
+  }, [featuredHoverId, focus]);
 
   // Archive Peek uses the same preview closures, only after the existing POV
   // flight actually reaches its target. Dismissal consumes this request; no
@@ -617,6 +621,7 @@ export default function EarthGlobe({
             const show = () => {
               hold.cancel();
               if (!el.isConnected) return;
+              if (el.dataset["autoPreview"] === "closing") el.removeAttribute("data-auto-preview");
               if (openPreview.current === el && el.dataset["preview"] === "on") return;
               if (openPreview.current && openPreview.current !== el) openPreview.current.dataset["preview"] = "off";
               const r = btn.getBoundingClientRect();
@@ -653,6 +658,7 @@ export default function EarthGlobe({
               if (e.pointerType === "mouse") show();
             });
             btn.addEventListener("pointerleave", (e) => {
+              if (el.dataset["autoPreview"] === "on") return;
               if (e.pointerType === "mouse") hold.later();
               else hide();
             });
@@ -661,6 +667,7 @@ export default function EarthGlobe({
                 if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.cancel();
               });
               card.addEventListener("pointerleave", (e) => {
+                if (el.dataset["autoPreview"] === "on") return;
                 if (e.pointerType === "mouse" && el.dataset["preview"] === "on") hold.later();
               });
               card.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -676,7 +683,7 @@ export default function EarthGlobe({
             btn.addEventListener("focus", () => {
               if (btn.matches(":focus-visible")) show();
             });
-            btn.addEventListener("blur", hide);
+            btn.addEventListener("blur", () => { if (el.dataset["autoPreview"] !== "on") hide(); });
             btn.addEventListener("keydown", (e) => {
               if (e.key === "Escape" && el.dataset["preview"] === "on") {
                 e.stopPropagation();

@@ -804,6 +804,7 @@
 /* Automatic Opening preview only: a quicker fade so the card connects to the bird's arrival. */
 .ea-marker[data-auto-preview="on"] .ea-preview { transition: opacity .2s ease-out, visibility 0s; }
 .ea-marker[data-auto-preview="on"] .ea-preview img { transition: filter .2s ease-out; }
+.ea-marker[data-auto-preview="closing"] .ea-preview { transition: opacity .4s ease-out, visibility 0s linear .4s; }
 .ea-preview img { transition: filter .15s ease; }
 .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9) blur(3px); }
 .ea-marker[data-preview="on"] .ea-preview img { transition: filter .42s ease-out; }
@@ -829,7 +830,7 @@
 .ea-preview-date { color: var(--ea-card-gold); }
 .ea-preview-name { font-size: 13px; margin-top: 2px; }
 .ea-marker:not([data-photo="true"]) .ea-preview { padding: 5px 10px; border-radius: 10px; background: var(--ea-card-bg); border: 1px solid var(--ea-card-edge); backdrop-filter: blur(10px); box-shadow: 0 10px 28px -14px oklch(0.25 0.035 245 / .38); }
-@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas, .ea-globe-wrap::before, .ea-globe-wrap[data-focus="on"]::before { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
+@media (prefers-reduced-motion: reduce) { .ea-preview, .ea-marker[data-preview="on"] .ea-preview, .ea-marker[data-auto-preview] .ea-preview, .ea-preview img, .ea-marker[data-preview="on"] .ea-preview img, .ea-globe-wrap canvas, .ea-globe-wrap[data-focus="on"] canvas, .ea-globe-wrap::before, .ea-globe-wrap[data-focus="on"]::before { transition: none; } .ea-marker:not([data-preview="on"]) .ea-preview img { filter: sepia(.12) saturate(.9); } }
 
 /* Stage 6B · lightweight archive traces (text only, no cinematic focus) */
 .ea-trace { position: relative; transition: opacity .3s ease; }
