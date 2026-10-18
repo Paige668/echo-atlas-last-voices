@@ -1,6 +1,6 @@
 # Final pre-submission UX patch
-- [ ] Reveal Featured Stories 400ms after actual preview without shortening Opening; retire Skip at that transition.
-- [ ] Retain Cornell connection feedback and selected-record fallback; verify Discover, Remember and returns.
+- [x] Reveal Featured Stories 400ms after actual preview without shortening Opening; retire Skip at that transition.
+- [x] Retain Cornell connection feedback and selected-record fallback; verified Discover, Remember, returns, silent exit, Skip and reduced motion. All 131 tests pass; automatic build OK. Cornell verification may still block playback; no publishing.
 
 # Encounter timeline · drag listener lifecycle
 - [x] Keep window-level dragging and normal end/cancel behavior; dispose identical listener references on replacement and unmount without state writes during disposal.
