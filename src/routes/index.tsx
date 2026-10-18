@@ -5,7 +5,7 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Echo Atlas — The Earth was never ours alone" },
+      { title: "Echo Atlas — Where lost voices still echo." },
       {
         name: "description",
         content:
@@ -14,7 +14,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Echo Atlas — The Last Voices" },
       {
         property: "og:description",
-        content: "Explore extinct species on a living 3D Earth. The Earth was never ours alone.",
+        content:
+          "An interactive memorial atlas of extinct species, tracing lost lives through place, story, and evidence.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
