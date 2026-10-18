@@ -149,6 +149,20 @@ describe("Opening progression rules", () => {
   });
 });
 
+describe("Opening exit focus restoration", () => {
+  it("Explore without sound restores focus to the Begin Exploring CTA on landing", async () => {
+    render(<AtlasHome />);
+    fireEvent.click(await screen.findByRole("button", { name: "Explore without sound" }));
+    expect(screen.getByRole("button", { name: "Begin Exploring" })).toHaveFocus();
+    expect(document.querySelector(".ea-stories button")).toBeNull();
+  });
+  it("skip keeps restoring focus to the first Featured Stories control while exploring", async () => {
+    render(<AtlasHome />);
+    fireEvent.click(await screen.findByRole("button", { name: "Skip Opening" }));
+    expect(document.querySelector(".ea-stories button")).toHaveFocus();
+  });
+});
+
 describe("Replay Opening", () => {
   it("returning visitor sees the homepage; Replay Opening restarts the invitation", async () => {
     localStorage.setItem(OPENING_SEEN_KEY, "true");
