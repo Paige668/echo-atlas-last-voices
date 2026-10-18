@@ -1,7 +1,7 @@
 # Archive Reader · accessible focus management
-- [ ] Contain focus and isolate the background only while the reader is visible, without visual or navigation changes.
-- [ ] Restore Browse Archive focus after Escape/close; preserve index, Enter Story and Globe Peek transitions.
-- [ ] Run focused regression tests and actual keyboard checks; report changed files and verification.
+- [x] Retained initial Close focus, added bidirectional Tab/focus containment, and applied inert/aria-hidden to existing background siblings only; no CSS, content, animation or layout changes.
+- [x] Escape/close restore Browse Archive; Species Index Escape still closes the index first, and story/peek handoffs retain record context without premature trigger focus.
+- [x] 43 focused tests passed; live Chromium verified 25 Tabs in each direction, 30 Tabs with index open, index jump, both close paths, background isolation and story/globe return with no page errors; automatic build OK. Screen-reader speech output remains a manual check.
 
 # Kauaʻi ʻōʻō · authoritative film replacement
 - [x] Cornell policy permits non-commercial embeds, but record-specific official HTML and demo eligibility remain unverified; selected the static official-link fallback.
