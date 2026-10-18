@@ -938,18 +938,21 @@
 @media (min-width: 768px) and (max-height: 720px) { .ea-reader-page { gap: 22px; padding-top: 18px; padding-bottom: 18px; } .ea-reader-highlights { margin-top: 14px; gap: 6px; } .ea-reader-line { margin-top: 12px; padding-top: 10px; } .ea-reader-enter { margin-top: 12px; } }
 @media (min-width: 768px) and (max-width: 1000px) { .ea-reader-page { gap: 22px; padding-inline: 40px; } .ea-reader-name { font-size: 30px; } }
 @media (max-width: 767px) {
-  .ea-reader { padding: 12px 28px; }
-  .ea-reader-book { height: auto; max-height: 100%; }
-  .ea-reader-page { grid-template-columns: 1fr; gap: 20px; padding: 16px 28px 24px; }
+  .ea-reader { padding: 8px 12px; }
+  .ea-reader-book { height: auto; max-height: calc(100dvh - 16px); }
+  .ea-reader-body { flex: 1 1 auto; min-height: 0; }
+  .ea-reader-page { grid-template-columns: 1fr; gap: 20px; padding: 14px 20px 24px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ea-reader-actions { padding-bottom: 8px; }
   .ea-reader-figure { height: auto; }
-  .ea-reader-img { height: auto; max-height: 28vh; }
+  .ea-reader-img { height: auto; max-height: 22vh; }
   .ea-reader-name { font-size: 28px; }
   .ea-reader-top { padding: 12px 12px 10px 18px; }
   .ea-reader-kicker { display: none; }
   .ea-reader-progress { margin-left: 0; }
   .ea-reader-close { margin-left: auto; }
   .ea-reader-step { width: 48px; height: 48px; }
-  .ea-reader-prev { left: -24px; } .ea-reader-next { right: -24px; }
+  .ea-reader-step { width: 40px; height: 40px; top: 38%; }
+  .ea-reader-prev { left: -10px; } .ea-reader-next { right: -10px; }
 }
 
 /* Chapter switcher (header) */
