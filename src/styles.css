@@ -940,7 +940,7 @@
 @media (max-width: 767px) {
   .ea-reader { padding: 8px 12px; }
   .ea-reader-book { height: auto; max-height: calc(100dvh - 16px); }
-  .ea-reader-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .ea-reader-body { flex: 1 1 auto; min-height: 0; }
   .ea-reader-page { grid-template-columns: 1fr; gap: 20px; padding: 14px 20px 24px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .ea-reader-actions { padding-bottom: 8px; }
   .ea-reader-figure { height: auto; }
@@ -951,7 +951,8 @@
   .ea-reader-progress { margin-left: 0; }
   .ea-reader-close { margin-left: auto; }
   .ea-reader-step { width: 48px; height: 48px; }
-  .ea-reader-prev { left: -24px; } .ea-reader-next { right: -24px; }
+  .ea-reader-step { width: 40px; height: 40px; top: 38%; }
+  .ea-reader-prev { left: -10px; } .ea-reader-next { right: -10px; }
 }
 
 /* Chapter switcher (header) */
