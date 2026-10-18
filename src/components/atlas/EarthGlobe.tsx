@@ -394,7 +394,7 @@ export default function EarthGlobe({
       const rect = el?.querySelector("button")?.getBoundingClientRect();
       const preview = markerPreview.current.get("kauai-oo");
       const root = wrap.current;
-      if (el && preview && root && el.style.opacity !== "0" && rect && rect.width > 0) {
+      if (el && preview && root && el.dataset["openingReveal"] !== "hidden" && el.style.opacity !== "0" && rect && rect.width > 0) {
         shown = true;
         consumedAutoPreview.current = autoPreviewNonce;
         // Faster fade for the automatic preview only; manual hover cards keep
