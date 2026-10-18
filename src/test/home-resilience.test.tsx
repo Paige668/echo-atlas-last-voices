@@ -12,6 +12,26 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe("B01 homepage access", () => {
+  it.each(["Escape", "close button"])("isolates reader background and restores Browse Archive after %s", async method => {
+    localStorage.setItem("ea_opening_seen", "true");
+    render(<AtlasHome />);
+    await screen.findByTestId("delayed-earth");
+    fireEvent.click(screen.getByRole("button", { name: "Begin Exploring" }));
+    const browse = screen.getByRole("button", { name: "Browse Archive" });
+    browse.focus(); fireEvent.click(browse);
+    expect(screen.getByRole("button", { name: "Close archive reader" })).toHaveFocus();
+    expect(browse.closest("[inert]")).not.toBeNull();
+    expect(browse.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "Replay Opening" })).toBeNull();
+    expect(screen.getByRole("dialog").closest("[inert]")).toBeNull();
+    if (method === "Escape") fireEvent.keyDown(window, { key: "Escape" });
+    else fireEvent.click(screen.getByRole("button", { name: "Close archive reader" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(browse).toHaveFocus();
+    expect(browse.closest("[inert]")).toBeNull();
+    expect(screen.getByRole("button", { name: "Replay Opening" })).toBeEnabled();
+  });
+
   it("Archive Peek preserves all 15 record indices and cancels preview requests on button or Escape return", async () => {
     localStorage.setItem("ea_opening_seen", "true");
     render(<AtlasHome />);
