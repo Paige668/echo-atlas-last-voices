@@ -116,7 +116,8 @@ export function OpeningExperience({
       finish();
     }
     if (event.key !== "Tab") return;
-    const controls = Array.from(root.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []);
+    const controls = Array.from(root.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []).filter(el => !el.closest("[inert], [aria-hidden='true']"));
+    if (!controls.length) { event.preventDefault(); return; }
     const first = controls[0];
     const last = controls.at(-1);
     const current = document.activeElement;
