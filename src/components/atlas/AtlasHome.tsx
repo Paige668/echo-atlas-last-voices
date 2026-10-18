@@ -40,9 +40,19 @@ export function AtlasHome() {
   // Nonce > 0 requests the Kauaʻi marker preview once; only a naturally
   // completed Opening journey increments it (never Skip/Escape/recovery).
   const [autoPreview, setAutoPreview] = useState(0);
+  const [openingPreviewShown, setOpeningPreviewShown] = useState(false);
+  const [openingStoriesVisible, setOpeningStoriesVisible] = useState(false);
   const openingVisible = opening === "active" || opening === "fading";
   const openingRef = useRef(opening);
   openingRef.current = opening;
+  const onOpeningPreviewShown = useCallback(() => {
+    if (openingRef.current === "fading") setOpeningPreviewShown(true);
+  }, []);
+  useEffect(() => {
+    if (opening !== "fading" || !openingPreviewShown) return;
+    const timer = window.setTimeout(() => setOpeningStoriesVisible(true), 400);
+    return () => window.clearTimeout(timer);
+  }, [opening, openingPreviewShown]);
   const [selected, setSelected] = useState<Species | null>(null);
   const [living, setLiving] = useState(false);
   // Living Voices keyboard focus: remember the activating control, restore it
@@ -139,6 +149,8 @@ export function AtlasHome() {
     setFocusReq(null);
     setSelected(null);
     setAutoPreview(0);
+    setOpeningPreviewShown(false);
+    setOpeningStoriesVisible(false);
     setMode("landing");
     setOpeningMarkerReveal(0);
     setOpening("active");
@@ -255,7 +267,7 @@ export function AtlasHome() {
 
   return (
     <>
-    <main ref={home} inert={openingVisible || living} aria-hidden={openingVisible || living ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-archive-peek={peekVisible || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
+    <main ref={home} inert={openingVisible || living} aria-hidden={openingVisible || living ? true : undefined} data-opening-stories={openingStoriesVisible || undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-archive-peek={peekVisible || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
         inert={readerVisible} aria-hidden={readerVisible || undefined}
@@ -270,6 +282,7 @@ export function AtlasHome() {
               showMarkers={exploring}
               openingMarkerReveal={openingMarkerReveal}
               autoPreviewNonce={autoPreview}
+              onAutoPreviewShown={onOpeningPreviewShown}
               archivePreviewRequestId={peek && !selected && !openingVisible ? focusReq?.id ?? null : null}
               focus={exploring ? focusReq : null}
               defaultViewId={defaultViewId}
@@ -355,6 +368,7 @@ export function AtlasHome() {
         <>
           <aside
             ref={helpers}
+            data-opening-revealed={openingStoriesVisible || undefined}
             inert={!!selected || peek || readerVisible}
             aria-hidden={selected || peek || readerVisible ? true : undefined}
             className={`ea-stories absolute z-20${selected || peek ? " invisible" : ""}`}
@@ -445,7 +459,7 @@ export function AtlasHome() {
       </p>
     </main>
     {living && <LivingVoices onReturn={closeLiving} />}
-    {openingVisible && <OpeningExperience onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={handleMarkerReveal} />}
+    {openingVisible && <OpeningExperience storiesVisible={openingStoriesVisible} onComplete={completeOpening} onFading={beginOpeningFade} onExitToLanding={exitOpeningToLanding} onMarkerReveal={handleMarkerReveal} />}
     </>
   );
 }

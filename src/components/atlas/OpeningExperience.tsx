@@ -14,6 +14,7 @@ export function OpeningExperience({
   onFading,
   onExitToLanding,
   onMarkerReveal,
+  storiesVisible = false,
 }: {
   /** Completes the handoff after the final crossfade, or on skip.
    * `natural` is true only for uninterrupted journey completion — never for
@@ -24,6 +25,7 @@ export function OpeningExperience({
   /** "Explore without sound": leave the Opening immediately for the normal landing homepage. */
   onExitToLanding: () => void;
   onMarkerReveal?: (count: number) => void;
+  storiesVisible?: boolean;
 }) {
   const [stage, setStage] = useState<Stage>("invitation");
   const root = useRef<HTMLDivElement>(null);
@@ -136,6 +138,7 @@ export function OpeningExperience({
       aria-modal="true"
       aria-labelledby="ea-opening-title"
       data-journey={stage === "journey" || undefined}
+      data-stories-visible={storiesVisible || undefined}
       onKeyDown={handleKeys}
     >
       {/* Living atmosphere: layered currents, echo rings, central glow. Purely
@@ -154,7 +157,7 @@ export function OpeningExperience({
 
       <div className="ea-opening-top">
         <span className="ea-opening-brand"><img src={echoAtlasLogo} alt="Echo Atlas" width={1521} height={259} /></span>
-        <Button variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
+        <Button inert={storiesVisible} aria-hidden={storiesVisible || undefined} variant="ghost" className="ea-opening-quiet" onClick={finish}>Skip Opening</Button>
       </div>
       <section key={stage === "journey" ? "revelation" : stage} className="ea-opening-content">
         <h1 id="ea-opening-title" tabIndex={-1} data-opening-focus className="ea-opening-beat">

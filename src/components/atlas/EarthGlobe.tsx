@@ -20,6 +20,7 @@ type Props = {
   openingMarkerReveal?: number | null;
   /** >0 requests a one-shot automatic Kauaʻi preview after a natural Opening. */
   autoPreviewNonce?: number;
+  onAutoPreviewShown?: () => void;
   /** One-shot Archive Peek request; null cancels/hides its automatic preview. */
   archivePreviewRequestId?: number | null;
   /** Explicit camera request; `id` changes on every user selection. */
@@ -193,6 +194,7 @@ export default function EarthGlobe({
   showMarkers,
   openingMarkerReveal = null,
   autoPreviewNonce = 0,
+  onAutoPreviewShown,
   archivePreviewRequestId = null,
   focus,
   defaultViewId = 0,
@@ -400,6 +402,7 @@ export default function EarthGlobe({
         // their existing timing through the shared show() closure.
         el.dataset["autoPreview"] = "on";
         markerPreview.current.get("kauai-oo")?.show();
+        onAutoPreviewShown?.();
         document.addEventListener("pointerdown", onPointerDown, true);
         document.addEventListener("keydown", onKey, true);
         return;
@@ -412,7 +415,7 @@ export default function EarthGlobe({
       window.cancelAnimationFrame(frame);
       if (shown) hideAuto();
     };
-  }, [autoPreviewNonce, globeReady, showMarkers]);
+  }, [autoPreviewNonce, globeReady, showMarkers, onAutoPreviewShown]);
 
   // Archive Peek uses the same preview closures, only after the existing POV
   // flight actually reaches its target. Dismissal consumes this request; no
