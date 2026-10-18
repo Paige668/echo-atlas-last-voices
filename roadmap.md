@@ -1,3 +1,8 @@
+# Kauaʻi ʻōʻō · authoritative film replacement
+- [x] Cornell policy permits non-commercial embeds, but record-specific official HTML and demo eligibility remain unverified; selected the static official-link fallback.
+- [x] Replaced only the main Kauaʻi exhibit with its already-approved public-domain photograph (not a film still), corrected excerpt/full-film references and removed the unverified YouTube candidate; other species/timelines unchanged.
+- [x] Desktop/mobile browser checks passed: loaded photograph, unchanged 16:9 player bounds, Discover/Remember flower persistence, Focus Mode, credits and return. Official link opens the exact Cornell URL, but Cornell's anti-bot protection prevents automated record/playback verification; no embed or rights claim, no publishing.
+
 # Living Voices pill · lighter dropdown chip
 - [x] Lightened the chapter dropdown pill: frost fill 74%→46% opacity, panel/item padding trimmed (39.3px→26px tall), label 12px→11px and badge 8.5px→8px; structure, trigger, open-above placement, 15-record data and navigation untouched.
 - [x] Protected legibility on the lighter fill: item ink raised to `--homepage-ink-strong`, "Coming Next" set in a new deep-green `--living-green-ink` on a near-white chip; browser-verified open/hover/tap at 1280×800 and 390×844, 109 tests and automatic build OK.
@@ -108,7 +113,7 @@
 - [ ] Globe marker and 3D rotation/zoom regression check — requires a browser/device capable of rendering the existing Earth scene.
 # Build 05A.3
 - [x] Side labels overlap player edges (50px), round X close, YouTube candidate player, Focus Mode keeps X.
-- [ ] Confirm YouTube candidate's original source and reuse rights — needs user decision.
+- [x] YouTube candidate rejected by user: replace with Cornell official embed only if verified, otherwise an official-link static exhibit.
 
 # Encounter refinement
 - [x] Clarify the marker place label, lower the info card, and reveal X after side cards.
