@@ -85,6 +85,8 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [dragPos, setDragPos] = useState<number | null>(null);
+  const dragCleanupRef = useRef<(() => void) | null>(null);
+  useEffect(() => () => { dragCleanupRef.current?.(); }, []);
   const scrub = (clientX: number) => {
     const el = trackRef.current; if (!el || !timeline) return;
     const r = el.getBoundingClientRect();
@@ -212,9 +214,17 @@ export function SpeciesEncounter({ species, onClose }: Props) {
             if (e.button !== 0) return;
             e.preventDefault(); e.currentTarget.focus();
             // Window-level listeners: robust even if pointer capture is lost (e.g. an embed loading mid-drag).
+            dragCleanupRef.current?.();
             setDragging(true); scrub(e.clientX);
             const move = (ev: PointerEvent) => scrub(ev.clientX);
-            const end = () => { setDragging(false); setDragPos(null); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end); };
+            const cleanup = () => {
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+              dragCleanupRef.current = null;
+            };
+            const end = () => { cleanup(); setDragging(false); setDragPos(null); };
+            dragCleanupRef.current = cleanup;
             window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
           }}
           onKeyDown={e => rovingKey(e, timeline.map((_, i) => String(i)), String(tIdx), id => pickYear(Number(id)))}>

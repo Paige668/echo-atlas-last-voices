@@ -1,3 +1,7 @@
+# Encounter timeline · drag listener lifecycle
+- [x] Keep window-level dragging and normal end/cancel behavior; dispose identical listener references on replacement and unmount without state writes during disposal.
+- [ ] Verify dragging, end/cancel, repeated starts and mid-drag unmount with tests and live interaction.
+
 # Archive Reader · accessible focus management
 - [x] Retained initial Close focus, added bidirectional Tab/focus containment, and applied inert/aria-hidden to existing background siblings only; no CSS, content, animation or layout changes.
 - [x] Escape/close restore Browse Archive; Species Index Escape still closes the index first, and story/peek handoffs retain record context without premature trigger focus.
