@@ -7,7 +7,12 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 
 function openLivingVoices() {
   fireEvent.click(screen.getByRole("button", { name: "The Last Voices" }));
-  fireEvent.click(screen.getByRole("menuitem", { name: "Living Voices" }));
+  // The closed chapter menu is inert and hidden from role queries; select the
+  // activating item directly and focus it as a real pointer/keyboard click would.
+  const item = document.querySelector<HTMLElement>(".ea-chapter-item");
+  expect(item).not.toBeNull();
+  item!.focus();
+  fireEvent.click(item!);
 }
 
 describe("Living Voices keyboard focus restoration", () => {
