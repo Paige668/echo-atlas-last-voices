@@ -77,10 +77,18 @@ export function AtlasHome() {
   // Browse All 15 reader: index survives an Encounter opened from it.
   const [readerIndex, setReaderIndex] = useState<number | null>(null);
   const readerReturn = useRef(false);
+  const browseArchive = useRef<HTMLButtonElement>(null);
+  const readerWasVisible = useRef(false);
   // "View on Globe": the reader is hidden (index kept) while the Earth focuses.
   const [peek, setPeek] = useState(false);
   const peekVisible = peek && exploring && readerIndex !== null && !selected && !living && opening === "closed";
   const peekBack = useRef<HTMLButtonElement>(null);
+  const readerVisible = exploring && !selected && readerIndex !== null && !peek;
+  useLayoutEffect(() => {
+    // Restore only on dismissal, not on story or Globe Peek handoffs.
+    if (readerWasVisible.current && !readerVisible && readerIndex === null) browseArchive.current?.focus({ preventScroll: true });
+    readerWasVisible.current = readerVisible;
+  }, [readerVisible, readerIndex]);
   const viewOnGlobe = useCallback((r: { id: string; anchor: { lat: number; lng: number } }) => {
     setHoveredStory(null);
     setPeek(true);
@@ -224,6 +232,7 @@ export function AtlasHome() {
     <main ref={home} inert={openingVisible || living} aria-hidden={openingVisible || living ? true : undefined} data-tablet-landing={!exploring && opening === "closed" || undefined} data-exploring={exploring || undefined} data-archive-peek={peekVisible || undefined} data-opening-journey={opening === "fading" || undefined} className={`ea-home relative h-dvh w-full overflow-hidden bg-atmosphere text-foreground${openingVisible ? " ea-opening-underlay ea-opening-underlay-globe" : ""}`}>
       {/* Globe stage: right on desktop, upper area on mobile */}
       <div
+        inert={readerVisible} aria-hidden={readerVisible || undefined}
         className={`ea-globe-stage absolute inset-x-0 ${
           exploring ? "md:left-[380px]" : "md:left-[30%]"
         }`}
@@ -269,7 +278,7 @@ export function AtlasHome() {
       </div>
 
       {/* Header */}
-      <header ref={header} className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
+      <header ref={header} inert={readerVisible} aria-hidden={readerVisible || undefined} className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12 md:py-8">
         <span className="shrink-0">
           <img src={echoAtlasLogo} alt="Echo Atlas" width={1521} height={259} className="block h-auto w-[98px] md:w-[125px]" />
         </span>
@@ -319,8 +328,8 @@ export function AtlasHome() {
         <>
           <aside
             ref={helpers}
-            inert={!!selected || peek}
-            aria-hidden={selected || peek ? true : undefined}
+            inert={!!selected || peek || readerVisible}
+            aria-hidden={selected || peek || readerVisible ? true : undefined}
             className={`ea-stories absolute z-20${selected || peek ? " invisible" : ""}`}
           >
             <h2 className="ea-stories-heading">Featured Stories</h2>
@@ -349,6 +358,7 @@ export function AtlasHome() {
               ))}
             </nav>
             <button
+              ref={browseArchive}
               onClick={() => { setHoveredStory(null); setReaderIndex(readerIndex ?? 0); }}
               className="ea-browse-archive"
               aria-haspopup="dialog"
@@ -359,11 +369,12 @@ export function AtlasHome() {
               <span className="ea-browse-archive-tip" aria-hidden="true">Explore all 15 records, at your own pace.</span>
             </button>
           </aside>
-          <p ref={hint} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected || peek ? " invisible" : ""}`}>
+          <p ref={hint} inert={readerVisible} aria-hidden={readerVisible || undefined} className={`ea-globe-hint absolute z-20 whitespace-nowrap rounded-full border border-border px-5 py-2 text-xs tracking-wide text-muted-foreground${selected || peek ? " invisible" : ""}`}>
             <Move className="ea-globe-hint-icon" aria-hidden="true" />
             Drag to rotate · Scroll or pinch to zoom
           </p>
           <button
+            inert={readerVisible} aria-hidden={readerVisible || undefined}
             onClick={() => { setHoveredStory(null); setMode("landing"); }}
             className={`ea-back-home-link${selected || peek ? " invisible" : ""}`}
           >
@@ -374,7 +385,7 @@ export function AtlasHome() {
       )}
 
       {texError && (
-        <p role="alert" className="absolute right-6 top-20 z-20 text-xs text-muted-foreground">
+        <p role="alert" inert={readerVisible} aria-hidden={readerVisible || undefined} className="absolute right-6 top-20 z-20 text-xs text-muted-foreground">
           Earth imagery failed to load — showing a plain globe.
         </p>
       )}
@@ -390,7 +401,7 @@ export function AtlasHome() {
         );
       })()}
 
-      {exploring && !selected && readerIndex !== null && !peek && (
+      {readerVisible && readerIndex !== null && (
         <ArchiveReader
           index={readerIndex}
           onViewOnGlobe={viewOnGlobe}
@@ -402,7 +413,7 @@ export function AtlasHome() {
 
       {selected && <SpeciesEncounter key={selected.id} species={selected} onClose={close} />}
 
-      <p className="absolute bottom-2 right-4 z-10 hidden text-[10px] text-muted-foreground/70 md:block">
+      <p inert={readerVisible} aria-hidden={readerVisible || undefined} className="absolute bottom-2 right-4 z-10 hidden text-[10px] text-muted-foreground/70 md:block">
         Earth imagery: NASA Blue Marble (public domain)
       </p>
     </main>

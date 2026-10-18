@@ -32,7 +32,7 @@
 - Tablet Landing only: measure disjoint regions (data-tablet-stack in portrait, --globe-left from the landscape message column); no fixed offsets, no shared-layout changes.
 - Opening completion carries a natural flag: only uninterrupted journey completion requests the one-shot Kauaʻi auto-preview (autoPreviewNonce); Skip/Escape/Explore-without-sound/B01 recovery pass false; the globe reuses its preview registry and dismisses on Escape, outside pointer down, or Encounter entry.
 - Floating preview cards clamp into the viewport via --ea-preview-shift-x/y (edgeClampShift, 8px margin) applied after the side/vert transform.
-- Browse All 15 is an Exploring-only ArchiveReader overlay from SPECIES + ARCHIVE_TRACES, preserving index across Enter Story; featured highlights are reader-scoped, from existing region/image metadata — no shared-record or globe edits.
+- ArchiveReader uses SPECIES + ARCHIVE_TRACES and traps focus; AtlasHome isolates siblings and restores Browse Archive on dismissal. Preserve styled ancestry, story/peek index and reader-scoped highlights; no shared-record/globe edits.
 - Archive Peek reuses the sequenced camera flight and marker preview registry for all records; one-shot preview waits for the live target pose and visibility, cancels on dismissal/manual input/return, and keeps an independent return control to preserve the reader index.
 - Scope Archive Peek layout by its home attribute and measured reserves; reuse globe resize fitting, never a new camera controller or WebGL remount.
 - Stale-module recovery (reload once per 10s window) lives in the root route head().scripts early guard, before the entry bundle; never move it inside the bundle, which can't see entry-import failures.
