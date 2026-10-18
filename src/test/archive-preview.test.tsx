@@ -41,12 +41,13 @@ const request = (record: typeof records[number], id: number) => ({ species: reco
 const settle = (record: typeof records[number]) => { camera.pov = { ...camera.pov, lat: record.anchor.lat - 4, lng: record.anchor.lng }; act(() => vi.advanceTimersByTime(48)); };
 describe("Opening automatic preview retirement", () => {
   it("expires 5 seconds after marker visibility; rerenders cannot reopen, Replay can", () => {
-    const shown = vi.fn();
+    let shownAt = 0;
+    const shown = vi.fn(() => { shownAt = Date.now(); });
     const { rerender } = render(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={shown} openingMarkerReveal={0} />);
     act(() => vi.advanceTimersByTime(1000)); expect(shown).not.toHaveBeenCalled();
     rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={shown} openingMarkerReveal={1} />);
     act(() => vi.advanceTimersByTime(16)); expect(shown).toHaveBeenCalledTimes(1);
-    act(() => vi.advanceTimersByTime(4999)); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
+    act(() => vi.advanceTimersByTime(shownAt + 4999 - Date.now())); expect(document.querySelector('[data-preview="on"]')).not.toBeNull();
     act(() => vi.advanceTimersByTime(1)); expect(document.querySelector('[data-preview="on"]')).toBeNull();
     rerender(<EarthGlobe {...base} focus={null} autoPreviewNonce={1} onAutoPreviewShown={() => shown()} />);
     act(() => vi.advanceTimersByTime(100)); expect(shown).toHaveBeenCalledTimes(1);

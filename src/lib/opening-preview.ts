@@ -12,6 +12,7 @@ export function openingPreviewLifetime(
   let timer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
   let hovering = false;
+  let keyboardIntent = false;
   let focused = marker.contains(document.activeElement);
   const card = marker.querySelector<HTMLElement>(".ea-preview");
   const clear = () => { if (timer !== undefined) clearTimeout(timer); timer = undefined; };
@@ -46,9 +47,17 @@ export function openingPreviewLifetime(
     if (event.relatedTarget instanceof Node && marker.contains(event.relatedTarget)) return;
     focused = false; schedule();
   };
-  const outside = (event: Event) => { if (!(event.target instanceof Node) || !marker.contains(event.target)) finish(); };
-  const key = (event: KeyboardEvent) => { if (event.key === "Escape") finish(); };
-  const story = (event: Event) => { if (event.target instanceof Element && event.target.closest(".ea-stories-item")) finish(); };
+  const outside = (event: Event) => { keyboardIntent = false; if (!(event.target instanceof Node) || !marker.contains(event.target)) finish(); };
+  const key = (event: KeyboardEvent) => {
+    if (event.key === "Escape") finish();
+    if (event.key === "Tab" || event.key.startsWith("Arrow")) keyboardIntent = true;
+  };
+  // Opening restores focus to the first story programmatically: that is not
+  // visitor intent and must not shorten the card's reading time.
+  const story = (event: Event) => {
+    if (event.type === "focusin" && !keyboardIntent) return;
+    if (event.target instanceof Element && event.target.closest(".ea-stories-item")) finish();
+  };
   card?.addEventListener("pointerenter", enter);
   card?.addEventListener("pointerleave", leave);
   marker.addEventListener("focusin", focusIn);

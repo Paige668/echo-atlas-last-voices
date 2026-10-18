@@ -40,6 +40,7 @@ describe("Opening-only preview lifetime", () => {
   it.each(["pointerover", "focusin"])("Featured Stories %s dismisses immediately", type => {
     const { hide } = setup();
     const story = document.createElement("button"); story.className = "ea-stories-item"; document.body.append(story);
+    if (type === "focusin") document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
     story.dispatchEvent(new Event(type, { bubbles: true }));
     expect(hide).toHaveBeenCalledTimes(1);
     vi.advanceTimersByTime(6000); expect(hide).toHaveBeenCalledTimes(1);
@@ -52,6 +53,12 @@ describe("Opening-only preview lifetime", () => {
     const { card, hide } = setup();
     card.dispatchEvent(new Event("pointerdown", { bubbles: true })); expect(hide).not.toHaveBeenCalled();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); expect(hide).toHaveBeenCalledTimes(1);
+  });
+  it("Opening's programmatic story focus restoration does not dismiss early", () => {
+    const { hide } = setup();
+    const story = document.createElement("button"); story.className = "ea-stories-item"; document.body.append(story);
+    vi.advanceTimersByTime(2800); story.focus(); expect(hide).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(2200); expect(hide).toHaveBeenCalledTimes(1);
   });
   it("disposes timers and listeners without dismissing after unmount", () => {
     const { lifetime, globe, card, hide } = setup();
