@@ -5,7 +5,7 @@ export function openingPreviewLifetime(
   marker: HTMLElement,
   globe: HTMLElement,
   dismiss: () => void,
-  controls?: { addEventListener: (type: string, callback: () => void) => void; removeEventListener: (type: string, callback: () => void) => void },
+  controls?: { addEventListener: (type: "start", callback: () => void) => void; removeEventListener: (type: "start", callback: () => void) => void },
 ) {
   let remaining = OPENING_PREVIEW_HOLD_MS;
   let deadline = 0;
