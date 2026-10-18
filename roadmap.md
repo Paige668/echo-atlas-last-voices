@@ -1,7 +1,7 @@
 # Kauaʻi ʻōʻō · authoritative film replacement
-- [ ] Verify official Cornell ML471766 embed and educational-use eligibility; otherwise use the static official-link fallback.
-- [ ] Replace only the main exhibit media and attribution; preserve all other species, timelines and interactions.
-- [ ] Verify source access, Discover/Remember, Focus Mode and desktop/mobile layout; report exact changed files and limitations without publishing.
+- [x] Cornell policy permits non-commercial embeds, but record-specific official HTML and demo eligibility remain unverified; selected the static official-link fallback.
+- [x] Replaced only the main Kauaʻi exhibit with its already-approved public-domain photograph (not a film still), corrected excerpt/full-film references and removed the unverified YouTube candidate; other species/timelines unchanged.
+- [x] Desktop/mobile browser checks passed: loaded photograph, unchanged 16:9 player bounds, Discover/Remember flower persistence, Focus Mode, credits and return. Official link opens the exact Cornell URL, but Cornell's anti-bot protection prevents automated record/playback verification; no embed or rights claim, no publishing.
 
 # Living Voices pill · lighter dropdown chip
 - [x] Lightened the chapter dropdown pill: frost fill 74%→46% opacity, panel/item padding trimmed (39.3px→26px tall), label 12px→11px and badge 8.5px→8px; structure, trigger, open-above placement, 15-record data and navigation untouched.
