@@ -1,3 +1,8 @@
+# Kauaʻi ʻōʻō · authoritative film replacement
+- [ ] Verify official Cornell ML471766 embed and educational-use eligibility; otherwise use the static official-link fallback.
+- [ ] Replace only the main exhibit media and attribution; preserve all other species, timelines and interactions.
+- [ ] Verify source access, Discover/Remember, Focus Mode and desktop/mobile layout; report exact changed files and limitations without publishing.
+
 # Living Voices pill · lighter dropdown chip
 - [x] Lightened the chapter dropdown pill: frost fill 74%→46% opacity, panel/item padding trimmed (39.3px→26px tall), label 12px→11px and badge 8.5px→8px; structure, trigger, open-above placement, 15-record data and navigation untouched.
 - [x] Protected legibility on the lighter fill: item ink raised to `--homepage-ink-strong`, "Coming Next" set in a new deep-green `--living-green-ink` on a near-white chip; browser-verified open/hover/tap at 1280×800 and 390×844, 109 tests and automatic build OK.
@@ -108,7 +113,7 @@
 - [ ] Globe marker and 3D rotation/zoom regression check — requires a browser/device capable of rendering the existing Earth scene.
 # Build 05A.3
 - [x] Side labels overlap player edges (50px), round X close, YouTube candidate player, Focus Mode keeps X.
-- [ ] Confirm YouTube candidate's original source and reuse rights — needs user decision.
+- [x] YouTube candidate rejected by user: replace with Cornell official embed only if verified, otherwise an official-link static exhibit.
 
 # Encounter refinement
 - [x] Clarify the marker place label, lower the info card, and reveal X after side cards.
