@@ -49,10 +49,10 @@ export const KAUAI_TIMELINE: TimelineEvent[] = [
   },
   {
     year: "2013", kind: "Footage Preserved", title: "Images Preserved in Time",
-    description: "Historic 8 mm footage credited to John L. Sincock was digitized and cataloged in 2013. The original filming date remains unknown.",
-    media: { type: "Historical film", label: "8 mm film · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 640, height: 570 } /* official code says 510; content measures 570 at 640px wide. A 900px viewport (content 624 tall) enlarged the film by only ~3% and added pale side bars, so 640×570 is kept */ },
+    description: "Historic 8 mm footage credited to John L. Sincock was digitized and cataloged in 2013. The clip shown is an excerpt from the complete archival film; the original filming date remains unknown.",
+    media: { type: "Historical film", label: "Cornell archival excerpt · ML471766", meta: ["John L. Sincock", "Filming date unknown", "Digital archive: 2013"], url: "https://macaulaylibrary.org/asset/471766", embed: { src: "https://macaulaylibrary.org/asset/471766/embed", width: 640, height: 570 } /* official code says 510; content measures 570 at 640px wide. A 900px viewport (content 624 tall) enlarged the film by only ~3% and added pale side bars, so 640×570 is kept */ },
     source: { label: "Macaulay Library · ML471766", url: "https://macaulaylibrary.org/asset/471766" },
-    detail: "This marks an archival preservation, not a sighting of a living bird in 2013.",
+    detail: "This marks an archival preservation, not a sighting of a living bird in 2013. ML471766 is an excerpt from the complete archival film ML471756.",
   },
   {
     year: "2023", kind: "Extinction Formally Recognized", title: "Extinction Formally Recognized",
