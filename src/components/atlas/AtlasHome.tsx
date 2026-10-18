@@ -45,7 +45,27 @@ export function AtlasHome() {
   openingRef.current = opening;
   const [selected, setSelected] = useState<Species | null>(null);
   const [living, setLiving] = useState(false);
+  // Living Voices keyboard focus: remember the activating control, restore it
+  // on close, and fall back to the landing CTA when it is gone or unfocusable.
+  const livingTrigger = useRef<HTMLElement | null>(null);
+  const livingWasOpen = useRef(false);
+  const openLiving = useCallback(() => {
+    livingTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setLiving(true);
+  }, []);
   const closeLiving = useCallback(() => setLiving(false), []);
+  useEffect(() => {
+    if (living) { livingWasOpen.current = true; return; }
+    if (!livingWasOpen.current) return;
+    livingWasOpen.current = false;
+    const trigger = livingTrigger.current;
+    if (trigger?.isConnected && !trigger.closest("[inert]")) {
+      trigger.focus({ preventScroll: true });
+      if (document.activeElement === trigger) return;
+    }
+    if (beginExploring.current) { beginExploring.current.focus({ preventScroll: true }); return; }
+    document.querySelector<HTMLElement>(".ea-chapter-trigger")?.focus({ preventScroll: true });
+  }, [living]);
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [texError, setTexError] = useState(false);
@@ -289,7 +309,7 @@ export function AtlasHome() {
           <img src={echoAtlasLogo} alt="Echo Atlas" width={1521} height={259} className="block h-auto w-[98px] md:w-[125px]" />
         </span>
         <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          <ChapterSwitcher onLivingVoices={() => setLiving(true)} />
+          <ChapterSwitcher onLivingVoices={openLiving} />
           <span className="ea-header-divider" aria-hidden="true" />
           <button
             onClick={replayOpening}
