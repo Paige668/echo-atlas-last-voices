@@ -824,7 +824,15 @@
   --ea-card-ink: #233746; --ea-card-ink-soft: #40596A; --ea-card-gold: #70501b; --ea-card-gold-label: #73531F; --ea-card-credit: #4B6070; --ea-card-mount: rgba(148, 112, 38, 0.28);
   position: absolute; left: 0; top: 0; z-index: 4; display: flex; flex-direction: column; gap: 2px; padding: 7px 11px 8px; border-radius: 8px; background: var(--ea-card-bg); border: 1px solid var(--ea-card-edge); backdrop-filter: blur(10px); box-shadow: 0 10px 28px -14px oklch(0.25 0.035 245 / .38); font-family: var(--font-sans); color: var(--foreground); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(20px, -50%); transition: opacity .18s ease, visibility 0s linear .18s; }
 .ea-trace[data-preview="on"] .ea-trace-card, .ea-trace[data-pinned="on"] .ea-trace-card { opacity: 1; visibility: visible; transition: opacity .25s ease-out, visibility 0s; }
-.ea-trace[data-pinned="on"] { z-index: 6; }
+/* Layering guard: CSS2DRenderer rewrites each marker's inline z-index every
+   frame from camera depth (element.style.zIndex = zMax - i), so a depth-nearer
+   sibling marker painted straight over an open card — even over its opaque
+   photo. When a card is visible, force its marker layer above every sibling;
+   !important is the only value that beats the per-frame inline style.
+   Pinned cards rank just below hover previews so a fresh hover wins overlap. */
+.ea-marker[data-preview="on"] { z-index: 2147483647 !important; }
+.ea-trace[data-preview="on"] { z-index: 2147483647 !important; }
+.ea-trace[data-pinned="on"] { z-index: 2147483646 !important; }
 .ea-trace[data-pinned="on"] .ea-trace-card { pointer-events: auto; border-color: color-mix(in oklab, var(--ea-card-gold) 45%, transparent); user-select: text; }
 .ea-trace:not([data-pinned="on"]) .ea-trace-sci { display: none; }
 .ea-trace[data-side="left"] .ea-trace-card { transform: translate(calc(-100% - 20px), -50%); }
