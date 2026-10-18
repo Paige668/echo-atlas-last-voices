@@ -12,7 +12,7 @@
 - Isolate Encounter tokens/fonts from Earth; load reading views on demand.
 - Homepage/Opening share the approved logo with scoped sizes; its bird is the favicon; chapter branding stays isolated.
 - Keep reading-view return controls unobstructed; Back to exhibit restores species context; Encounter and selected species stay mounted.
-- Encounter closes via X/top-layer Escape; one window drag listener set disposes identical refs on end/cancel/restart/unmount without state writes; parallax respects reduced motion.
+- Encounter closes only by round X/top-layer Esc; 1 window drag listener set drops same refs on end/cancel/restart/unmount, no state writes; parallax: local moves, reduced-motion off
 - Archival player integration needs official embed HTML plus reuse eligibility; otherwise show the original source link with approved evidence, never a guessed iframe URL.
 - Refine Earth material in place with map-gated neutral ocean luminance and two disposable, non-pickable additive atmosphere shells; keep renderer, lights, textures and camera — static shaders preserve interactions without an extra loop or WebGL rebuild.
 - Scope homepage atmosphere experiments to the homepage gradient and direct chrome selectors; the accepted dark gradient is named for reversal; shared card/encounter tokens must not inherit experimental text colors.
