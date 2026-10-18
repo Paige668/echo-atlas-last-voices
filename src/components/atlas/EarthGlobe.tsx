@@ -39,11 +39,13 @@ const TEXTURE = USE_CALIBRATED_OCEANS ? calibratedEarth.url : "/textures/earth-b
 const BUMP = "/textures/earth-topology.png";
 
 /** Hover photos: only hosted images whose licence permits reuse. */
-const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; credit?: string; width?: number }> = {
+const MARKER_PHOTOS: Record<string, { src: string; place: string; date: string; width?: number }> = {
   // USFWS photo, public domain (PD-USGov-FWS); photographer per Wikimedia Commons File:Kauaioo.jpg. Native 260px wide — kept small.
-  "kauai-oo": { src: kauaiOoUsfws.url, place: "Kauaʻi, Hawaiʻi", date: "Last recorded: 1987", credit: "Robert Shallenberger / USFWS · Public domain", width: 230 },
-  thylacine: { src: THYLACINE_PHOTO_1928.src, place: "Tasmania, Australia", date: "Last known captive died: 1936", credit: "Harry Burrell · Australian Museum Archives · Public domain" },
-  "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, place: "Pinta Island, Galápagos", date: "George died: 2012", credit: "Peter Wilton, 2009 · CC BY 2.0" },
+  // Attribution is no longer printed on the hover card: it is stated where the record is read —
+  // the Archive reader caption and each species' Sources & credits.
+  "kauai-oo": { src: kauaiOoUsfws.url, place: "Kauaʻi, Hawaiʻi", date: "Last recorded: 1987", width: 230 },
+  thylacine: { src: THYLACINE_PHOTO_1928.src, place: "Tasmania, Australia", date: "Last known captive died: 1936" },
+  "lonesome-george": { src: GEORGE_EXHIBIT_PHOTO.src, place: "Pinta Island, Galápagos", date: "George died: 2012" },
 };
 
 /** Hover-to-hold: short cancellable dismissals so the pointer can cross from marker to card. */
@@ -104,8 +106,6 @@ function traceElement(t: ArchiveTrace, register: (preview: { show: () => void; h
       <span class="ea-trace-sci"></span>
       <span class="ea-trace-region"></span>
       <span class="ea-trace-line"></span>
-      <span class="ea-trace-kind"></span>
-      <span class="ea-trace-credit"></span>
     </div>`;
   const btn = el.querySelector("button") as HTMLButtonElement;
   const q = (s: string, v: string) => { const n = el.querySelector(s); if (n) n.textContent = v; };
@@ -122,11 +122,9 @@ function traceElement(t: ArchiveTrace, register: (preview: { show: () => void; h
     img.loading = "lazy";
     card?.prepend(img);
     el.dataset["photo"] = "true";
-    // Honest labelling: the image type is always stated (never imply an illustration is a photo).
-    q(".ea-trace-kind", `${t.image.kind} · ${t.image.caption}`);
-    q(".ea-trace-credit", t.image.credit ?? "");
   }
-  btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}`);
+  // Honest labelling survives in the accessible name: a specimen or a painting is never implied to be a photograph.
+  btn.setAttribute("aria-label", `Archive record: ${t.commonName}, ${t.region}. ${t.line}${t.image ? ` · ${t.image.kind}: ${t.image.caption}` : ""}`);
   const card = el.querySelector<HTMLElement>(".ea-trace-card");
   if (t.photographSource && card) {
     el.dataset["sourceLink"] = "true";
@@ -591,7 +589,6 @@ export default function EarthGlobe({
                 <span class="ea-preview-name"></span>
                 <span class="ea-preview-place"></span>
                 <span class="ea-preview-date"></span>
-                <span class="ea-preview-credit"></span>
               </div>`;
             const btn = el.querySelector("button");
             if (!btn) return decorate(el);
@@ -614,7 +611,6 @@ export default function EarthGlobe({
             set(".ea-preview-name", s.commonName);
             set(".ea-preview-place", photo?.place ?? "");
             set(".ea-preview-date", photo?.date ?? "");
-            set(".ea-preview-credit", photo?.credit ?? "");
             const show = () => {
               hold.cancel();
               if (!el.isConnected) return;
