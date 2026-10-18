@@ -1,8 +1,8 @@
 # Echo Atlas
 
-**The Earth was never ours alone.**
+**Where lost voices still echo.**
 
-Echo Atlas is an interactive globe and digital archive that remembers vanished species through documented stories, archival evidence, sound, film, images, and place.
+Echo Atlas is an interactive memorial atlas of extinct species, tracing lost lives through place, story, and evidence.
 
 Rather than presenting extinction only as a statistic, the project invites visitors to encounter individual species, understand the traces they left behind, and pause to remember them.
 
@@ -40,7 +40,7 @@ Future versions will gradually expand these shorter entries into complete Specie
 
 ## What is currently implemented
 
-### The Unanswered Call
+### The Opening
 
 A skippable opening experience introduces the story of the Kauaʻi ʻōʻō through restrained storytelling, sound-aware and sound-free paths, an illuminated bird motif, and a transition back to Earth.
 
