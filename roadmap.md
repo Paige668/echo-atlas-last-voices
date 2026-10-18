@@ -1,3 +1,7 @@
+# Opening preview · automatic retirement
+- [ ] Retire only the automatic Kauaʻi preview after 5 seconds; pause while inspecting it, dismiss on story intent or globe input, preserve manual previews and Replay.
+- [ ] Verify timing, cleanup, interaction and the natural Opening flow without publishing.
+
 # Final pre-submission UX patch
 - [x] Reveal Featured Stories 400ms after actual preview without shortening Opening; retire Skip at that transition.
 - [x] Retain Cornell connection feedback and selected-record fallback; verified Discover, Remember, returns, silent exit, Skip and reduced motion. All 131 tests pass; automatic build OK. Cornell verification may still block playback; no publishing.
