@@ -1,3 +1,8 @@
+# Archive Reader · accessible focus management
+- [ ] Contain focus and isolate the background only while the reader is visible, without visual or navigation changes.
+- [ ] Restore Browse Archive focus after Escape/close; preserve index, Enter Story and Globe Peek transitions.
+- [ ] Run focused regression tests and actual keyboard checks; report changed files and verification.
+
 # Kauaʻi ʻōʻō · authoritative film replacement
 - [x] Cornell policy permits non-commercial embeds, but record-specific official HTML and demo eligibility remain unverified; selected the static official-link fallback.
 - [x] Replaced only the main Kauaʻi exhibit with its already-approved public-domain photograph (not a film still), corrected excerpt/full-film references and removed the unverified YouTube candidate; other species/timelines unchanged.
