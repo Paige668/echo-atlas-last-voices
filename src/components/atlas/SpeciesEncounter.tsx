@@ -69,6 +69,8 @@ export function SpeciesEncounter({ species, onClose }: Props) {
   const [focused, setFocused] = useState(false);
   const [cardHidden, setCardHidden] = useState(false);
   const collapseRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const [cardMore, setCardMore] = useState(false);
   const [mediaReady, setMediaReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [navigationReady, setNavigationReady] = useState(false);
@@ -171,6 +173,16 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [focused, view, onClose]);
+  // Tells the stylesheet when the card holds text below its lower edge (short phones).
+  const measureCard = () => { const el = cardRef.current; if (el) setCardMore(el.scrollHeight - el.clientHeight - el.scrollTop > 4); };
+  useEffect(() => {
+    if (cardRef.current) cardRef.current.scrollTop = 0;
+  }, [tIdx, view]);
+  useEffect(() => {
+    measureCard();
+    window.addEventListener("resize", measureCard);
+    return () => window.removeEventListener("resize", measureCard);
+  }, [tIdx, view, showDetail, cardHidden, navigationReady]);
   const open = (next: View) => { setView(next); readingRef.current?.scrollTo({ top: 0 }); };
   const changeChapter = (id: ChapterId, focus = false) => { setChapter(id); readingRef.current?.scrollTo({ top: 0 }); if (focus) chRefs.current[id]?.focus(); };
   const back = () => { setCardHidden(false); setView("exhibit"); navRefs.current[view]?.focus(); };
@@ -244,7 +256,7 @@ export function SpeciesEncounter({ species, onClose }: Props) {
     </nav>
 
     {cardHidden && (view === "exhibit" || isTimeline) && !focused && <Button variant="ghost" type="button" className="ea-card-reveal ea-interface" onClick={() => { setCardHidden(false); requestAnimationFrame(() => collapseRef.current?.focus()); }}>Show details</Button>}
-    <aside className={`ea-species-context ea-interface ${cardHidden ? "is-dismissed" : ""}`} aria-label="Species context" inert={cardHidden || focused || (!isTimeline && view !== "exhibit")}>
+    <aside ref={cardRef} onScroll={measureCard} data-more={cardMore || undefined} className={`ea-species-context ea-interface ${cardHidden ? "is-dismissed" : ""}`} aria-label="Species context" inert={cardHidden || focused || (!isTimeline && view !== "exhibit")}>
       <Button ref={collapseRef} variant="ghost" type="button" className="ea-card-collapse" aria-label="Hide details card" title="Hide details" onClick={() => { setCardHidden(true); focusRef.current?.focus(); }}><Minus aria-hidden /></Button>
       {isTimeline && ev ? <div key={ev.year} className="ea-tl-card">
         <p className="ea-location">{species.commonName}</p>
@@ -253,8 +265,8 @@ export function SpeciesEncounter({ species, onClose }: Props) {
         <h2 id="encounter-title">{ev.title}</h2>
         <p className="ea-intro">{ev.description}</p>
         <div className="ea-tl-actions">
-          <a href={ev.source.url} target="_blank" rel="noreferrer">View Source ↗<span className="sr-only"> (opens in a new tab)</span></a>
-          {(ev.media.embed?.link ?? ev.media.image?.link) && (() => { const l = (ev.media.embed?.link ?? ev.media.image?.link)!; return <a href={l.url} target="_blank" rel="noreferrer">{l.label} ↗<span className="sr-only"> (opens in a new tab)</span></a>; })()}
+          <a href={ev.source.url} target="_blank" rel="noreferrer">View Source {"\u2197\uFE0E"}<span className="sr-only"> (opens in a new tab)</span></a>
+          {(ev.media.embed?.link ?? ev.media.image?.link) && (() => { const l = (ev.media.embed?.link ?? ev.media.image?.link)!; return <a href={l.url} target="_blank" rel="noreferrer">{l.label} {"\u2197\uFE0E"}<span className="sr-only"> (opens in a new tab)</span></a>; })()}
           <Button variant="link" aria-expanded={showDetail} onClick={() => setShowDetail(v => !v)}>{showDetail ? "Hide details" : "More details"}</Button>
         </div>
         {showDetail && <div className="ea-tl-detail">

@@ -1102,6 +1102,7 @@
   .ea-tl-nodes button::after { content: ""; position: absolute; inset: 0 0 -14px; }
   .ea-tl-actions a, .ea-cornell-status a { position: relative; }
   .ea-tl-actions a::after, .ea-cornell-status a::after { content: ""; position: absolute; inset: -10px 0; }
+  .ea-tl-actions a::after { inset-block: -5px; }
 
   /* Bottom rail: actions sit above the badge; Focus Mode moves to its left. */
   .ea-section-nav { bottom: var(--ea-phone-rail); }
@@ -1111,8 +1112,49 @@
   .ea-focus-toggle,
   .ea-encounter.view-exhibit .ea-focus-toggle { left: 5%; right: auto; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding-inline: 0; }
   .ea-peek-back, .ea-home-cta { bottom: var(--ea-phone-rail); }
-  /* Timeline: the card scrolls inside its own area instead of covering the slider. */
-  .ea-encounter.is-timeline .ea-species-context { max-height: max(140px, calc(88dvh - 90vw * 9 / 16 - 100px - var(--ea-phone-rail) - 60px)); overflow-y: auto; overscroll-behavior: contain; }
+  /* Discover timeline: media, full-width slider and card stack from the top.
+     The slider keeps one position for every year, so it never moves mid-drag. */
+  .ea-encounter.is-timeline { --tl-top: 62px; --tl-media: calc((var(--mw) - 8px) * 9 / 16 + 8px); --tl-card-top: calc(var(--tl-top) + var(--tl-media) + 88px); }
+  .ea-encounter.is-timeline .ea-cinema { top: var(--tl-top); }
+  /* Lets the player shrink again when the phone is turned. */
+  .ea-tl-stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .ea-timeline { top: calc(100% + 8px); left: 20px; right: 20px; }
+  .ea-tl-hint { margin-top: 0; text-align: center; }
+  .ea-encounter.is-timeline .ea-species-context { top: var(--tl-card-top); bottom: auto; max-height: max(120px, calc(100dvh - var(--tl-card-top) - var(--ea-phone-rail) - 60px)); padding: 0 16px 4px; overflow-y: auto; overscroll-behavior: contain; }
+
+  .ea-encounter.is-timeline .ea-card-reveal { left: 5%; top: var(--tl-card-top); bottom: auto; min-height: 44px; }
+
+  /* Card: name and year share the first line, the links share the last one. */
+  .ea-tl-card { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+  .ea-tl-card > * { flex: 0 0 100%; }
+  .ea-tl-card > .ea-location { flex: 0 0 auto; padding: 0; border: 0; font-size: 12px; line-height: 40px; }
+  .ea-tl-card > .ea-tl-year { flex: 1 1 0; margin: 0; padding-right: 40px; line-height: 40px; }
+  .ea-tl-card > .ea-tl-label { margin-top: 0; }
+  .ea-encounter.is-timeline .ea-species-context h2 { margin-top: 2px; font-size: 22px; line-height: 1.2; }
+  .ea-tl-card > .ea-intro { margin: 6px 0 4px; font-size: 13px; line-height: 1.5; }
+  .ea-tl-card > .ea-tl-actions { display: contents; font-size: 13px; }
+  .ea-tl-card > button { flex: 0 1 auto; }
+  /* The Remember link repeats the large button right below the card. */
+  .ea-tl-card > button:not(:last-child) { display: none; }
+  .ea-tl-actions a, .ea-tl-card button { min-height: 34px; align-items: center; padding: 0; }
+  .ea-tl-actions a, .ea-tl-actions button, .ea-tl-card > button:last-child { display: inline-flex; }
+
+  /* Document and record cards: all their text fits inside the media frame. */
+  .ea-tl-record, .ea-tl-record.is-document { width: 100%; max-width: none; gap: 5px; }
+  .ea-tl-record { padding: 0 5%; }
+  .ea-tl-record.is-document { padding: 8px 5%; }
+  .ea-tl-record-kicker, .ea-tl-record .ea-tl-record-kicker { font-size: 10px; line-height: 1.4; letter-spacing: .08em; }
+  .ea-tl-record h3, .ea-tl-record.is-document h3 { font-size: 18px; line-height: 1.2; }
+  .ea-tl-record p { font-size: 12px; line-height: 1.4; }
+  .ea-tl-record a { margin-top: 2px; font-size: 12px; }
+
+  /* Fades the lower edge while a card still has text below it. */
+  .ea-species-context[data-more]::after { content: ""; position: sticky; bottom: -4px; display: block; height: 28px; margin: -28px -16px 0; background: linear-gradient(transparent, oklch(0.438 0.022 229)); pointer-events: none; }
+  .ea-encounter.view-exhibit .ea-species-context[data-more]::after { bottom: -12px; }
+}
+@media (max-width: 767px) and (min-height: 780px) {
+  .ea-encounter.is-timeline .ea-species-context h2 { font-size: 26px; }
+  .ea-tl-card > .ea-intro { font-size: 15px; }
 }
 @media (max-width: 350px) {
   .ea-replay-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
