@@ -1112,6 +1112,11 @@
   .ea-focus-toggle,
   .ea-encounter.view-exhibit .ea-focus-toggle { left: 5%; right: auto; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding-inline: 0; }
   .ea-peek-back, .ea-home-cta { bottom: var(--ea-phone-rail); }
+  /* Exhibit photos without a caption: the card follows the photo directly
+     instead of leaving the room that only the film caption needs. */
+  .ea-encounter.view-exhibit:not(:has(.ea-film-link)) .ea-species-context { --card-top: calc(12% + (var(--mw) - 8px) * 9 / 16 + 8px + 12px); top: var(--card-top); bottom: auto; max-height: calc(100% - var(--card-top) - var(--ea-phone-rail) - 60px); }
+  .ea-encounter.view-exhibit:not(:has(.ea-film-link)) .ea-key-facts { gap: 5px; margin-bottom: 4px; }
+
   /* Discover timeline: media, full-width slider and card stack from the top.
      The slider keeps one position for every year, so it never moves mid-drag. */
   .ea-encounter.is-timeline { --tl-top: 62px; --tl-media: calc((var(--mw) - 8px) * 9 / 16 + 8px); --tl-card-top: calc(var(--tl-top) + var(--tl-media) + 88px); }
