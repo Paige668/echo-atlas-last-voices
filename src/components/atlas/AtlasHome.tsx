@@ -331,7 +331,7 @@ export function AtlasHome() {
             <span className="ea-replay-circle" aria-hidden="true">
               <Play className="ea-replay-play" />
             </span>
-            <span className="ea-replay-label">Replay Opening</span>
+            <span className="ea-replay-label">Replay<span className="ea-replay-label-rest"> Opening</span></span>
           </button>
         </nav>
       </header>
